@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NShop — Guía de configuración</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<style>
+  :root {
+    --bg: #fbfbfd;
+    --bg-elevated: #ffffff;
+    --bg-sunken: #f5f5f7;
+    --text: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --border: rgba(0,0,0,.08);
+    --border-strong: rgba(0,0,0,.14);
+    --accent: #0071e3;
+    --accent-hover: #0077ed;
+    --accent-soft: rgba(0,113,227,.1);
+    --green: #1a8f4c;
+    --amber: #b9770e;
+    --red: #d3432c;
+    --code-bg: #1d1d1f;
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --radius-sm: 9px;
+    --mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #000000;
+    --bg-elevated: #1c1c1e;
+    --bg-sunken: #0b0b0d;
+    --text: #f5f5f7;
+    --text-secondary: #98989d;
+    --border: rgba(255,255,255,.1);
+    --border-strong: rgba(255,255,255,.18);
+    --accent: #2997ff;
+    --accent-hover: #4da8ff;
+    --accent-soft: rgba(41,151,255,.14);
+    --code-bg: #0d0d0f;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.45);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #000000;
+      --bg-elevated: #1c1c1e;
+      --bg-sunken: #0b0b0d;
+      --text: #f5f5f7;
+      --text-secondary: #98989d;
+      --border: rgba(255,255,255,.1);
+      --border-strong: rgba(255,255,255,.18);
+      --accent: #2997ff;
+      --accent-hover: #4da8ff;
+      --accent-soft: rgba(41,151,255,.14);
+      --code-bg: #0d0d0f;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.45);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px) + 16px);
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  img, svg { max-width: 100%; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 20px;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -.01em;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .topbar .brand .dot { color: var(--accent); }
+  .topbar .ver {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 2px 8px;
+  }
+  .topbar nav {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+  .topbar nav a {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 100px;
+    transition: color .15s, background .15s;
+  }
+  .topbar nav a:hover { color: var(--text); background: var(--bg-sunken); }
+  .theme-btn, .menu-btn {
+    width: 32px; height: 32px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--bg-sunken);
+    color: var(--text);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    flex: none;
+  }
+  .menu-btn { display: none; }
+
+  /* ---------- layout ---------- */
+  .shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 240px minmax(0,1fr);
+    gap: 48px;
+    padding: 0 24px;
+  }
+  .sidebar {
+    position: sticky;
+    top: calc(52px + env(safe-area-inset-top, 0px));
+    align-self: start;
+    height: calc(100vh - 52px - env(safe-area-inset-top, 0px));
+    overflow-y: auto;
+    padding: 28px 4px 40px 0;
+    scrollbar-width: thin;
+  }
+  .sidebar-group { margin-bottom: 22px; }
+  .sidebar-group h4 {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin: 0 0 6px 10px;
+    letter-spacing: .01em;
+  }
+  .sidebar-group ul { list-style: none; margin: 0; padding: 0; }
+  .sidebar-group a {
+    display: block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--text);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .sidebar-group a:hover { background: var(--bg-sunken); }
+  .sidebar-group a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+  main { min-width: 0; padding-bottom: 120px; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    margin: 8px 0 56px;
+    padding: 64px 44px;
+    border-radius: 32px;
+    background:
+      radial-gradient(120% 140% at 15% 0%, rgba(41,151,255,.22), transparent 60%),
+      linear-gradient(180deg, #111114, #000);
+    color: #f5f5f7;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .eyebrow {
+    font-size: 13px;
+    color: #9c9ca3;
+    margin: 0 0 14px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    line-height: 1.04;
+    letter-spacing: -.02em;
+    margin: 0 0 18px;
+    font-weight: 650;
+    max-width: 14ch;
+  }
+  .hero p.lead {
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 1.55;
+    color: #c7c7cc;
+    max-width: 54ch;
+    margin: 0 0 30px;
+  }
+  .hero .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 34px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14.5px;
+    font-weight: 590;
+    padding: 11px 20px;
+    border-radius: 100px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .15s, background .15s, border-color .15s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-ghost-dark { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.18); }
+  .btn-ghost-dark:hover { background: rgba(255,255,255,.14); }
+  .hero .badges { display: flex; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    font-size: 12.5px;
+    font-family: var(--mono);
+    padding: 5px 11px;
+    border-radius: 100px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.14);
+    color: #d5d5da;
+  }
+  .badge b { color: #f5f5f7; font-weight: 600; }
+
+  /* ---------- section chrome ---------- */
+  section.doc { margin-bottom: 64px; scroll-margin-top: 80px; }
+  section.doc > .kicker {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+  section.doc > h2 {
+    font-size: clamp(26px, 3.4vw, 34px);
+    letter-spacing: -.015em;
+    margin: 0 0 10px;
+    font-weight: 650;
+  }
+  section.doc > p.intro {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 68ch;
+    margin: 0 0 28px;
+  }
+  h3.sub {
+    font-size: 20px;
+    font-weight: 620;
+    letter-spacing: -.01em;
+    margin: 40px 0 12px;
+  }
+  h3.sub:first-child { margin-top: 0; }
+  p, li { font-size: 15.5px; line-height: 1.65; color: var(--text); }
+  section.doc p, section.doc li { color: var(--text); }
+  section.doc .muted { color: var(--text-secondary); }
+  a.inline-link { color: var(--accent); text-decoration: none; }
+  a.inline-link:hover { text-decoration: underline; }
+
+  /* ---------- cards / grids ---------- */
+  .card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  @media (max-width: 760px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .kv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 14px 0 28px;
+  }
+  .kv-table th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 0 14px 8px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .kv-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .kv-table tr:last-child td { border-bottom: none; }
+  .kv-table code.field {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: var(--bg-sunken);
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .kv-table .type {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 100px; margin-left: 6px; }
+  .pill-required { background: rgba(211,67,44,.12); color: var(--red); }
+  .pill-default { background: rgba(0,0,0,.06); color: var(--text-secondary); }
+  :root[data-theme="dark"] .pill-default,
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pill-default { background: rgba(255,255,255,.1); } }
+  .pill-new { background: rgba(26,143,76,.12); color: var(--green); }
+
+  .callout {
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 18px 0;
+    border: 1px solid var(--border);
+    background: var(--bg-sunken);
+  }
+  .callout.note { border-left: 3px solid var(--accent); }
+  .callout.warn { border-left: 3px solid var(--amber); }
+  .callout.danger { border-left: 3px solid var(--red); }
+  .callout strong { display: block; margin-bottom: 4px; font-size: 13px; }
+
+  /* ---------- code ---------- */
+  .code-block {
+    background: var(--code-bg);
+    border-radius: var(--radius-md);
+    margin: 16px 0 26px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.06);
+  }
+  .code-block .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    font-size: 11.5px;
+    font-family: var(--mono);
+    color: #9c9ca3;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .code-block pre {
+    margin: 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .code-block code { font-family: var(--mono); }
+  .copy-btn {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    color: #d5d5da;
+    font-size: 11px;
+    font-family: var(--sans);
+    padding: 3px 9px;
+    border-radius: 100px;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,.16); }
+
+  code.inline {
+    font-family: var(--mono);
+    font-size: .89em;
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 20px 0; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 4px 0 22px 42px;
+    border-left: 1px solid var(--border);
+    margin-left: 15px;
+  }
+  .steps li:last-child { border-color: transparent; padding-bottom: 0; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: -15px;
+    top: 0;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps li h4 { margin: 0 0 4px; font-size: 15.5px; font-weight: 620; }
+  .steps li p { margin: 0; color: var(--text-secondary); font-size: 14.5px; }
+
+  .colorstrip { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 26px; }
+  .colorstrip span {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .filetree {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.9;
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+    margin: 16px 0 28px;
+    color: var(--text-secondary);
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .filetree b { color: var(--text); font-weight: 600; }
+  .filetree .c { color: var(--accent); }
+
+  footer.wiki-footer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ---------- preloader ---------- */
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: var(--bg);
+  }
+  .preloader-mark {
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -.01em;
+    color: var(--text);
+  }
+  .preloader-mark .dot { color: var(--accent); }
+  .preloader-bar {
+    width: 140px;
+    height: 3px;
+    border-radius: 100px;
+    background: var(--bg-sunken);
+    overflow: hidden;
+  }
+  .preloader-bar span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: inherit;
+  }
+
+  /* ---------- scroll progress + back to top ---------- */
+  .scroll-progress {
+    position: fixed;
+    top: env(safe-area-inset-top, 0px);
+    left: 0; right: 0;
+    height: 2px;
+    z-index: 60;
+    background: transparent;
+    pointer-events: none;
+  }
+  .scroll-progress span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  .to-top {
+    position: fixed;
+    right: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 45;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+  }
+  .to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+  /* ---------- constructor de tienda ---------- */
+  .builder {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { .builder { grid-template-columns: 1fr; } }
+  .builder-form h4.field-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin: 26px 0 10px;
+  }
+  .builder-form h4.field-title:first-child { margin-top: 0; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .field-row.single { grid-template-columns: 1fr; }
+  .field-row.three { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 560px) { .field-row, .field-row.three { grid-template-columns: 1fr; } }
+  label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+  label.field input[type="text"],
+  label.field input[type="number"],
+  label.field select,
+  label.field textarea {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  label.field textarea { font-family: var(--mono); font-size: 12.5px; resize: vertical; min-height: 54px; }
+  label.field input:focus, label.field select:focus, label.field textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  label.field.checkbox { flex-direction: row; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text); }
+  label.field.checkbox input { width: 16px; height: 16px; }
+
+  .item-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 16px 18px;
+    margin-bottom: 14px;
+    background: var(--bg-sunken);
+  }
+  .item-card .item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .item-card .item-head b { font-size: 13.5px; }
+  .item-remove {
+    border: none;
+    background: transparent;
+    color: var(--red);
+    font-size: 12.5px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .item-remove:hover { background: rgba(211,67,44,.1); }
+  .item-extra { border-top: 1px dashed var(--border-strong); margin-top: 12px; padding-top: 12px; }
+
+  .add-item-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    border: 1.5px dashed var(--border-strong);
+    background: transparent;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .add-item-btn:hover { background: var(--accent-soft); }
+
+  .builder-preview { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px) + 16px); }
+  .preview-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .preview-tabs button {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+  .preview-tabs button.active { background: var(--accent); color: #fff; border-color: transparent; }
+  .preview-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .preview-actions .btn {
+    font-size: 12.5px;
+    padding: 8px 14px;
+    background: var(--bg-sunken);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .preview-actions .btn:hover { background: var(--border); }
+  .preview-actions .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+  .preview-actions .btn.primary:hover { background: var(--accent-hover); }
+  .builder-hint { font-size: 12.5px; color: var(--text-secondary); margin-top: 12px; line-height: 1.55; }
+  .builder-hint a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar {
+      position: fixed;
+      top: calc(52px + env(safe-area-inset-top, 0px));
+      left: 0; right: 0; bottom: 0;
+      height: auto;
+      background: var(--bg);
+      z-index: 40;
+      padding: 18px 20px 40px;
+      transform: translateY(-8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .15s, transform .15s;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar.open { opacity: 1; transform: translateY(0); pointer-events: auto; overflow-y: auto; }
+    .menu-btn { display: flex; }
+    .topbar nav { display: none; }
+    .hero { padding: 40px 24px; border-radius: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-mark">NShop<span class="dot">.</span></div>
+  <div class="preloader-bar"><span id="preloaderFill"></span></div>
+</div>
+
+<div class="scroll-progress" id="scrollProgress"><span id="scrollProgressFill"></span></div>
+
+<button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
+
+<div class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir navegación">☰</button>
+  <a href="#top" class="brand">NShop<span class="dot">.</span><span style="color:var(--text-secondary);font-weight:400;">docs</span></a>
+  <span class="ver">v1.2.4</span>
+  <nav>
+    <a href="#empezar">Guía</a>
+    <a href="#constructor">Constructor</a>
+    <a href="#developer-api">API</a>
+  </nav>
+  <button class="theme-btn" id="themeBtn" aria-label="Cambiar tema">◐</button>
+</div>
+
+<div class="shell" id="top">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-group">
+      <h4>Empezar</h4>
+      <ul>
+        <li><a href="#empezar">Bienvenida</a></li>
+        <li><a href="#instalacion">Instalación y requisitos</a></li>
+        <li><a href="#estructura">Estructura de carpetas</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h4>Herramienta</h4>
+      <ul>
+        <li><a href="#constructor">🛠️ Constructor de tienda</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h4>Configuración</h4>
+      <ul>
+        <li><a href="#config-yml">config.yml</a></li>
+        <li><a href="#messages-yml">messages.yml</a></li>
+        <li><a href="#main-menu">menus/main-menu.yml</a></li>
+        <li><a href="#confirm-menu">menus/confirm-menu.yml</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h4>Tiendas</h4>
+      <ul>
+        <li><a href="#tiendas">Fundamentos de shops/*.yml</a></li>
+        <li><a href="#items-normales">Items normales</a></li>
+        <li><a href="#items-comando">Items de comando</a></li>
+        <li><a href="#custom-item">Items personalizados</a></li>
+        <li><a href="#usos">Usos por instancia</a></li>
+        <li><a href="#acciones-efectos">Acciones, efectos y atributos</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h4>Referencia</h4>
+      <ul>
+        <li><a href="#colores">Colores y variables</a></li>
+        <li><a href="#comandos-permisos">Comandos y permisos</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h4>Developer API</h4>
+      <ul>
+        <li><a href="#developer-api">Introducción a la API</a></li>
+        <li><a href="#api-managers">Managers principales</a></li>
+        <li><a href="#api-modelo">Modelo de datos</a></li>
+        <li><a href="#api-custom-items">Construir items personalizados</a></li>
+        <li><a href="#api-ejemplo">Ejemplo completo</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main>
+
+    <section class="hero" id="empezar">
+      <p class="eyebrow">Documentación de NShop 1.2.4</p>
+      <h1>Una tienda GUI para tu servidor, configurable hasta el último color.</h1>
+      <p class="lead">NShop es una tienda multi-economía para Paper/Spigot integrada con NBank. Esta guía explica cada
+      archivo de configuración en detalle — qué hace cada clave, qué valores acepta y cómo se relacionan entre sí —
+      y cierra con una sección dedicada a integrar NShop desde tu propio plugin.</p>
+      <div class="cta-row">
+        <a href="#instalacion" class="btn btn-primary">Empezar la instalación</a>
+        <a href="#developer-api" class="btn btn-ghost-dark">Ir a la Developer API</a>
+      </div>
+      <div class="badges">
+        <span class="badge"><b>NBank</b> — dependencia obligatoria</span>
+        <span class="badge"><b>PlaceholderAPI</b> — opcional</span>
+        <span class="badge"><b>Paper/Spigot</b> — 1.21.x</span>
+        <span class="badge">Sin dependencias externas de items</span>
+      </div>
+    </section>
+
+    <!-- ======================= INSTALACIÓN ======================= -->
+    <section class="doc" id="instalacion">
+      <p class="kicker">Empezar</p>
+      <h2>Instalación y requisitos</h2>
+      <p class="intro">NShop necesita un solo plugin externo para funcionar: NBank, que actúa como su "banco de
+      economías". PlaceholderAPI es opcional y solo se usa si querés exponer placeholders de NShop en otros plugins.</p>
+
+      <ol class="steps">
+        <li>
+          <h4>Instalá NBank primero</h4>
+          <p>NShop no guarda saldos propios: cada compra y venta se cobra o se paga contra una economía definida en
+          <code class="inline">economies.yml</code> de NBank. Si NBank no está presente y habilitado, NShop
+          se autodesactiva al iniciar y lo indica en la consola.</p>
+        </li>
+        <li>
+          <h4>Copiá NShop.jar a la carpeta plugins</h4>
+          <p>Reiniciá el servidor (o usá un plugin de carga en caliente). Al arrancar por primera vez, NShop genera
+          <code class="inline">config.yml</code>, <code class="inline">messages.yml</code>, la carpeta
+          <code class="inline">menus/</code> y una carpeta <code class="inline">shops/</code> con tres tiendas de
+          ejemplo (<code class="inline">blocks</code>, <code class="inline">food</code>, <code class="inline">gear</code>).</p>
+        </li>
+        <li>
+          <h4>(Opcional) instalá PlaceholderAPI</h4>
+          <p>Si está presente, NShop lo detecta automáticamente. No es necesario para ninguna función central de la
+          tienda.</p>
+        </li>
+        <li>
+          <h4>Editá tus tiendas y recargá</h4>
+          <p>Modificá los archivos dentro de <code class="inline">shops/</code>, <code class="inline">config.yml</code>
+          y <code class="inline">messages.yml</code> a gusto, y aplicá los cambios con
+          <code class="inline">/nshop reload</code> (permiso <code class="inline">nshop.admin.reload</code>) sin
+          reiniciar el servidor.</p>
+        </li>
+      </ol>
+
+      <div class="callout note">
+        <strong>Multi-economía, no Vault</strong>
+        NShop no usa Vault. Cada tienda y cada item eligen con qué economía de NBank operan mediante un campo
+        <code class="inline">economy</code>, que debe existir y estar <code class="inline">enabled: true</code> en
+        NBank. Esto permite, por ejemplo, una tienda que cobra en "money" y otra que cobra en "tokens" al mismo tiempo.
+      </div>
+    </section>
+
+    <!-- ======================= ESTRUCTURA ======================= -->
+    <section class="doc" id="estructura">
+      <p class="kicker">Empezar</p>
+      <h2>Estructura de carpetas</h2>
+      <p class="intro">Todo vive dentro de <code class="inline">plugins/NShop/</code>. NShop carga automáticamente
+      cualquier <code class="inline">.yml</code> que encuentre dentro de <code class="inline">shops/</code>, así que
+      podés agregar tantas tiendas como quieras sin tocar código.</p>
+
+      <div class="filetree">plugins/NShop/
+├── <b>config.yml</b>            <span class="c"># ajustes generales del plugin</span>
+├── <b>messages.yml</b>          <span class="c"># todos los mensajes que puede recibir un jugador</span>
+├── menus/
+│   ├── <b>main-menu.yml</b>     <span class="c"># menú principal (/nshop)</span>
+│   └── <b>confirm-menu.yml</b>  <span class="c"># menú de cantidad + confirmación</span>
+└── shops/
+    ├── <b>blocks.yml</b>        <span class="c"># una tienda = un archivo</span>
+    ├── <b>food.yml</b>
+    ├── <b>gear.yml</b>
+    └── <b>tu-tienda.yml</b>     <span class="c"># cualquier .yml nuevo se carga solo</span></div>
+
+      <p>El nombre del archivo (sin <code class="inline">.yml</code>) es el <b>ID de la tienda</b>: se usa en
+      <code class="inline">/nshop &lt;id&gt;</code> y en <code class="inline">shop-id</code> dentro de
+      <code class="inline">main-menu.yml</code>. <code class="inline">shops-load-order</code> en
+      <code class="inline">config.yml</code> solo decide el orden de aparición si la tienda no define su propio
+      <code class="inline">order</code>.</p>
+    </section>
+
+    <!-- ======================= CONSTRUCTOR DE TIENDA ======================= -->
+    <section class="doc" id="constructor">
+      <p class="kicker">Herramienta interactiva</p>
+      <h2>Constructor de tienda</h2>
+      <p class="intro">Armá una tienda completa con este panel y mirá el YAML real generarse a medida que completás
+      los campos. Cada campo de acá es exactamente el mismo que se explica en el resto de esta guía — es una forma
+      práctica de aprender <code class="inline">shops/*.yml</code> haciendo, en vez de solo leyendo.</p>
+
+      <div class="builder">
+        <div class="builder-form card">
+          <h4 class="field-title">1 · Datos de la tienda <span class="muted" style="font-weight:400;">— define el archivo shops/&lt;id&gt;.yml</span></h4>
+          <div class="field-row three">
+            <label class="field">ID del archivo
+              <input type="text" id="b-id" value="gear" spellcheck="false">
+            </label>
+            <label class="field">Filas (rows)
+              <input type="number" id="b-rows" min="1" max="6" value="4">
+            </label>
+            <label class="field">Economía por defecto
+              <input type="text" id="b-economy" value="money" spellcheck="false">
+            </label>
+          </div>
+          <div class="field-row single">
+            <label class="field">Título del inventario
+              <input type="text" id="b-title" value="&8&lTienda &7- &aMi Tienda" spellcheck="false">
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field checkbox"><input type="checkbox" id="b-permreq"> Requiere permiso para entrar</label>
+            <label class="field">Permiso (si está activado arriba)
+              <input type="text" id="b-permission" value="nshop.shop.gear" disabled spellcheck="false">
+            </label>
+          </div>
+
+          <h4 class="field-title">2 · Botón en el menú principal <span class="muted" style="font-weight:400;">— la entrada en menus/main-menu.yml</span></h4>
+          <div class="field-row three">
+            <label class="field">Slot
+              <input type="number" id="b-menu-slot" value="14">
+            </label>
+            <label class="field">Material del ícono
+              <input type="text" id="b-menu-material" value="TOTEM_OF_UNDYING" spellcheck="false">
+            </label>
+            <label class="field">Nombre del botón
+              <input type="text" id="b-menu-name" value="&d&lMi Tienda" spellcheck="false">
+            </label>
+          </div>
+
+          <h4 class="field-title">3 · Items de la tienda</h4>
+          <div id="itemsList"></div>
+          <button class="add-item-btn" id="addItemBtn" type="button">+ Agregar item</button>
+
+          <p class="builder-hint">
+            Estos campos son los mismos que documentamos en <a href="#items-normales">Items normales</a>,
+            <a href="#items-comando">Items de comando</a> y <a href="#custom-item">Items personalizados</a> — este
+            panel solo te arma el YAML. Para el resto del plugin (mensajes, sonidos de interfaz, permisos globales,
+            menú de confirmación) seguí leyendo <a href="#config-yml">config.yml</a>,
+            <a href="#messages-yml">messages.yml</a> y <a href="#confirm-menu">confirm-menu.yml</a> más abajo — un
+            item personalizado con acciones/efectos/atributos completos se arma a mano siguiendo
+            <a href="#acciones-efectos">esta sección</a>, ya que ese nivel de detalle no entra en un formulario.
+          </p>
+        </div>
+
+        <div class="builder-preview">
+          <div class="preview-tabs">
+            <button class="active" id="tabShop" type="button">shops/&lt;id&gt;.yml</button>
+            <button id="tabMenu" type="button">main-menu.yml</button>
+          </div>
+          <div class="code-block">
+            <div class="bar"><span id="previewFilename">shops/gear.yml</span></div>
+            <pre><code class="language-yaml" id="previewCode"></code></pre>
+          </div>
+          <div class="preview-actions">
+            <button class="btn primary" id="copyPreviewBtn" type="button">Copiar YAML</button>
+            <button class="btn" id="downloadPreviewBtn" type="button">Descargar .yml</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CONFIG.YML ======================= -->
+    <section class="doc" id="config-yml">
+      <p class="kicker">Configuración</p>
+      <h2>config.yml</h2>
+      <p class="intro">Controla el comportamiento global del plugin: qué economía se usa por defecto, cómo se
+      comportan los clicks, los sonidos de interfaz, y las reglas por defecto para todos los items.</p>
+
+      <h3 class="sub">Ajustes generales</h3>
+      <table class="kv-table">
+        <tr><th>Clave</th><th>Tipo</th><th>Descripción</th></tr>
+        <tr><td><code class="field">main-menu-enabled</code></td><td class="type">boolean</td>
+          <td>Si es <code class="inline">false</code>, <code class="inline">/nshop</code> no abre ningún menú. Solo
+          siguen funcionando <code class="inline">/nshop &lt;tienda&gt;</code>, <code class="inline">/nshop reload</code>
+          y <code class="inline">/sell</code>. Útil para repartir el acceso solo por carteles/NPCs.</td></tr>
+        <tr><td><code class="field">default-economy</code></td><td class="type">string</td>
+          <td>ID de economía de NBank usada cuando un item no define su propio <code class="inline">economy</code>.</td></tr>
+        <tr><td><code class="field">use-short-price-format</code></td><td class="type">boolean</td>
+          <td><code class="inline">false</code> = formato largo. <code class="inline">true</code> = formato corto/abreviado
+          (ej. <code class="inline">1.2K</code>), delegado a NBank.</td></tr>
+        <tr><td><code class="field">return-to-shop-on-close</code></td><td class="type">boolean</td>
+          <td>Si al cerrar el menú de confirmar se vuelve a abrir automáticamente la tienda de origen.</td></tr>
+        <tr><td><code class="field">confirm-cooldown-ticks</code></td><td class="type">int (ticks)</td>
+          <td>Tiempo mínimo entre confirmar una operación y la siguiente, para evitar dupes por doble-click.</td></tr>
+        <tr><td><code class="field">round-prices</code></td><td class="type">enum</td>
+          <td><code class="inline">NONE</code>, <code class="inline">UP</code>, <code class="inline">DOWN</code> o
+          <code class="inline">NEAREST</code> — redondeo del precio final antes de cobrar/pagar.</td></tr>
+        <tr><td><code class="field">drop-item-if-inventory-full</code></td><td class="type">boolean</td>
+          <td>Si es <code class="inline">true</code>, un item comprado con el inventario lleno se dropea a los pies
+          del jugador; si es <code class="inline">false</code>, la compra se cancela y se devuelve el dinero.</td></tr>
+      </table>
+
+      <h3 class="sub">click-actions</h3>
+      <p>Define qué hace cada tipo de click dentro de una tienda (no dentro del menú de confirmar).</p>
+      <div class="code-block">
+        <div class="bar"><span>config.yml</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">click-actions:
+  LEFT: BUY
+  RIGHT: SELL
+  SHIFT_RIGHT: SELL_ALL
+  MIDDLE: SELL_ALL</code></pre>
+      </div>
+      <p>Valores válidos: <code class="inline">BUY</code>, <code class="inline">SELL</code>,
+      <code class="inline">SELL_ALL</code>, <code class="inline">NONE</code>. Con
+      <code class="field-inline"></code><code class="inline">open-confirm-menu-on-click: true</code> (el default),
+      <code class="inline">BUY</code>/<code class="inline">SELL</code> abren el menú de cantidad de
+      <code class="inline">confirm-menu.yml</code> en vez de ejecutar la operación al instante.
+      <code class="inline">SELL_ALL</code> nunca usa ese menú: vende todo de una vez.</p>
+
+      <h3 class="sub">sell-command</h3>
+      <table class="kv-table">
+        <tr><th>Clave</th><th>Tipo</th><th>Descripción</th></tr>
+        <tr><td><code class="field">enabled</code></td><td class="type">boolean</td><td>Activa/desactiva <code class="inline">/sell hand</code> y <code class="inline">/sell all</code> por completo.</td></tr>
+        <tr><td><code class="field">hand.sell-full-stack</code></td><td class="type">boolean</td><td>Si vende todo el stack en mano o siempre de a 1.</td></tr>
+        <tr><td><code class="field">hand.exclude-free-items</code></td><td class="type">boolean</td><td>Ignora items cuyo precio de venta es 0.</td></tr>
+        <tr><td><code class="field">all.exclude-armor-slots</code></td><td class="type">boolean</td><td>Si <code class="inline">/sell all</code> ignora la armadura puesta.</td></tr>
+        <tr><td><code class="field">all.exclude-offhand</code></td><td class="type">boolean</td><td>Si <code class="inline">/sell all</code> ignora el off-hand.</td></tr>
+        <tr><td><code class="field">all.detailed-summary</code></td><td class="type">boolean</td><td>Si es <code class="inline">true</code>, envía un resumen item por item en vez de un único total.</td></tr>
+      </table>
+
+      <h3 class="sub">disable-shops-in-gamemodes / disable-shops-in-worlds</h3>
+      <p>Listas de <code class="inline">GameMode</code> (ej. <code class="inline">SPECTATOR</code>) y de nombres de
+      mundo donde las tiendas quedan bloqueadas. Los permisos <code class="inline">nshop.bypass.gamemode</code> y
+      <code class="inline">nshop.bypass.world</code> ignoran estos bloqueos individualmente.</p>
+
+      <h3 class="sub">transaction-log</h3>
+      <p>Log técnico de consola (no es un mensaje de <code class="inline">messages.yml</code>) para auditoría de
+      compras/ventas. Admite placeholders <code class="inline">%player%</code>, <code class="inline">%amount%</code>,
+      <code class="inline">%item%</code>, <code class="inline">%price%</code>, <code class="inline">%economy%</code>,
+      <code class="inline">%shop%</code> en <code class="inline">format-buy</code>, <code class="inline">format-sell</code>
+      y <code class="inline">format-sell-all</code>.</p>
+
+      <h3 class="sub">gui-sounds</h3>
+      <p>Sonidos de <em>navegación</em> de menús (<code class="inline">open-main-menu</code>,
+      <code class="inline">open-shop</code>, <code class="inline">switch-page</code>,
+      <code class="inline">select-item</code>, <code class="inline">change-amount</code>,
+      <code class="inline">close-menu</code>) — cada uno con <code class="inline">enabled</code>,
+      <code class="inline">sound</code> (nombre de <code class="inline">Sound</code> de Bukkit),
+      <code class="inline">volume</code> y <code class="inline">pitch</code>. Son independientes de los sonidos de
+      <em>resultado</em> de compra/venta, que se configuran con más detalle en <a href="#messages-yml" class="inline-link">messages.yml</a>.</p>
+
+      <h3 class="sub">default-item-settings</h3>
+      <p>Reglas por defecto para <em>vender de vuelta</em>, aplicadas a todos los items de todas las tiendas
+      (cada item puede sobreescribirlas individualmente):</p>
+      <table class="kv-table">
+        <tr><th>Clave</th><th>Descripción</th></tr>
+        <tr><td><code class="field">compare-display-name</code></td><td>Si es <code class="inline">false</code>, vender solo compara el material — un item renombrado se vende igual.</td></tr>
+        <tr><td><code class="field">strip-meta-on-buy</code></td><td>Quita nombre/lore personalizados al item apenas se compra.</td></tr>
+        <tr><td><code class="field">compare-damage</code></td><td>Si se compara también la durabilidad/daño del item al venderlo.</td></tr>
+      </table>
+    </section>
+
+    <!-- ======================= MESSAGES.YML ======================= -->
+    <section class="doc" id="messages-yml">
+      <p class="kicker">Configuración</p>
+      <h2>messages.yml</h2>
+      <p class="intro">Todo mensaje que un jugador puede recibir usando la tienda vive acá — los únicos textos que
+      no pasan por este archivo son los logs internos de consola al arrancar/apagar el plugin.</p>
+
+      <h3 class="sub">Cinco canales independientes</h3>
+      <p>Cada entrada de mensaje puede activar, todos a la vez si querés, estos cinco canales:</p>
+      <div class="grid-3">
+        <div class="card">
+          <b>message</b>
+          <p class="muted" style="margin:6px 0 0;">Chat normal. Vacío (<code class="inline">""</code>) = no envía nada por chat.</p>
+        </div>
+        <div class="card">
+          <b>sound</b>
+          <p class="muted" style="margin:6px 0 0;">Sonido reproducido al jugador, con volumen y pitch propios.</p>
+        </div>
+        <div class="card">
+          <b>title / subtitle</b>
+          <p class="muted" style="margin:6px 0 0;">Título grande y subtítulo, activables por separado el uno del otro.</p>
+        </div>
+        <div class="card">
+          <b>actionbar</b>
+          <p class="muted" style="margin:6px 0 0;">Texto sobre la barra de items.</p>
+        </div>
+        <div class="card">
+          <b>bossbar</b>
+          <p class="muted" style="margin:6px 0 0;">Solo en algunos mensajes: barra de jefe con color, estilo y progreso.</p>
+        </div>
+      </div>
+      <p>Si un mensaje no activa ningún canal (ni siquiera <code class="inline">message</code>), simplemente no pasa
+      nada — es la forma de desactivarlo por completo.</p>
+
+      <div class="code-block">
+        <div class="bar"><span>messages.yml — anatomía de un mensaje</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">item-bought:
+  message: '%prefix%&aCompraste &f%amount%x %item% &apor &f%price% &a(%economy%).'
+  sound:
+    enabled: true
+    name: ENTITY_PLAYER_LEVELUP
+    volume: 1.0
+    pitch: 1.0
+  title:
+    enabled: false
+    text: ''
+    fade-in: 10
+    stay: 30
+    fade-out: 10
+  subtitle:
+    enabled: false
+    text: ''
+  actionbar:
+    enabled: false
+    text: ''</code></pre>
+      </div>
+
+      <h3 class="sub">Placeholders comunes</h3>
+      <p>No todos aplican a todos los mensajes — cada bloque del archivo indica cuáles admite justo arriba.</p>
+      <table class="kv-table">
+        <tr><th>Placeholder</th><th>Significado</th></tr>
+        <tr><td><code class="field">%player%</code></td><td>Nombre del jugador.</td></tr>
+        <tr><td><code class="field">%amount%</code></td><td>Cantidad comprada/vendida (o de usos, según el mensaje).</td></tr>
+        <tr><td><code class="field">%item%</code></td><td>Nombre a mostrar del item.</td></tr>
+        <tr><td><code class="field">%price%</code></td><td>Precio ya formateado con el símbolo/nombre de la economía.</td></tr>
+        <tr><td><code class="field">%economy%</code></td><td>Nombre a mostrar de la economía (de NBank).</td></tr>
+        <tr><td><code class="field">%balance%</code></td><td>Saldo actual del jugador en esa economía.</td></tr>
+        <tr><td><code class="field">%shop%</code></td><td>Nombre a mostrar de la tienda.</td></tr>
+        <tr><td><code class="field">%page%</code></td><td>Número de página actual.</td></tr>
+        <tr><td><code class="field">%permission%</code> / <code class="field">%command%</code></td><td>Nodo de permiso / subcomando involucrado en el error.</td></tr>
+      </table>
+
+      <h3 class="sub">Categorías del archivo</h3>
+      <div class="grid-2">
+        <div class="card">
+          <b>general</b>
+          <p class="muted" style="margin:6px 0 0;">Permisos, validaciones de comando, ayuda, errores de tienda/página/economía inválida, bloqueo por gamemode/mundo, <code class="inline">custom-item-unavailable</code>, <code class="inline">nbank-unavailable</code>.</p>
+        </div>
+        <div class="card">
+          <b>shop</b>
+          <p class="muted" style="margin:6px 0 0;"><code class="inline">item-bought</code>, <code class="inline">item-bought-free</code>, <code class="inline">item-cannot-afford</code>, <code class="inline">item-cannot-buy</code>, <code class="inline">item-cannot-sell</code>, <code class="inline">item-full-inventory</code>, <code class="inline">item-sold</code>, <code class="inline">item-sold-free</code>, <code class="inline">item-not-enough</code>.</p>
+        </div>
+        <div class="card">
+          <b>sellall / sellhand</b>
+          <p class="muted" style="margin:6px 0 0;">Resultados de <code class="inline">/sell all</code> y <code class="inline">/sell hand</code>: <code class="inline">sold</code>, <code class="inline">no-items</code> / <code class="inline">no-item</code>, <code class="inline">disabled</code>, <code class="inline">cannot-sell</code>.</p>
+        </div>
+        <div class="card">
+          <b>confirm</b>
+          <p class="muted" style="margin:6px 0 0;"><code class="inline">invalid-quantity</code>, <code class="inline">cancelled</code>, <code class="inline">on-cooldown</code>, <code class="inline">amount-max-reached</code>, <code class="inline">amount-min-reached</code> — resultados del menú de cantidad.</p>
+        </div>
+      </div>
+
+      <div class="callout note">
+        <strong>El prefijo</strong>
+        <code class="inline">prefix: '&8[&a&lNShop&8] &7'</code> se define una sola vez al principio del archivo y se
+        referencia con <code class="inline">%prefix%</code> dentro de cualquier <code class="inline">message</code>.
+      </div>
+    </section>
+
+    <!-- ======================= MAIN MENU ======================= -->
+    <section class="doc" id="main-menu">
+      <p class="kicker">Configuración</p>
+      <h2>menus/main-menu.yml</h2>
+      <p class="intro">El menú que abre <code class="inline">/nshop</code>. Cada entrada dentro de
+      <code class="inline">categories</code> es un botón — normalmente abre una tienda, pero también puede ejecutar
+      una acción directa como <code class="inline">sell-hand</code>.</p>
+
+      <div class="code-block">
+        <div class="bar"><span>menus/main-menu.yml</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">title: '&8&lNShop &7- &fMenu Principal'
+rows: 3
+
+filler:
+  enabled: true
+  material: GRAY_STAINED_GLASS_PANE
+  displayname: ' '
+
+categories:
+
+  gear:
+    shop-id: gear        # debe ser igual al archivo shops/gear.yml (sin .yml)
+    slot: 14
+    material: TOTEM_OF_UNDYING
+    displayname: '&d&lEquipamiento'
+    lore:
+      - '&7Objetos utiles de combate'
+      - '&7y exploracion.'
+
+  sell-hand:
+    action: sell-hand     # en vez de shop-id: ejecuta /sell hand directamente
+    slot: 16
+    material: HOPPER
+    displayname: '&b&lVender lo que tengo en la mano'</code></pre>
+      </div>
+
+      <table class="kv-table">
+        <tr><th>Clave</th><th>Descripción</th></tr>
+        <tr><td><code class="field">shop-id</code></td><td>Abre esa tienda. Alternativa a <code class="inline">action</code>.</td></tr>
+        <tr><td><code class="field">action</code></td><td>Ejecuta una acción del plugin en vez de abrir una tienda (ej. <code class="inline">sell-hand</code>).</td></tr>
+        <tr><td><code class="field">material</code> / <code class="field">head: self</code> / <code class="field">texture-value</code> / <code class="field">texture-url</code></td><td>Ícono del botón — mismas opciones de cabeza que NBank.</td></tr>
+        <tr><td><code class="field">glow</code></td><td>Aplica brillo de encantado sin mostrar el encantamiento.</td></tr>
+        <tr><td><code class="field">filler</code></td><td>Relleno decorativo de los slots vacíos del inventario.</td></tr>
+      </table>
+    </section>
+
+    <!-- ======================= CONFIRM MENU ======================= -->
+    <section class="doc" id="confirm-menu">
+      <p class="kicker">Configuración</p>
+      <h2>menus/confirm-menu.yml</h2>
+      <p class="intro">Se abre cuando <code class="inline">open-confirm-menu-on-click: true</code> y el jugador
+      hace click sobre un item de una tienda. Deja elegir la cantidad antes de confirmar la operación.</p>
+
+      <table class="kv-table">
+        <tr><th>Placeholder</th><th>Significado</th></tr>
+        <tr><td><code class="field">%item-name%</code></td><td>Nombre del item que se está comprando/vendiendo.</td></tr>
+        <tr><td><code class="field">%amount%</code></td><td>Cantidad actualmente seleccionada.</td></tr>
+        <tr><td><code class="field">%price%</code></td><td>Precio total ya calculado para esa cantidad.</td></tr>
+        <tr><td><code class="field">%economy%</code></td><td>Nombre de la economía usada.</td></tr>
+        <tr><td><code class="field">%mode%</code></td><td><em>"Comprar"</em> o <em>"Vender"</em> según corresponda.</td></tr>
+      </table>
+
+      <div class="code-block">
+        <div class="bar"><span>menus/confirm-menu.yml (recortado)</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">title: '&8&l%mode% &7- &f%item-name%'
+rows: 4
+
+item-preview:
+  slot: 13
+  lore:
+    - ''
+    - '&7Cantidad: &f%amount%'
+    - '&7Precio total: &f%price% &7(%economy%)'
+
+buttons:
+  add-1:    { slot: 20, material: LIME_STAINED_GLASS_PANE, displayname: '&a+1',  amount-delta: 1 }
+  add-10:   { slot: 21, material: LIME_STAINED_GLASS_PANE, displayname: '&a+10', amount-delta: 10 }
+  add-64:   { slot: 22, material: LIME_STAINED_GLASS_PANE, displayname: '&a+64 (stack)', amount-delta: 64 }
+  remove-1: { slot: 6,  material: RED_STAINED_GLASS_PANE,  displayname: '&c-1',  amount-delta: -1 }
+  confirm:  { slot: 31, material: LIME_DYE, displayname: '&a&l✔ Confirmar' }
+  cancel:   { slot: 30, material: RED_DYE,  displayname: '&c&l✘ Cancelar' }
+  back:     { slot: 27, material: ARROW,    displayname: '&e&l← Regresar' }</code></pre>
+      </div>
+      <p>Cada botón de <code class="inline">add-*</code>/<code class="inline">remove-*</code> suma o resta
+      <code class="inline">amount-delta</code> a la cantidad seleccionada. <code class="inline">confirm</code>
+      ejecuta la compra/venta con la cantidad actual; <code class="inline">cancel</code>/<code class="inline">back</code>
+      vuelven a la tienda sin hacer nada.</p>
+    </section>
+
+    <!-- ======================= TIENDAS FUNDAMENTOS ======================= -->
+    <section class="doc" id="tiendas">
+      <p class="kicker">Tiendas</p>
+      <h2>Fundamentos de shops/*.yml</h2>
+      <p class="intro">Cada archivo dentro de <code class="inline">shops/</code> es una tienda completa: su propio
+      título, tamaño de inventario, economía por defecto, botón de "volver" y lista de items.</p>
+
+      <div class="code-block">
+        <div class="bar"><span>shops/blocks.yml — cabecera</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">title: '&8&lTienda &7- &aBloques'
+rows: 4
+
+economy: money                 # economia por defecto de esta tienda
+
+permission-required: false
+# permission: nshop.shop.blocks
+
+back-button:
+  slot: 31
+  material: ARROW
+  displayname: '&e&l← Volver al menu'
+
+filler:
+  enabled: true
+  material: BLACK_STAINED_GLASS_PANE
+  displayname: ' '
+
+items:
+  stone:
+    material: STONE
+    displayname: '&fPiedra'
+    slot: 10
+    amount: 64
+    buy-price: 2
+    sell-price: 1</code></pre>
+      </div>
+
+      <table class="kv-table">
+        <tr><th>Clave (nivel tienda)</th><th>Descripción</th></tr>
+        <tr><td><code class="field">title</code></td><td>Título del inventario.</td></tr>
+        <tr><td><code class="field">rows</code></td><td>Filas del inventario (máx. 6). Si tenés más items de los que caben, subí <code class="inline">rows</code> o creá otra tienda.</td></tr>
+        <tr><td><code class="field">economy</code></td><td>ID de economía de NBank por defecto para todos los items de esta tienda.</td></tr>
+        <tr><td><code class="field">permission-required</code> / <code class="field">permission</code></td><td>Restringe el acceso a esta tienda a un permiso específico. Si es <code class="inline">false</code>, cualquiera entra.</td></tr>
+        <tr><td><code class="field">back-button</code></td><td>Botón que vuelve al menú principal (slot, material, nombre).</td></tr>
+        <tr><td><code class="field">filler</code></td><td>Relleno decorativo de los slots vacíos.</td></tr>
+      </table>
+
+      <div class="callout note">
+        <strong>Un archivo = una tienda</strong>
+        No hace falta registrar la tienda en ningún otro lado: NShop escanea toda la carpeta <code class="inline">shops/</code>
+        al iniciar y al hacer <code class="inline">/nshop reload</code>. Para que aparezca un botón en el menú principal,
+        agregala vos mismo en <a href="#main-menu" class="inline-link">main-menu.yml</a> con su <code class="inline">shop-id</code>.
+      </div>
+    </section>
+
+    <!-- ======================= ITEMS NORMALES ======================= -->
+    <section class="doc" id="items-normales">
+      <p class="kicker">Tiendas</p>
+      <h2>Items normales</h2>
+      <p class="intro">La forma más simple de vender algo: un material vanilla con precio de compra y/o venta.</p>
+
+      <table class="kv-table">
+        <tr><th>Clave</th><th>Tipo</th><th>Descripción</th></tr>
+        <tr><td><code class="field">material</code></td><td class="type">Material</td><td>Material de Bukkit del item.</td></tr>
+        <tr><td><code class="field">displayname</code></td><td class="type">string</td><td>Nombre a mostrar en el menú. Vacío = usa el nombre vanilla del item.</td></tr>
+        <tr><td><code class="field">lore</code></td><td class="type">lista</td><td>Lore mostrado en el menú. Admite <code class="inline">%buy-price%</code> y <code class="inline">%sell-price%</code>.</td></tr>
+        <tr><td><code class="field">amount</code></td><td class="type">int</td><td>Unidades que se compran/venden por "operación" (por click, o por unidad de cantidad en el menú de confirmar).</td></tr>
+        <tr><td><code class="field">buy-price</code></td><td class="type">double</td><td>Precio de compra. Omitilo o poné <code class="inline">-1</code> para que no se pueda comprar.</td></tr>
+        <tr><td><code class="field">sell-price</code></td><td class="type">double</td><td>Precio de venta. Omitilo o poné <code class="inline">-1</code> para que no se pueda vender.</td></tr>
+        <tr><td><code class="field">economy</code></td><td class="type">string</td><td>(Opcional) sobreescribe la economía de la tienda para este item puntual.</td></tr>
+        <tr><td><code class="field">permission</code></td><td class="type">string</td><td>(Opcional) permiso requerido para ver/comprar este item específico.</td></tr>
+        <tr><td><code class="field">slot</code></td><td class="type">int</td><td>Posición en el inventario de la tienda.</td></tr>
+      </table>
+
+      <div class="callout warn">
+        <strong>El item entregado no lleva nombre/lore</strong>
+        Para items normales, lo que recibe el jugador es el material vanilla puro (sin el <code class="inline">displayname</code>/<code class="inline">lore</code> de arriba): esos campos son solo para el menú. Si necesitás que el item entregado tenga su propio nombre/lore/encantamientos, usá un <a href="#custom-item" class="inline-link">item personalizado</a>.
+      </div>
+    </section>
+
+    <!-- ======================= ITEMS DE COMANDO ======================= -->
+    <section class="doc" id="items-comando">
+      <p class="kicker">Tiendas</p>
+      <h2>Items de comando</h2>
+      <p class="intro">En vez de entregar un item físico, ejecutan un comando por consola al comprarse. Útil para
+      vender kits, rangos, o cualquier cosa que ya gestione otro plugin.</p>
+
+      <div class="code-block">
+        <div class="bar"><span>shops/gear.yml</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">feather_falling_kit:
+  material: FEATHER
+  displayname: '&bKit: Caida de Pluma'
+  slot: 15
+  amount: 1
+  buy-price: 500
+  command: 'give %player% diamond_boots{Enchantments:[{id:"minecraft:feather_falling",lvl:4}]} %amount%'
+  lore:
+    - '&7Da unas botas con Caida de'
+    - '&7Pluma IV al comprar.'
+    - '&7Precio de compra: &a%buy-price% Tokens'
+    - '&8Este item no se puede vender.'</code></pre>
+      </div>
+      <p><code class="inline">command</code> admite <code class="inline">%player%</code> y
+      <code class="inline">%amount%</code>. Un item con <code class="inline">command</code> definido
+      <b>no se puede vender de vuelta</b> — es intencional, ya que NShop no sabe qué entregó exactamente el comando.</p>
+    </section>
+
+    <!-- ======================= CUSTOM ITEM ======================= -->
+    <section class="doc" id="custom-item">
+      <p class="kicker">Tiendas</p>
+      <h2>Items personalizados <span class="pill pill-new">100% nativo</span></h2>
+      <p class="intro">NShop genera el ItemStack completo por su cuenta — material, nombre, lore, encantamientos,
+      atributos, flags, modelo, acciones, efectos pasivos y usos — sin depender de ningún plugin externo de items.
+      Todo se declara dentro del bloque <code class="inline">custom-item</code> de un producto.</p>
+
+      <h3 class="sub">Dos fuentes de lore, independientes</h3>
+      <p>Un producto con <code class="inline">custom-item</code> tiene <b>dos lores separados por defecto</b>:</p>
+      <div class="grid-2">
+        <div class="card">
+          <b>lore:</b> <span class="muted">(nivel del producto)</span>
+          <p class="muted" style="margin:8px 0 0;">Se ve <b>solo dentro del menú de la tienda</b>. Nunca llega al item que recibe el jugador, salvo que lo pidas explícitamente.</p>
+        </div>
+        <div class="card">
+          <b>custom-item.lore:</b>
+          <p class="muted" style="margin:8px 0 0;">Es el lore <b>del item que el jugador recibe</b> al comprarlo. Totalmente independiente del anterior.</p>
+        </div>
+      </div>
+      <p style="margin-top:14px;">Si querés que el lore del menú (por ejemplo el precio) <em>también</em> aparezca en
+      el item entregado, activalo con <code class="inline">custom-item.append-shop-lore: true</code> — el default es
+      <code class="inline">false</code>. Cuando está activo, se agrega en este orden: lore propio de
+      <code class="inline">custom-item.lore</code> → lore del menú (si <code class="inline">append-shop-lore</code>) →
+      guía (si está activada) → línea de usos (si <code class="inline">uses.enabled</code>).</p>
+
+      <h3 class="sub">Ejemplo completo</h3>
+      <div class="code-block">
+        <div class="bar"><span>shops/gear.yml — custom_apple</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">custom_apple:
+  material: APPLE
+  slot: 16
+  amount: 1
+  buy-price: 750
+  economy: money
+  lore:
+    - '&7Precio de compra: &a%buy-price%'
+    - '&8Lore propio de la tienda.'
+  custom-item:
+    source: 'nshop:manzana_fortuna'
+    append-shop-lore: true
+    material: APPLE
+    displayname: '&6Manzana especial'
+    lore:
+      - '&7Manzana de la fortuna'
+      - '&7Otorga beneficios al consumirla.'
+    enchantments:
+      luck: 1
+    attributes:
+      LUCK:
+        amount: 1
+        operation: ADD_NUMBER
+        slot: HAND
+    actions:
+      curar:
+        click: RIGHT_CLICK
+        type: player_command
+        value: 'effect give %player% regeneration 10 1 true'
+      sonido:
+        click: RIGHT_CLICK
+        type: sound
+        value: 'ENTITY_PLAYER_LEVELUP:1:1'
+    effects:
+      buena_suerte:
+        type: LUCK
+        slot: HAND
+        duration: 40
+        amplifier: 0
+    actions-enabled: true
+    effects-enabled: true
+    show-enchants-in-guide: true
+    guide:
+      enabled: true
+      lore:
+        - '&8&m-----------------------------'
+        - '&e&lGuia del item'
+        - '&7Usa &fclick derecho &7para activar sus acciones.'
+        - '&8&m-----------------------------'
+    uses:
+      enabled: true
+      max: 10
+      consume-on-interact: true
+      consume-click: RIGHT_CLICK
+      totem: false
+      lore: '&7Usos restantes: &e%uses%&7/&e%max_uses%'</code></pre>
+      </div>
+
+      <h3 class="sub">Campos de identidad y apariencia</h3>
+      <table class="kv-table">
+        <tr><th>Clave</th><th>Tipo</th><th>Descripción</th></tr>
+        <tr><td><code class="field">source</code></td><td class="type">string</td><td>ID único del item personalizado. Se usa para reconocerlo luego en el inventario del jugador (acciones, usos, totem). Cualquier texto sirve; un prefijo tipo <code class="inline">nshop:algo</code> es solo convención.</td></tr>
+        <tr><td><code class="field">material</code></td><td class="type">Material</td><td>Material base del item entregado (puede diferir del material mostrado en el menú).</td></tr>
+        <tr><td><code class="field">displayname</code></td><td class="type">string</td><td>Nombre del item entregado.</td></tr>
+        <tr><td><code class="field">lore</code></td><td class="type">lista</td><td>Lore propio del item entregado (independiente del lore del menú, ver arriba).</td></tr>
+        <tr><td><code class="field">append-shop-lore</code></td><td class="type">boolean <span class="pill pill-default">default: false</span></td><td>Si se agrega también el <code class="inline">lore:</code> del menú al item entregado.</td></tr>
+        <tr><td><code class="field">custom-model-data</code></td><td class="type">int</td><td>Custom Model Data para resource packs.</td></tr>
+        <tr><td><code class="field">unbreakable</code></td><td class="type">boolean</td><td>Marca el item como irrompible.</td></tr>
+        <tr><td><code class="field">item-flags</code></td><td class="type">lista</td><td>Flags de Bukkit, ej. <code class="inline">HIDE_ATTRIBUTES</code>, <code class="inline">HIDE_ENCHANTS</code>.</td></tr>
+        <tr><td><code class="field">enchantments</code></td><td class="type">mapa</td><td><code class="inline">encantamiento: nivel</code>, ej. <code class="inline">sharpness: 5</code>.</td></tr>
+      </table>
+
+      <h3 class="sub">Variables disponibles en cualquier lore de custom-item</h3>
+      <p><code class="inline">%buy-price%</code>, <code class="inline">%sell-price%</code>,
+      <code class="inline">%amount%</code> y <code class="inline">%economy%</code> se resuelven tanto en el lore del
+      menú como en <b>todo</b> el lore del item entregado (lore propio, guía y línea de usos). <code class="inline">%uses%</code>
+      y <code class="inline">%max_uses%</code> solo tienen sentido dentro de <code class="inline">uses.lore</code>.</p>
+    </section>
+
+    <!-- ======================= USOS ======================= -->
+    <section class="doc" id="usos">
+      <p class="kicker">Tiendas</p>
+      <h2>Usos por instancia</h2>
+      <p class="intro">Los items con usos se entregan como instancias individuales, cada una con un identificador
+      propio guardado en su NBT. Esto evita que 10 items compartan un mismo contador al apilarse en el inventario.</p>
+
+      <div class="code-block">
+        <div class="bar"><span>custom-item.uses</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">uses:
+  enabled: true
+  max: 10                       # -1 = usos infinitos · 0/sin definir = sin efecto real
+  consume-on-interact: true
+  consume-click: RIGHT_CLICK    # RIGHT_CLICK, LEFT_CLICK, SHIFT_RIGHT_CLICK, SHIFT_LEFT_CLICK, ANY
+  totem: false
+  lore: '&7Usos restantes: &e%uses%&7/&e%max_uses%'</code></pre>
+      </div>
+
+      <table class="kv-table">
+        <tr><th>Clave</th><th>Descripción</th></tr>
+        <tr><td><code class="field">enabled</code></td><td>Activa el sistema de usos para este item.</td></tr>
+        <tr><td><code class="field">max</code></td><td><code class="inline">N</code> (N&gt;0) = el item se gasta tras N usos · <code class="inline">-1</code> = usos infinitos, nunca se gasta · <code class="inline">0</code>/sin definir = sin efecto aunque <code class="inline">enabled: true</code>.</td></tr>
+        <tr><td><code class="field">consume-on-interact</code></td><td>Si el click configurado en <code class="inline">consume-click</code> gasta un uso.</td></tr>
+        <tr><td><code class="field">consume-click</code></td><td>Qué click gasta el uso.</td></tr>
+        <tr><td><code class="field">totem</code></td><td>Si <code class="inline">true</code>, un uso se gasta también cuando el item resucita al jugador (Totem of Undying personalizado).</td></tr>
+        <tr><td><code class="field">lore</code></td><td>Plantilla de la línea de usos. Se vuelve a renderizar por completo, desde esta misma plantilla, cada vez que se gasta un uso — así el número que ves siempre es el real, nunca un valor congelado.</td></tr>
+      </table>
+
+      <ul style="margin:20px 0; padding-left:20px;">
+        <li>Al llegar a 9, 8, 7... el lore se actualiza en vivo.</li>
+        <li>En el último uso, el item desaparece del inventario.</li>
+        <li>Si <code class="inline">totem: true</code>, el mismo item puede resucitar al jugador varias veces: con 10 usos, permanece hasta gastar los 10.</li>
+        <li>El sistema funciona aunque el item no tenga ninguna acción configurada.</li>
+        <li>Cada click físico resta como máximo un uso: NShop ignora cualquier segundo evento de interacción que la
+        plataforma llegue a disparar para el mismo click.</li>
+      </ul>
+    </section>
+
+    <!-- ======================= ACCIONES / EFECTOS / ATRIBUTOS ======================= -->
+    <section class="doc" id="acciones-efectos">
+      <p class="kicker">Tiendas</p>
+      <h2>Acciones, efectos y atributos</h2>
+      <p class="intro">Tres formas de hacer que un item personalizado haga algo, cada una con su propio disparador.</p>
+
+      <h3 class="sub">Acciones — <code class="inline">custom-item.actions</code></h3>
+      <p>Se disparan según el <code class="inline">click</code> configurado
+      (<code class="inline">RIGHT_CLICK</code>, <code class="inline">LEFT_CLICK</code>,
+      <code class="inline">SHIFT_RIGHT_CLICK</code>, <code class="inline">SHIFT_LEFT_CLICK</code>, o
+      <code class="inline">ANY</code>/<code class="inline">ALL</code> para cualquiera).</p>
+      <table class="kv-table">
+        <tr><th>type</th><th>value</th></tr>
+        <tr><td><code class="field">player_command</code></td><td>Comando ejecutado como el jugador. Admite <code class="inline">%player%</code>.</td></tr>
+        <tr><td><code class="field">console_command</code></td><td>Comando ejecutado por consola. Admite <code class="inline">%player%</code>.</td></tr>
+        <tr><td><code class="field">sound</code></td><td>Formato <code class="inline">SONIDO:volumen:pitch</code>, ej. <code class="inline">ENTITY_PLAYER_LEVELUP:1:1</code>.</td></tr>
+        <tr><td><code class="field">message</code></td><td>Mensaje de chat directo al jugador (admite color).</td></tr>
+      </table>
+      <p><code class="inline">custom-item.cooldown</code> (en segundos) limita cada cuánto un jugador puede volver a
+      disparar las acciones del mismo item. <code class="inline">actions-enabled</code>
+      (<code class="inline">true</code> por defecto) permite desactivar la ejecución sin borrar la configuración.</p>
+
+      <h3 class="sub">Efectos pasivos — <code class="inline">custom-item.effects</code></h3>
+      <p>Se reaplican cada segundo mientras el jugador tenga el item en el slot correspondiente.</p>
+      <table class="kv-table">
+        <tr><th>Clave</th><th>Descripción</th></tr>
+        <tr><td><code class="field">type</code></td><td>Nombre de <code class="inline">PotionEffectType</code> de Bukkit.</td></tr>
+        <tr><td><code class="field">slot</code></td><td><code class="inline">HAND</code>, <code class="inline">OFF_HAND</code>, <code class="inline">HEAD</code>, <code class="inline">CHEST</code>, <code class="inline">LEGS</code>, <code class="inline">FEET</code> o <code class="inline">ANY</code> (default).</td></tr>
+        <tr><td><code class="field">duration</code></td><td>Duración del efecto en ticks, reaplicada cada segundo.</td></tr>
+        <tr><td><code class="field">amplifier</code></td><td>Nivel del efecto (0 = nivel I).</td></tr>
+      </table>
+      <p><code class="inline">effects-enabled</code> (<code class="inline">true</code> por defecto) desactiva la
+      aplicación de efectos sin borrar la configuración.</p>
+
+      <h3 class="sub">Atributos — <code class="inline">custom-item.attributes</code> <span class="pill pill-new">con slot</span></h3>
+      <p>Modificadores de atributos vanilla de Minecraft, aplicados directamente al item (visibles en el tooltip
+      salvo que uses <code class="inline">HIDE_ATTRIBUTES</code> en <code class="inline">item-flags</code>).</p>
+      <table class="kv-table">
+        <tr><th>Clave</th><th>Descripción</th></tr>
+        <tr><td><code class="field">amount</code></td><td>Magnitud del modificador.</td></tr>
+        <tr><td><code class="field">operation</code></td><td><code class="inline">ADD_NUMBER</code>, <code class="inline">ADD_SCALAR</code> o <code class="inline">MULTIPLY_SCALAR_1</code>.</td></tr>
+        <tr><td><code class="field">slot</code></td><td>Igual que en los efectos, más <code class="inline">ARMOR</code> (cualquier pieza de armadura). Sin definir = <code class="inline">ANY</code>, aplica en cualquier lado.</td></tr>
+      </table>
+      <div class="code-block">
+        <div class="bar"><span>custom-item.attributes</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">attributes:
+  ATTACK_DAMAGE:
+    amount: 5
+    operation: ADD_NUMBER
+    slot: HAND        # solo aplica con el item en la mano
+  ATTACK_SPEED:
+    amount: 0.2
+    operation: ADD_SCALAR
+    slot: HAND</code></pre>
+      </div>
+
+      <h3 class="sub">Guía del item — <code class="inline">custom-item.guide</code></h3>
+      <p>Un bloque de lore extra, opcional, pensado para explicarle al jugador cómo usar el item. Si
+      <code class="inline">guide.lore</code> está vacío, NShop genera una guía automática listando usos, acciones,
+      efectos, encantamientos y cooldown configurados (según <code class="inline">show-enchants-in-guide</code>).
+      Si definís tu propio <code class="inline">guide.lore</code>, se usa tal cual.</p>
+    </section>
+
+    <!-- ======================= COLORES ======================= -->
+    <section class="doc" id="colores">
+      <p class="kicker">Referencia</p>
+      <h2>Colores y variables</h2>
+      <p class="intro">En cualquier texto de NShop (nombres, lore, mensajes) podés mezclar libremente varios
+      formatos de color en la misma línea.</p>
+
+      <div class="colorstrip">
+        <span>&amp;a &amp;b &amp;c ... — legacy</span>
+        <span>&amp;l &amp;o &amp;m &amp;n &amp;k &amp;r — formato</span>
+        <span>&amp;#RRGGBB / #RRGGBB — hex</span>
+        <span>&amp;x&amp;R&amp;R&amp;G&amp;G&amp;B&amp;B — hex legacy</span>
+        <span>&lt;red&gt; &lt;bold&gt; &lt;gradient:...&gt; — MiniMessage</span>
+      </div>
+
+      <p>Una línea que <b>no</b> tiene ningún <code class="inline">&lt;</code> se interpreta directamente con el
+      motor de colores nativo de Adventure — el mismo que usa Minecraft — así que <code class="inline">&amp;a&amp;lHola</code>
+      se comporta exactamente igual que en cualquier mensaje vanilla. Si la línea sí trae un
+      <code class="inline">&lt;</code>, se traducen primero los códigos <code class="inline">&amp;</code>/hex a tags
+      de MiniMessage y se interpreta todo junto, permitiendo mezclar ambos formatos:</p>
+
+      <div class="code-block">
+        <div class="bar"><span>ejemplo de mezcla</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">lore:
+  - '&aPrecio: <bold>&#55AAFF10</bold> &7monedas'</code></pre>
+      </div>
+
+      <div class="callout warn">
+        <strong>Tags de MiniMessage mal escritos</strong>
+        Si falta el <code class="inline">&lt;</code> o el <code class="inline">&gt;</code> de cierre de un tag, el
+        texto se sigue mostrando igual con sus colores <code class="inline">&amp;</code>/hex, y en la consola aparece
+        un aviso con el texto exacto que falló — para que puedas corregirlo sin que el jugador vea nada roto.
+      </div>
+
+      <h3 class="sub">Variables por contexto</h3>
+      <table class="kv-table">
+        <tr><th>Contexto</th><th>Variables</th></tr>
+        <tr><td>Lore de items (tienda y <code class="inline">custom-item</code>)</td><td><code class="inline">%buy-price%</code>, <code class="inline">%sell-price%</code>, <code class="inline">%amount%</code>, <code class="inline">%economy%</code></td></tr>
+        <tr><td>Línea de usos (<code class="inline">uses.lore</code>)</td><td><code class="inline">%uses%</code>, <code class="inline">%max_uses%</code></td></tr>
+        <tr><td>Comandos de items (<code class="inline">command</code>, acciones)</td><td><code class="inline">%player%</code>, <code class="inline">%amount%</code></td></tr>
+        <tr><td>Menú de confirmar</td><td><code class="inline">%item-name%</code>, <code class="inline">%amount%</code>, <code class="inline">%price%</code>, <code class="inline">%economy%</code>, <code class="inline">%mode%</code></td></tr>
+        <tr><td>messages.yml</td><td><code class="inline">%prefix%</code>, <code class="inline">%player%</code>, <code class="inline">%amount%</code>, <code class="inline">%item%</code>, <code class="inline">%price%</code>, <code class="inline">%economy%</code>, <code class="inline">%balance%</code>, <code class="inline">%shop%</code>, <code class="inline">%page%</code></td></tr>
+      </table>
+    </section>
+
+    <!-- ======================= COMANDOS Y PERMISOS ======================= -->
+    <section class="doc" id="comandos-permisos">
+      <p class="kicker">Referencia</p>
+      <h2>Comandos y permisos</h2>
+
+      <h3 class="sub">Comandos</h3>
+      <table class="kv-table">
+        <tr><th>Comando</th><th>Descripción</th></tr>
+        <tr><td><code class="field">/nshop</code></td><td>Abre el menú principal. Alias: <code class="inline">/tienda</code>, <code class="inline">/shop</code>.</td></tr>
+        <tr><td><code class="field">/nshop &lt;tienda&gt;</code></td><td>Abre una tienda específica directamente por su ID.</td></tr>
+        <tr><td><code class="field">/nshop reload</code></td><td>Recarga toda la configuración sin reiniciar el servidor.</td></tr>
+        <tr><td><code class="field">/nshop help</code></td><td>Muestra la ayuda de comandos.</td></tr>
+        <tr><td><code class="field">/sell hand</code></td><td>Vende el item en la mano del jugador.</td></tr>
+        <tr><td><code class="field">/sell all</code></td><td>Vende todo lo vendible del inventario.</td></tr>
+      </table>
+
+      <h3 class="sub">Permisos</h3>
+      <table class="kv-table">
+        <tr><th>Nodo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td><code class="field">nshop.*</code></td><td class="type">op</td><td>Todos los permisos de NShop.</td></tr>
+        <tr><td><code class="field">nshop.use</code></td><td class="type">true</td><td>Abrir el menú principal.</td></tr>
+        <tr><td><code class="field">nshop.sell</code></td><td class="type">true</td><td>Usar <code class="inline">/sell</code>.</td></tr>
+        <tr><td><code class="field">nshop.sell.hand</code> / <code class="field">nshop.sell.all</code></td><td class="type">true</td><td>Sub-permisos de <code class="inline">/sell</code>.</td></tr>
+        <tr><td><code class="field">nshop.admin</code></td><td class="type">op</td><td>Administración general.</td></tr>
+        <tr><td><code class="field">nshop.admin.reload</code></td><td class="type">op</td><td><code class="inline">/nshop reload</code>.</td></tr>
+        <tr><td><code class="field">nshop.bypass.gamemode</code> / <code class="field">nshop.bypass.world</code></td><td class="type">false</td><td>Ignoran los bloqueos de <code class="inline">disable-shops-in-*</code>.</td></tr>
+        <tr><td><code class="field">nshop.shop.&lt;id&gt;</code></td><td class="type">—</td><td>Se genera por cada tienda con <code class="inline">permission-required: true</code>, usando el ID del archivo en minúsculas.</td></tr>
+      </table>
+    </section>
+
+    <!-- ======================= DEVELOPER API ======================= -->
+    <section class="doc" id="developer-api">
+      <p class="kicker">Developer API</p>
+      <h2>Integrar NShop desde tu propio plugin</h2>
+      <p class="intro">NShop expone sus managers internos como una API de Java normal, sin eventos de Bukkit propios
+      todavía: obtenés la instancia del plugin, y desde ahí accedés a las tiendas, las transacciones, la economía y
+      la construcción de items personalizados.</p>
+
+      <div class="callout note">
+        <strong>Sin eventos propios (por ahora)</strong>
+        Esta versión de NShop no dispara <code class="inline">Event</code>s de Bukkit propios (tipo
+        <code class="inline">NShopBuyEvent</code>). Si tu plugin necesita reaccionar a una compra/venta, la forma
+        soportada hoy es leer el estado a través de los managers de abajo, o loguear desde
+        <code class="inline">transaction-log</code> en <a href="#config-yml" class="inline-link">config.yml</a>.
+      </div>
+
+      <h3 class="sub">Dependencia de compilación</h3>
+      <div class="code-block">
+        <div class="bar"><span>pom.xml</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;dev.cheft&lt;/groupId&gt;
+  &lt;artifactId&gt;NShop&lt;/artifactId&gt;
+  &lt;version&gt;1.2.4&lt;/version&gt;
+  &lt;scope&gt;provided&lt;/scope&gt;
+&lt;/dependency&gt;</code></pre>
+      </div>
+      <p>No hay un repositorio Maven remoto publicado: instalá <code class="inline">NShop.jar</code> en tu repositorio
+      local (<code class="inline">mvn install:install-file</code>) o agregalo como <code class="inline">system</code>
+      dependency, igual que NShop hace con <code class="inline">libs/NBank.jar</code>. Declará
+      <code class="inline">depend: [NShop]</code> en tu propio <code class="inline">plugin.yml</code>.</p>
+
+      <h3 class="sub" id="api-managers">Obtener la instancia y sus managers</h3>
+      <div class="code-block">
+        <div class="bar"><span>MiPlugin.java</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-java">import dev.cheft.nshop.NShop;
+import org.bukkit.Bukkit;
+
+NShop nshop = (NShop) Bukkit.getPluginManager().getPlugin("NShop");
+
+nshop.getShopsManager();        // tiendas cargadas desde shops/*.yml
+nshop.getTransactionService();  // ejecutar compras/ventas, buscar por material
+nshop.getCustomItemService();   // construir/leer items personalizados
+nshop.getEconomy();             // puente hacia NBank
+nshop.getConfigManager();       // config.yml ya parseado
+nshop.getMessagesManager();     // enviar mensajes con el mismo formato que NShop
+nshop.getMenusManager();        // menus/*.yml ya parseados</code></pre>
+      </div>
+
+      <table class="kv-table">
+        <tr><th>Clase</th><th>Para qué sirve</th></tr>
+        <tr><td><code class="field">ShopsManager</code></td><td><code class="inline">getShop(id)</code>, <code class="inline">getShops()</code>, <code class="inline">getShopIds()</code> — leer las tiendas cargadas.</td></tr>
+        <tr><td><code class="field">TransactionService</code></td><td><code class="inline">handleBuyClick</code>, <code class="inline">handleSellClick</code>, <code class="inline">sellAllOfMaterial</code>, <code class="inline">findSellableByMaterial</code>, <code class="inline">findSellableByStack</code> — ejecutar o resolver operaciones de compra/venta.</td></tr>
+        <tr><td><code class="field">CustomItemService</code></td><td><code class="inline">build(item, shop)</code>, <code class="inline">buildStacks(item, shop, total)</code>, <code class="inline">isCustom(stack)</code>, <code class="inline">getUses(stack)</code>, <code class="inline">getMaxUses(stack)</code> — construir y leer items personalizados.</td></tr>
+        <tr><td><code class="field">NShopEconomy</code></td><td><code class="inline">getEconomy(id)</code>, <code class="inline">getBalance</code>, <code class="inline">take</code>, <code class="inline">give</code>, <code class="inline">format</code> — puente reflexivo hacia el <code class="inline">EconomyManager</code> de NBank.</td></tr>
+      </table>
+
+      <h3 class="sub" id="api-modelo">Modelo de datos</h3>
+      <p>Las tiendas y sus items son objetos inmutables normales de Java, sin builders complejos: se leen, no se
+      modifican en caliente (para cambiar algo, editá el yml y llamá a <code class="inline">/nshop reload</code>).</p>
+      <div class="grid-2">
+        <div class="card">
+          <b>Shop</b>
+          <p class="muted" style="margin:8px 0 0;"><code class="inline">getId()</code>, <code class="inline">getTitle()</code>, <code class="inline">getRows()</code>, <code class="inline">getSize()</code>, <code class="inline">getDefaultEconomyId()</code>, <code class="inline">getItemsBySlot()</code>, <code class="inline">economyIdFor(item)</code>.</p>
+        </div>
+        <div class="card">
+          <b>ShopItem</b>
+          <p class="muted" style="margin:8px 0 0;"><code class="inline">getId()</code>, <code class="inline">getMaterial()</code>, <code class="inline">getBuyPrice()</code>, <code class="inline">getSellPrice()</code>, <code class="inline">isBuyable()</code>, <code class="inline">isSellable()</code>, <code class="inline">isCustomItem()</code>, <code class="inline">getCustomItem()</code>.</p>
+        </div>
+        <div class="card">
+          <b>CustomItemSettings</b>
+          <p class="muted" style="margin:8px 0 0;"><code class="inline">getSource()</code>, <code class="inline">isUsesEnabled()</code>, <code class="inline">getMaxUses()</code>, <code class="inline">isActionsEnabled()</code>, <code class="inline">isEffectsEnabled()</code>, <code class="inline">getDefinition()</code> (la <code class="inline">ConfigurationSection</code> cruda).</p>
+        </div>
+        <div class="card">
+          <b>ShopItemRef</b>
+          <p class="muted" style="margin:8px 0 0;"><code class="inline">record</code> con <code class="inline">shop()</code> e <code class="inline">item()</code> — lo que devuelven las búsquedas por material/stack.</p>
+        </div>
+      </div>
+
+      <h3 class="sub" id="api-custom-items">Construir items personalizados desde código</h3>
+      <p><code class="inline">CustomItemService</code> es la misma clase que usa NShop internamente para entregar
+      items al comprar — podés reutilizarla para dar el mismo item personalizado desde tu propio comando o evento,
+      con todo su lore/usos/encantamientos ya resueltos.</p>
+      <div class="code-block">
+        <div class="bar"><span>Dar un item personalizado por código</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-java">Shop shop = nshop.getShopsManager().getShop("gear");
+ShopItem item = shop.getItemsBySlot().get(16); // el slot del item en el yml
+
+nshop.getCustomItemService()
+     .build(item, shop)
+     .ifPresent(stack -> player.getInventory().addItem(stack));
+
+// Para entregar varias unidades ya "estampadas" como instancias
+// independientes (cada una con su propio contador de usos):
+List&lt;ItemStack&gt; stacks = nshop.getCustomItemService()
+     .buildStacks(item, shop, 5);
+stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
+      </div>
+
+      <h3 class="sub" id="api-ejemplo">Ejemplo completo: comando que vende con la economía de NShop</h3>
+      <div class="code-block">
+        <div class="bar"><span>PrecioCommand.java</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-java">public class PrecioCommand implements CommandExecutor {
+
+    private final NShop nshop;
+
+    public PrecioCommand(NShop nshop) {
+        this.nshop = nshop;
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
+        if (!(sender instanceof Player player)) return true;
+
+        // Busca en que tienda se puede vender el material que tiene en la mano
+        ItemStack hand = player.getInventory().getItemInMainHand();
+        Optional&lt;ShopItemRef&gt; ref = nshop.getTransactionService()
+                .findSellableByStack(hand);
+
+        if (ref.isEmpty()) {
+            player.sendMessage("Ese item no se puede vender en ninguna tienda.");
+            return true;
+        }
+
+        Shop shop = ref.get().shop();
+        ShopItem item = ref.get().item();
+        String economyId = shop.economyIdFor(item);
+
+        nshop.getEconomy().getEconomy(economyId).ifPresent(economy -&gt; {
+            String formatted = nshop.getEconomy().format(economy, item.getSellPrice());
+            player.sendMessage("Se vende por " + formatted + " (" + economyId + ")");
+        });
+        return true;
+    }
+}</code></pre>
+      </div>
+
+      <div class="callout warn">
+        <strong>NBank siempre primero</strong>
+        <code class="inline">NShopEconomy</code> solo funciona si NBank está cargado y habilitado
+        (<code class="inline">isHooked()</code>). Si tu plugin también depende de NShop, declará
+        <code class="inline">depend: [NShop]</code> — eso ya garantiza que NBank haya cargado antes, porque NShop lo
+        exige para sí mismo.
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="wiki-footer">
+  <span>NShop — tienda GUI multi-economía para Paper/Spigot.</span>
+  <span>Documentación generada para la versión 1.2.4.</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/yaml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script>
+(function () {
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasGsap = !reduceMotion && !!window.gsap;
+  var hasScrollTrigger = hasGsap && !!window.ScrollTrigger;
+  var hasAnime = !reduceMotion && !!window.anime;
+  if (hasScrollTrigger) { try { gsap.registerPlugin(ScrollTrigger); } catch (e) { hasScrollTrigger = false; } }
+  // Syntax highlighting (falla en silencio si el CDN no carga).
+  try {
+    if (window.hljs) {
+      document.querySelectorAll('pre code').forEach(function (el) { window.hljs.highlightElement(el); });
+    }
+  } catch (e) {}
+
+  // ---- GSAP: entrada del hero (el "momento" animado principal de la pagina) ----
+  if (hasGsap) {
+    try {
+      gsap.timeline({ defaults: { ease: 'power3.out', duration: .9 } })
+        .from('.hero .eyebrow', { y: 16, opacity: 0 })
+        .from('.hero h1', { y: 26, opacity: 0 }, '-=0.62')
+        .from('.hero p.lead', { y: 18, opacity: 0 }, '-=0.56')
+        .from('.hero .cta-row .btn', { y: 14, opacity: 0, stagger: .08 }, '-=0.5')
+        .from('.hero .badges .badge', { y: 10, opacity: 0, stagger: .05 }, '-=0.42');
+    } catch (e) {}
+  }
+
+  // ---- GSAP + ScrollTrigger: el hero se desvanece levemente al bajar, y cada
+  // seccion revela su titulo/intro/tarjetas cada vez que entra en pantalla, tanto
+  // bajando como subiendo (toggleActions con las 4 fases: enter/leave/enterBack/leaveBack). ----
+  if (hasScrollTrigger) {
+    try {
+      gsap.to('.hero > *', {
+        yPercent: -6,
+        opacity: .82,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+
+      document.querySelectorAll('section.doc').forEach(function (sec) {
+        var heading = sec.querySelectorAll(':scope > .kicker, :scope > h2, :scope > p.intro');
+        if (heading.length) {
+          gsap.from(heading, {
+            y: 22, opacity: 0, duration: .6, ease: 'power2.out', stagger: .08,
+            scrollTrigger: { trigger: sec, start: 'top 82%', end: 'bottom 15%', toggleActions: 'play reverse play reverse' }
+          });
+        }
+        var pieces = sec.querySelectorAll('h3.sub, .card, .code-block, .kv-table, .filetree, .colorstrip, .callout, .steps li');
+        if (pieces.length) {
+          gsap.from(pieces, {
+            y: 18, opacity: 0, duration: .55, ease: 'power2.out', stagger: .04,
+            scrollTrigger: { trigger: sec, start: 'top 74%', end: 'bottom 10%', toggleActions: 'play reverse play reverse' }
+          });
+        }
+      });
+
+      // Barra de progreso de lectura: sigue el scroll de toda la pagina.
+      var progressFill = document.getElementById('scrollProgressFill');
+      if (progressFill) {
+        gsap.to(progressFill, {
+          scaleX: 1,
+          ease: 'none',
+          transformOrigin: 'left center',
+          scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true }
+        });
+      }
+
+      // Cada tarjeta/bloque de codigo "respira" un poco al pasar el mouse (desktop).
+      document.querySelectorAll('.card, .code-block, .item-card').forEach(function (el) {
+        el.addEventListener('mouseenter', function () { gsap.to(el, { y: -3, duration: .25, ease: 'power2.out' }); });
+        el.addEventListener('mouseleave', function () { gsap.to(el, { y: 0, duration: .3, ease: 'power2.out' }); });
+      });
+    } catch (e) {}
+  }
+
+  // ---- Preloader: se oculta apenas la pagina (fuentes/estilos) esta lista. ----
+  (function () {
+    var pre = document.getElementById('preloader');
+    var fill = document.getElementById('preloaderFill');
+    if (!pre) return;
+    if (fill && hasGsap) { try { gsap.to(fill, { width: '100%', duration: .5, ease: 'power1.inOut' }); } catch (e) {} }
+    var hide = function () {
+      if (hasGsap) {
+        try {
+          gsap.to(pre, {
+            opacity: 0, duration: .45, ease: 'power1.out', delay: .15,
+            onComplete: function () { pre.style.display = 'none'; }
+          });
+          return;
+        } catch (e) {}
+      }
+      pre.style.transition = 'opacity .35s ease';
+      pre.style.opacity = '0';
+      setTimeout(function () { pre.style.display = 'none'; }, 380);
+    };
+    if (document.readyState === 'complete') setTimeout(hide, 250);
+    else window.addEventListener('load', function () { setTimeout(hide, 250); });
+  })();
+
+  // Fallback sin GSAP/ScrollTrigger: la barra de progreso se actualiza a mano.
+  if (!hasScrollTrigger) {
+    (function () {
+      var fill = document.getElementById('scrollProgressFill');
+      if (!fill) return;
+      var update = function () {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        var pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        fill.style.transform = 'scaleX(' + pct + ')';
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  }
+
+  // ---- Boton "volver arriba": aparece despues de bajar un poco. ----
+  (function () {
+    var btn = document.getElementById('toTop');
+    if (!btn) return;
+    var onScroll = function () {
+      if (window.scrollY > 480) btn.classList.add('visible');
+      else btn.classList.remove('visible');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  })();
+
+  // Theme toggle, con memoria local per-viewer (try/catch por si storage falla).
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function currentTheme() {
+    try { return localStorage.getItem('nshop-wiki-theme'); } catch (e) { return null; }
+  }
+  function applyTheme(t) {
+    if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
+    else root.removeAttribute('data-theme');
+  }
+  applyTheme(currentTheme());
+  themeBtn.addEventListener('click', function () {
+    var isDark = getComputedStyle(root).colorScheme === 'dark' ||
+      (root.getAttribute('data-theme') === 'dark') ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = isDark ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('nshop-wiki-theme', next); } catch (e) {}
+    if (hasAnime) { try { anime({ targets: themeBtn, rotate: '+=180', duration: 420, easing: 'easeInOutQuad' }); } catch (e) {} }
+  });
+
+  // Mobile nav toggle.
+  var menuBtn = document.getElementById('menuBtn');
+  var sidebar = document.getElementById('sidebar');
+  menuBtn.addEventListener('click', function () {
+    var opening = !sidebar.classList.contains('open');
+    sidebar.classList.toggle('open');
+    if (opening && hasAnime) {
+      try {
+        anime({
+          targets: sidebar.querySelectorAll('.sidebar-group'),
+          translateY: [10, 0], opacity: [0, 1],
+          duration: 360, delay: anime.stagger(40), easing: 'easeOutQuad'
+        });
+      } catch (e) {}
+    }
+  });
+  sidebar.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { sidebar.classList.remove('open'); });
+  });
+
+  // Copy buttons.
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pre = btn.closest('.code-block').querySelector('pre');
+      var text = pre ? pre.innerText : '';
+      var done = function () {
+        btn.textContent = 'Copiado';
+        if (hasAnime) { try { anime({ targets: btn, scale: [1, 1.08, 1], duration: 380, easing: 'easeOutQuad' }); } catch (e) {} }
+        setTimeout(function () { btn.textContent = 'Copiar'; }, 1400);
+      };
+      try {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+      } catch (e) { fallbackCopy(text, done); }
+    });
+  });
+  function fallbackCopy(text, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      done();
+    } catch (e) {}
+  }
+
+  // Scrollspy: resalta el link activo del sidebar.
+  var links = Array.from(document.querySelectorAll('.sidebar-group a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    var map = new Map();
+    links.forEach(function (a, i) { if (sections[i]) map.set(sections[i], a); });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var link = map.get(entry.target);
+        if (!link) return;
+        if (entry.isIntersecting) {
+          links.forEach(function (l) { l.classList.remove('active'); });
+          link.classList.add('active');
+          if (hasAnime) { try { anime({ targets: link, translateX: [-6, 0], opacity: [.4, 1], duration: 320, easing: 'easeOutQuad' }); } catch (e) {} }
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+    sections.forEach(function (s) { observer.observe(s); });
+  }
+})();
+
+/* ======================= Constructor de tienda interactivo ======================= */
+(function () {
+  var itemsList = document.getElementById('itemsList');
+  if (!itemsList) return; // seccion no presente en esta pagina
+
+  var uidSeq = 1;
+  var currentTab = 'shop';
+
+  function newItem(overrides) {
+    return Object.assign({
+      uid: uidSeq++,
+      id: 'item_' + (uidSeq - 1),
+      type: 'normal',
+      material: 'STONE',
+      displayname: '',
+      lore: "&7Precio de compra: &a%buy-price%\n&7Precio de venta: &c%sell-price%",
+      slot: 10,
+      amount: 1,
+      buyPrice: 100,
+      sellPrice: 40,
+      economy: '',
+      permission: '',
+      command: 'give %player% diamond %amount%',
+      source: 'nshop:mi_item',
+      appendShopLore: true,
+      usesEnabled: false,
+      usesMax: 10
+    }, overrides || {});
+  }
+
+  var state = {
+    shop: {
+      id: 'gear', rows: 4, economy: 'money',
+      title: '&8&lTienda &7- &aMi Tienda',
+      permReq: false, permission: 'nshop.shop.gear',
+      menuSlot: 14, menuMaterial: 'TOTEM_OF_UNDYING', menuName: '&d&lMi Tienda'
+    },
+    items: [
+      newItem({ id: 'espada_basica', material: 'IRON_SWORD', displayname: '&fEspada de hierro', slot: 10, amount: 1, buyPrice: 200, sellPrice: 80 }),
+      newItem({ id: 'manzana_fortuna', type: 'custom', material: 'APPLE', displayname: '&6Manzana especial', slot: 16, amount: 1, buyPrice: 750, sellPrice: -1, usesEnabled: true, usesMax: 10, lore: '&7Precio de compra: &a%buy-price%' })
+    ]
+  };
+
+  // Dos escapes distintos y a proposito: uno para meter un valor dentro de un
+  // atributo/textarea HTML (los campos del formulario), y otro para meter un
+  // valor dentro de una cadena YAML con comillas simples (el archivo generado).
+  // Usar el mismo para los dos casos duplicaba comillas en el formulario cada
+  // vez que se volvia a renderizar un campo con un apostrofe.
+  function escAttr(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function escYaml(v) { return String(v == null ? '' : v).replace(/'/g, "''"); }
+  function loreLines(text) {
+    return String(text || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+  }
+  function slug(v) {
+    return String(v || 'item').trim().toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '') || 'item';
+  }
+
+  function itemById(uid) {
+    for (var i = 0; i < state.items.length; i++) if (state.items[i].uid === uid) return state.items[i];
+    return null;
+  }
+
+  function itemCardHtml(it) {
+    var extra = '';
+    if (it.type === 'command') {
+      extra = '' +
+        '<div class="item-extra">' +
+        '<div class="field-row single"><label class="field">Comando (usa %player% y %amount%)' +
+        '<input type="text" data-uid="' + it.uid + '" data-field="command" value="' + escAttr(it.command) + '" spellcheck="false"></label></div>' +
+        '<p class="builder-hint" style="margin-top:8px;">Un item con comando no se puede vender de vuelta; el precio de venta se ignora.</p>' +
+        '</div>';
+    } else if (it.type === 'custom') {
+      extra = '' +
+        '<div class="item-extra">' +
+        '<div class="field-row single"><label class="field">source (id único del item personalizado)' +
+        '<input type="text" data-uid="' + it.uid + '" data-field="source" value="' + escAttr(it.source) + '" spellcheck="false"></label></div>' +
+        '<div class="field-row">' +
+        '<label class="field checkbox"><input type="checkbox" data-uid="' + it.uid + '" data-field="appendShopLore" ' + (it.appendShopLore ? 'checked' : '') + '> Sumar el lore del menú al item entregado</label>' +
+        '<label class="field checkbox"><input type="checkbox" data-uid="' + it.uid + '" data-field="usesEnabled" ' + (it.usesEnabled ? 'checked' : '') + '> Tiene usos limitados</label>' +
+        '</div>' +
+        (it.usesEnabled ? '<div class="field-row single"><label class="field">Usos máximos (-1 = infinito)<input type="number" data-uid="' + it.uid + '" data-field="usesMax" value="' + it.usesMax + '"></label></div>' : '') +
+        '<p class="builder-hint" style="margin-top:8px;">Para agregar acciones, efectos o atributos a este item, copiá el YAML generado y completalo a mano siguiendo <a href="#acciones-efectos">esta sección</a>.</p>' +
+        '</div>';
+    }
+    return '' +
+      '<div class="item-card" data-uid="' + it.uid + '">' +
+      '<div class="item-head"><b>' + (it.id || 'nuevo_item') + '</b>' +
+      '<button class="item-remove" data-action="remove" data-uid="' + it.uid + '" type="button">Eliminar</button></div>' +
+      '<div class="field-row three">' +
+      '<label class="field">ID<input type="text" data-uid="' + it.uid + '" data-field="id" value="' + escAttr(it.id) + '" spellcheck="false"></label>' +
+      '<label class="field">Tipo<select data-uid="' + it.uid + '" data-field="type">' +
+      '<option value="normal"' + (it.type === 'normal' ? ' selected' : '') + '>Normal</option>' +
+      '<option value="command"' + (it.type === 'command' ? ' selected' : '') + '>Comando</option>' +
+      '<option value="custom"' + (it.type === 'custom' ? ' selected' : '') + '>Personalizado</option>' +
+      '</select></label>' +
+      '<label class="field">Material<input type="text" data-uid="' + it.uid + '" data-field="material" value="' + escAttr(it.material) + '" spellcheck="false"></label>' +
+      '</div>' +
+      '<div class="field-row three">' +
+      '<label class="field">Slot<input type="number" data-uid="' + it.uid + '" data-field="slot" value="' + it.slot + '"></label>' +
+      '<label class="field">Cantidad<input type="number" data-uid="' + it.uid + '" data-field="amount" value="' + it.amount + '"></label>' +
+      '<label class="field">Economía (opcional)<input type="text" data-uid="' + it.uid + '" data-field="economy" value="' + escAttr(it.economy) + '" spellcheck="false"></label>' +
+      '</div>' +
+      '<div class="field-row">' +
+      '<label class="field">Precio de compra (-1 = no comprable)<input type="number" data-uid="' + it.uid + '" data-field="buyPrice" value="' + it.buyPrice + '"></label>' +
+      '<label class="field">Precio de venta (-1 = no vendible)<input type="number" data-uid="' + it.uid + '" data-field="sellPrice" value="' + it.sellPrice + '" ' + (it.type === 'command' ? 'disabled' : '') + '></label>' +
+      '</div>' +
+      '<div class="field-row single"><label class="field">Nombre a mostrar (solo menú)<input type="text" data-uid="' + it.uid + '" data-field="displayname" value="' + escAttr(it.displayname) + '" spellcheck="false"></label></div>' +
+      '<div class="field-row single"><label class="field">Lore del menú (una línea por renglón)<textarea data-uid="' + it.uid + '" data-field="lore">' + escAttr(it.lore) + '</textarea></label></div>' +
+      extra +
+      '</div>';
+  }
+
+  function renderItems() {
+    itemsList.innerHTML = state.items.map(itemCardHtml).join('');
+    if (hasAnimeGlobal()) {
+      try { anime({ targets: itemsList.querySelectorAll('.item-card'), opacity: [0, 1], translateY: [8, 0], duration: 260, delay: anime.stagger(30), easing: 'easeOutQuad' }); } catch (e) {}
+    }
+  }
+  function hasAnimeGlobal() { return !!window.anime && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  function generateShopYaml() {
+    var s = state.shop;
+    var lines = [];
+    lines.push("title: '" + escYaml(s.title) + "'");
+    lines.push('rows: ' + (s.rows || 4));
+    lines.push('');
+    lines.push('economy: ' + (s.economy || 'money'));
+    lines.push('');
+    lines.push('permission-required: ' + (s.permReq ? 'true' : 'false'));
+    if (s.permReq) lines.push('permission: ' + (s.permission || ('nshop.shop.' + slug(s.id))));
+    else lines.push('# permission: ' + (s.permission || ('nshop.shop.' + slug(s.id))));
+    lines.push('');
+    lines.push('back-button:');
+    lines.push('  slot: ' + Math.max(0, (s.rows || 4) * 9 - 5));
+    lines.push('  material: ARROW');
+    lines.push("  displayname: '&e&l← Volver al menu'");
+    lines.push('');
+    lines.push('filler:');
+    lines.push('  enabled: true');
+    lines.push('  material: GRAY_STAINED_GLASS_PANE');
+    lines.push("  displayname: ' '");
+    lines.push('');
+    lines.push('items:');
+    lines.push('');
+    state.items.forEach(function (it) {
+      var id = slug(it.id);
+      lines.push('  ' + id + ':');
+      lines.push('    material: ' + (it.material || 'STONE'));
+      if (it.displayname) lines.push("    displayname: '" + escYaml(it.displayname) + "'");
+      lines.push('    slot: ' + it.slot);
+      lines.push('    amount: ' + it.amount);
+      lines.push('    buy-price: ' + it.buyPrice);
+      lines.push('    sell-price: ' + (it.type === 'command' ? -1 : it.sellPrice));
+      if (it.economy) lines.push('    economy: ' + it.economy);
+      if (it.permission) lines.push('    permission: ' + it.permission);
+      var lore = loreLines(it.lore);
+      if (lore.length) {
+        lines.push('    lore:');
+        lore.forEach(function (l) { lines.push("      - '" + escYaml(l) + "'"); });
+      }
+      if (it.type === 'command') {
+        lines.push("    command: '" + escYaml(it.command) + "'");
+      } else if (it.type === 'custom') {
+        lines.push('    custom-item:');
+        lines.push("      source: '" + escYaml(it.source || ('nshop:' + id)) + "'");
+        lines.push('      append-shop-lore: ' + (it.appendShopLore ? 'true' : 'false'));
+        lines.push('      material: ' + (it.material || 'STONE'));
+        if (it.displayname) lines.push("      displayname: '" + escYaml(it.displayname) + "'");
+        if (lore.length) {
+          lines.push('      lore:');
+          lore.forEach(function (l) { lines.push("        - '" + escYaml(l) + "'"); });
+        }
+        lines.push('      uses:');
+        lines.push('        enabled: ' + (it.usesEnabled ? 'true' : 'false'));
+        lines.push('        max: ' + (it.usesEnabled ? it.usesMax : 0));
+        lines.push('        consume-on-interact: true');
+        lines.push('        consume-click: RIGHT_CLICK');
+        lines.push("        lore: '&7Usos restantes: &e%uses%&7/&e%max_uses%'");
+      }
+      lines.push('');
+    });
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+  }
+
+  function generateMenuSnippet() {
+    var s = state.shop;
+    var id = slug(s.id);
+    return [
+      '# Agregá esto dentro de "categories:" en menus/main-menu.yml',
+      '',
+      '  ' + id + ':',
+      '    shop-id: ' + id,
+      '    slot: ' + s.menuSlot,
+      '    material: ' + (s.menuMaterial || 'CHEST'),
+      "    displayname: '" + escYaml(s.menuName) + "'",
+      '    lore:',
+      "      - '&7Click para abrir'"
+    ].join('\n') + '\n';
+  }
+
+  function updatePreview() {
+    var text = currentTab === 'shop' ? generateShopYaml() : generateMenuSnippet();
+    var filename = document.getElementById('previewFilename');
+    var code = document.getElementById('previewCode');
+    if (filename) filename.textContent = currentTab === 'shop' ? ('shops/' + slug(state.shop.id) + '.yml') : 'menus/main-menu.yml (fragmento)';
+    if (!code) return;
+    code.textContent = text;
+    try {
+      if (window.hljs) code.innerHTML = window.hljs.highlight(text, { language: 'yaml' }).value;
+    } catch (e) {}
+  }
+
+  // ---- listeners: datos generales de la tienda ----
+  function bindShopField(elId, field, checkbox) {
+    var el = document.getElementById(elId);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      state.shop[field] = checkbox ? el.checked : el.value;
+      updatePreview();
+    });
+  }
+  bindShopField('b-id', 'id');
+  bindShopField('b-rows', 'rows');
+  bindShopField('b-economy', 'economy');
+  bindShopField('b-title', 'title');
+  bindShopField('b-permission', 'permission');
+  bindShopField('b-menu-slot', 'menuSlot');
+  bindShopField('b-menu-material', 'menuMaterial');
+  bindShopField('b-menu-name', 'menuName');
+
+  var permReqEl = document.getElementById('b-permreq');
+  var permissionEl = document.getElementById('b-permission');
+  if (permReqEl) {
+    permReqEl.addEventListener('change', function () {
+      state.shop.permReq = permReqEl.checked;
+      if (permissionEl) permissionEl.disabled = !permReqEl.checked;
+      updatePreview();
+    });
+  }
+
+  // ---- listeners: items (delegados, para sobrevivir a los re-renders) ----
+  itemsList.addEventListener('input', function (e) {
+    var t = e.target;
+    var uid = Number(t.getAttribute('data-uid'));
+    var field = t.getAttribute('data-field');
+    if (!uid || !field) return;
+    var it = itemById(uid);
+    if (!it) return;
+    it[field] = t.type === 'checkbox' ? t.checked : t.value;
+    if (field === 'id') {
+      var head = t.closest('.item-card').querySelector('.item-head b');
+      if (head) head.textContent = t.value || 'nuevo_item';
+    }
+    updatePreview();
+  });
+  itemsList.addEventListener('change', function (e) {
+    var t = e.target;
+    var uid = Number(t.getAttribute('data-uid'));
+    var field = t.getAttribute('data-field');
+    if (!uid || !field) return;
+    var it = itemById(uid);
+    if (!it) return;
+    it[field] = t.type === 'checkbox' ? t.checked : t.value;
+    // Cambios estructurales: el tipo o "usos habilitados" cambian que campos se muestran.
+    if (field === 'type' || field === 'usesEnabled') { renderItems(); }
+    updatePreview();
+  });
+  itemsList.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-action="remove"]');
+    if (!btn) return;
+    var uid = Number(btn.getAttribute('data-uid'));
+    state.items = state.items.filter(function (it) { return it.uid !== uid; });
+    renderItems();
+    updatePreview();
+  });
+
+  var addBtn = document.getElementById('addItemBtn');
+  if (addBtn) {
+    addBtn.addEventListener('click', function () {
+      state.items.push(newItem({ id: 'item_' + uidSeq, slot: Math.min(53, (state.items.length + 1) * 3) }));
+      renderItems();
+      updatePreview();
+      var cards = itemsList.querySelectorAll('.item-card');
+      var last = cards[cards.length - 1];
+      if (last && typeof last.scrollIntoView === 'function') last.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  // ---- tabs de preview ----
+  var tabShop = document.getElementById('tabShop');
+  var tabMenu = document.getElementById('tabMenu');
+  function selectTab(tab) {
+    currentTab = tab;
+    if (tabShop) tabShop.classList.toggle('active', tab === 'shop');
+    if (tabMenu) tabMenu.classList.toggle('active', tab === 'menu');
+    updatePreview();
+  }
+  if (tabShop) tabShop.addEventListener('click', function () { selectTab('shop'); });
+  if (tabMenu) tabMenu.addEventListener('click', function () { selectTab('menu'); });
+
+  // ---- copiar / descargar ----
+  var copyBtn = document.getElementById('copyPreviewBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var text = currentTab === 'shop' ? generateShopYaml() : generateMenuSnippet();
+      var done = function () {
+        copyBtn.textContent = 'Copiado ✓';
+        setTimeout(function () { copyBtn.textContent = 'Copiar YAML'; }, 1400);
+      };
+      try {
+        navigator.clipboard.writeText(text).then(done).catch(function () { legacyCopy(text, done); });
+      } catch (e) { legacyCopy(text, done); }
+    });
+  }
+  function legacyCopy(text, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      done();
+    } catch (e) {}
+  }
+
+  var downloadBtn = document.getElementById('downloadPreviewBtn');
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', function () {
+      var text = currentTab === 'shop' ? generateShopYaml() : generateMenuSnippet();
+      var filename = currentTab === 'shop' ? (slug(state.shop.id) + '.yml') : 'main-menu-snippet.yml';
+      saveYamlFile(filename, text, downloadBtn);
+    });
+  }
+
+  async function saveYamlFile(filename, text, btn) {
+    var restore = btn ? btn.textContent : null;
+    try {
+      if (window.claude && typeof window.claude.use === 'function') {
+        var downloads = await window.claude.use('downloads');
+        if (downloads) {
+          await downloads.save({ filename: filename, data: text });
+          if (btn) { btn.textContent = 'Guardado ✓'; setTimeout(function () { btn.textContent = restore; }, 1400); }
+          return;
+        }
+      }
+    } catch (e) {}
+    // Fallback (archivo abierto localmente, o la capability no esta disponible aca).
+    try {
+      var blob = new Blob([text], { type: 'text/yaml' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      if (btn) { btn.textContent = 'Descargado ✓'; setTimeout(function () { btn.textContent = restore; }, 1400); }
+    } catch (e) {}
+  }
+
+  renderItems();
+  updatePreview();
+})();
+</script>
+</body>
+</html>
