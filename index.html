@@ -536,7 +536,15 @@
     gap: 20px;
     align-items: start;
   }
-  @media (max-width: 980px) { .builder { grid-template-columns: 1fr; } }
+  /* Se pasa a una sola columna bastante antes: el sidebar ya le resta ~240px
+     al contenido, asi que "980px de viewport" en los hechos deja mucho menos
+     ancho real para cada mitad del constructor. */
+  @media (max-width: 1180px) { .builder { grid-template-columns: 1fr; } }
+  /* container queries: la fuente de verdad es el ancho REAL del formulario,
+     no el del viewport. Esto evita que los campos se corten/amontonen en
+     webviews que renderizan a un ancho lógico distinto al que se ve en
+     pantalla (como algunos visores de artifacts en mobile). */
+  .builder-form { container-type: inline-size; container-name: builderform; }
   .builder-form h4.field-title {
     font-size: 13px;
     font-weight: 600;
@@ -544,9 +552,14 @@
     margin: 26px 0 10px;
   }
   .builder-form h4.field-title:first-child { margin-top: 0; }
-  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; min-width: 0; }
   .field-row.single { grid-template-columns: 1fr; }
   .field-row.three { grid-template-columns: 1fr 1fr 1fr; }
+  .field-row > * { min-width: 0; }
+  /* Ancho REAL del formulario (container query) manda; el media query de abajo
+     queda solo como red de seguridad para navegadores muy viejos. */
+  @container builderform (max-width: 640px) { .field-row.three { grid-template-columns: 1fr 1fr; } }
+  @container builderform (max-width: 420px) { .field-row, .field-row.three { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .field-row, .field-row.three { grid-template-columns: 1fr; } }
   label.field {
     display: flex;
@@ -554,11 +567,15 @@
     gap: 5px;
     font-size: 12.5px;
     color: var(--text-secondary);
+    min-width: 0;
   }
   label.field input[type="text"],
   label.field input[type="number"],
   label.field select,
   label.field textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     font-family: var(--sans);
     font-size: 14px;
     color: var(--text);
@@ -663,6 +680,13 @@
     .menu-btn { display: flex; }
     .topbar nav { display: none; }
     .hero { padding: 40px 24px; border-radius: 24px; }
+    .card { padding: 20px; }
+    .to-top { right: 16px; }
+  }
+  @media (max-width: 480px) {
+    .shell { padding: 0 14px; }
+    .card { padding: 16px; }
+    .kv-table th, .kv-table td { padding: 10px 8px; }
   }
 </style>
 </head>
