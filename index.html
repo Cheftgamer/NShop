@@ -688,6 +688,135 @@
     .card { padding: 16px; }
     .kv-table th, .kv-table td { padding: 10px 8px; }
   }
+
+  /* =====================================================================
+     HOVER — micro-interacciones
+     Notas de diseño:
+     - GSAP ya anima `transform` en .card, .code-block, .item-card, .steps li,
+       las secciones y los botones/badges del hero. Para no pisarlo, todo el
+       movimiento de aquí usa las propiedades individuales `translate`,
+       `scale` y `rotate`, que se combinan con `transform` sin conflicto.
+     - Todo va dentro de (hover:hover) and (pointer:fine): en pantallas
+       táctiles no se queda ningún estado "pegado" tras un toque.
+     ===================================================================== */
+  :root { --ease-out: cubic-bezier(.2,.8,.2,1); --ease-spring: cubic-bezier(.34,1.56,.64,1); }
+
+  /* transiciones base (no dependen de hover) */
+  .card, .callout, .code-block, .item-card { transition: box-shadow .3s var(--ease-out), border-color .3s var(--ease-out), background .3s; }
+  .btn { transition: transform .15s, background .15s, border-color .15s, translate .3s var(--ease-out), box-shadow .3s var(--ease-out), scale .15s; }
+  .btn:active { scale: .97; }
+  .badge { transition: translate .25s var(--ease-out), border-color .25s, background .25s; }
+  .pill { transition: scale .25s var(--ease-spring); }
+  .colorstrip span { transition: translate .25s var(--ease-out), border-color .25s, background .25s, color .25s; }
+  .steps li::before { transition: scale .3s var(--ease-spring), box-shadow .3s; }
+  .steps li h4 { transition: color .2s; }
+  .kv-table td { transition: background .2s; }
+  .kv-table code.field { transition: background .2s, scale .25s var(--ease-spring); }
+  code.inline { transition: background .2s, border-color .2s, color .2s; }
+  .filetree b { transition: color .2s; }
+  .copy-btn { transition: background .2s, opacity .2s, scale .2s var(--ease-spring); }
+  .theme-btn, .menu-btn { transition: rotate .5s var(--ease-out), border-color .2s, background .2s, scale .2s var(--ease-spring); }
+  .to-top { transition: opacity .2s, transform .2s, translate .25s var(--ease-out), background .2s, color .2s; }
+  .sidebar-group a { position: relative; transition: background .15s, color .2s, translate .25s var(--ease-out); }
+  .sidebar-group a::before {
+    content: ""; position: absolute; left: 0; top: 50%;
+    width: 3px; height: 0; border-radius: 3px; background: var(--accent);
+    translate: 0 -50%; transition: height .25s var(--ease-out);
+  }
+  .sidebar-group a.active::before { height: 16px; }
+  a.inline-link, .builder-hint a {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size .3s var(--ease-out);
+  }
+  label.field input, label.field select, label.field textarea { transition: border-color .15s, box-shadow .15s, background .15s; }
+  .add-item-btn, .preview-tabs button { transition: background .2s, border-color .2s, color .2s; }
+  .brand .dot { display: inline-block; }
+
+  /* spotlight que sigue al cursor (las variables --mx/--my las pone el JS del final) */
+  .card { position: relative; }
+  .card::before {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--accent), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(41,151,255,.22), transparent 65%);
+    opacity: 0; transition: opacity .4s;
+  }
+  .hero > * { position: relative; z-index: 1; }
+
+  @keyframes dot-bounce { 0%,100% { translate: 0 0; } 35% { translate: 0 -5px; } 65% { translate: 0 1px; } }
+
+  @media (hover: hover) and (pointer: fine) {
+    /* barra superior */
+    .topbar nav a:hover { color: var(--accent); translate: 0 -1px; }
+    .topbar .brand:hover .dot { animation: dot-bounce .6s var(--ease-out); }
+    .topbar .ver { transition: border-color .2s, color .2s; }
+    .topbar .ver:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-btn:hover { rotate: 180deg; border-color: var(--accent); }
+    .menu-btn:hover { scale: 1.08; border-color: var(--accent); }
+
+    /* sidebar */
+    .sidebar-group a:hover { translate: 4px 0; color: var(--accent); }
+    .sidebar-group a:hover::before { height: 16px; }
+
+    /* botones */
+    .btn:hover { translate: var(--tx, 0px) calc(var(--ty, 0px) - 2px); }
+    .btn-primary:hover { box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 45%, transparent); }
+    .btn-ghost-dark:hover { border-color: rgba(255,255,255,.38); }
+    .preview-actions .btn:hover { box-shadow: var(--shadow); }
+
+    /* hero */
+    .hero:hover::before { opacity: 1; }
+    .badge:hover { translate: 0 -2px; border-color: rgba(41,151,255,.6); background: rgba(255,255,255,.12); }
+
+    /* tarjetas y bloques */
+    .card:hover { border-color: var(--border-strong); box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 16px 36px rgba(0,0,0,.12); }
+    .card:hover::before { opacity: 1; }
+    .callout:hover { background: var(--bg-elevated); box-shadow: var(--shadow); }
+    .code-block:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+    .code-block .copy-btn { opacity: .55; }
+    .code-block:hover .copy-btn, .code-block .copy-btn:focus-visible { opacity: 1; }
+    .copy-btn:hover { scale: 1.08; }
+    .copy-btn:active { scale: .94; }
+    .item-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+
+    /* tablas */
+    .kv-table tr:hover td { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+    .kv-table tr:hover td:first-child { box-shadow: inset 2px 0 0 var(--accent); border-radius: 8px 0 0 8px; }
+    .kv-table tr:hover td:last-child { border-radius: 0 8px 8px 0; }
+    .kv-table tr:hover code.field { background: color-mix(in srgb, var(--accent) 16%, transparent); scale: 1.04; }
+
+    /* texto y enlaces */
+    code.inline:hover { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent); }
+    a.inline-link:hover, .builder-hint a:hover { background-size: 100% 1px; text-decoration: none; }
+    .filetree b:hover { color: var(--accent); }
+    .pill:hover { scale: 1.1; }
+    .colorstrip span:hover { translate: 0 -2px; border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    /* pasos numerados */
+    .steps li:hover::before { scale: 1.18; box-shadow: 0 0 0 5px var(--accent-soft); }
+    .steps li:hover h4 { color: var(--accent); }
+
+    /* constructor */
+    label.field input:hover:not(:focus), label.field select:hover:not(:focus), label.field textarea:hover:not(:focus) { border-color: var(--border-strong); }
+    .add-item-btn:hover { border-color: var(--accent); }
+    .preview-tabs button:not(.active):hover { color: var(--text); border-color: var(--border-strong); }
+
+    /* volver arriba */
+    .to-top.visible:hover { translate: 0 -3px; background: var(--accent); color: #fff; border-color: transparent; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    .btn:hover, .badge:hover, .sidebar-group a:hover, .colorstrip span:hover, .to-top.visible:hover, .topbar nav a:hover { translate: none; }
+    .theme-btn:hover { rotate: none; }
+  }
 </style>
 </head>
 <body>
@@ -704,7 +833,7 @@
 <div class="topbar">
   <button class="menu-btn" id="menuBtn" aria-label="Abrir navegación">☰</button>
   <a href="#top" class="brand">NShop<span class="dot">.</span><span style="color:var(--text-secondary);font-weight:400;">docs</span></a>
-  <span class="ver">v1.2.4</span>
+  <span class="ver">v1.3.0</span>
   <nav>
     <a href="#empezar">Guía</a>
     <a href="#constructor">Constructor</a>
@@ -719,8 +848,11 @@
       <h4>Empezar</h4>
       <ul>
         <li><a href="#empezar">Bienvenida</a></li>
+        <li><a href="#novedades">Novedades 1.3.0</a></li>
         <li><a href="#instalacion">Instalación y requisitos</a></li>
         <li><a href="#estructura">Estructura de carpetas</a></li>
+        <li><a href="#actualizacion">Actualizar y backup</a></li>
+        <li><a href="#arranque">Arranque y avisos</a></li>
       </ul>
     </div>
     <div class="sidebar-group">
@@ -745,6 +877,7 @@
         <li><a href="#items-normales">Items normales</a></li>
         <li><a href="#items-comando">Items de comando</a></li>
         <li><a href="#custom-item">Items personalizados</a></li>
+        <li><a href="#req-uso">Requisito de uso</a></li>
         <li><a href="#usos">Usos por instancia</a></li>
         <li><a href="#acciones-efectos">Acciones, efectos y atributos</a></li>
       </ul>
@@ -771,7 +904,7 @@
   <main>
 
     <section class="hero" id="empezar">
-      <p class="eyebrow">Documentación de NShop 1.2.4</p>
+      <p class="eyebrow">Documentación de NShop 1.3.0</p>
       <h1>Una tienda GUI para tu servidor, configurable hasta el último color.</h1>
       <p class="lead">NShop es una tienda multi-economía para Paper/Spigot integrada con NBank. Esta guía explica cada
       archivo de configuración en detalle — qué hace cada clave, qué valores acepta y cómo se relacionan entre sí —
@@ -785,6 +918,32 @@
         <span class="badge"><b>PlaceholderAPI</b> — opcional</span>
         <span class="badge"><b>Paper/Spigot</b> — 1.21.x</span>
         <span class="badge">Sin dependencias externas de items</span>
+        <span class="badge"><b>1.3.0</b> — backup automático de config</span>
+      </div>
+    </section>
+
+    <!-- ======================= NOVEDADES ======================= -->
+    <section class="doc" id="novedades">
+      <p class="kicker">Empezar</p>
+      <h2>Novedades de la 1.3.0 <span class="pill pill-new">nuevo</span></h2>
+      <p class="intro">Resumen de lo que cambió desde la 1.2.4 (1.2.5 y 1.3.0), con enlace a la sección que lo explica a fondo.</p>
+      <div class="grid-2">
+        <div class="card"><b>Backup automático de configuración</b> <span class="pill pill-new">1.3.0</span>
+          <p class="muted" style="margin:8px 0 0;">Si tu <code class="inline">config.yml</code> es de una versión anterior, NShop mueve todo a <code class="inline">backups/</code> y regenera los archivos por defecto. <a href="#actualizacion" class="inline-link">Ver cómo actualizar →</a></p></div>
+        <div class="card"><b><code class="inline">update-check</code> pasa a ser un booleano</b> <span class="pill pill-new">1.3.0</span>
+          <p class="muted" style="margin:8px 0 0;">Las URLs de SpigotMC/Modrinth ya no se editan desde <code class="inline">config.yml</code>: viven como constantes en el código. <a href="#arranque" class="inline-link">Ver detalles →</a></p></div>
+        <div class="card"><b>Comprobador de actualizaciones</b> <span class="pill pill-new">1.2.5</span>
+          <p class="muted" style="margin:8px 0 0;">Consulta en segundo plano (sin bloquear el hilo principal) y avisa por consola si hay una versión superior. <a href="#arranque" class="inline-link">Ver detalles →</a></p></div>
+        <div class="card"><b>Banner y resumen de arranque</b> <span class="pill pill-new">1.2.5</span>
+          <p class="muted" style="margin:8px 0 0;">La consola muestra versión, tiempo de carga, tiendas, items, menús, economía y estado de la validación YAML. <a href="#arranque" class="inline-link">Ver el ejemplo →</a></p></div>
+        <div class="card"><b>Requisito de uso por permiso</b> <span class="pill pill-new">nuevo</span>
+          <p class="muted" style="margin:8px 0 0;"><code class="inline">custom-item.requirements.use</code> limita quién puede activar las acciones de un item aunque ya lo tenga. <a href="#req-uso" class="inline-link">Ver sección →</a></p></div>
+        <div class="card"><b>Cabezas con textura en items</b> <span class="pill pill-new">nuevo</span>
+          <p class="muted" style="margin:8px 0 0;"><code class="inline">texture-value</code> / <code class="inline">texture-url</code> en items de tienda y custom-items. <a href="#items-normales" class="inline-link">Ver items normales →</a></p></div>
+      </div>
+      <div class="callout warn">
+        <strong>Acción requerida al actualizar desde la 1.2.x</strong>
+        Tus <code class="inline">shops/*.yml</code> personalizados se moverán a una carpeta de backup y serán reemplazados por los de ejemplo. Leé <a href="#actualizacion" class="inline-link">Actualizar y backup automático</a> antes de subir el jar.
       </div>
     </section>
 
@@ -856,6 +1015,81 @@
       <code class="inline">main-menu.yml</code>. <code class="inline">shops-load-order</code> en
       <code class="inline">config.yml</code> solo decide el orden de aparición si la tienda no define su propio
       <code class="inline">order</code>.</p>
+    </section>
+
+    <!-- ======================= ACTUALIZACIÓN ======================= -->
+    <section class="doc" id="actualizacion">
+      <p class="kicker">Empezar</p>
+      <h2>Actualizar y backup automático <span class="pill pill-new">1.3.0</span></h2>
+      <p class="intro">Al iniciar, NShop compara la clave <code class="inline">config-version</code> de tu <code class="inline">config.yml</code> con la versión del esquema de configuración que espera el plugin (hoy <code class="inline">1</code>). Si no coinciden — o si la clave no existe, como en cualquier config anterior a la 1.3.0 — respalda todo y regenera los archivos por defecto.</p>
+
+      <table class="kv-table">
+        <tr><th>Situación al arrancar</th><th>Qué hace NShop</th></tr>
+        <tr><td><code class="field">config-version</code> distinta o ausente</td><td>Crea <code class="inline">plugins/NShop/backups/backup-&lt;fecha&gt;_&lt;hora&gt;/</code>, mueve ahí <code class="inline">config.yml</code>, <code class="inline">messages.yml</code>, <code class="inline">menus/</code> y <code class="inline">shops/</code>, y genera los de esta versión. Cada paso se informa por consola.</td></tr>
+        <tr><td><code class="field">config.yml</code> no existe</td><td>Instalación nueva: no hay nada que migrar, no se toca nada.</td></tr>
+        <tr><td><code class="field">config.yml</code> corrupto</td><td>No se mueve nada; la validación YAML normal muestra el error en consola.</td></tr>
+        <tr><td><code class="field">/nshop reload</code></td><td>Nunca dispara el backup: solo corre en el arranque, para no perder una config válida por un reload manual.</td></tr>
+      </table>
+
+      <div class="filetree">plugins/NShop/
+├── <b>backups/</b>
+│   └── backup-2026-09-25_21-37-10/   <span class="c"># tu configuración anterior, intacta</span>
+│       ├── config.yml
+│       ├── messages.yml
+│       ├── menus/
+│       └── shops/                    <span class="c"># acá están tus tiendas personalizadas</span>
+├── <b>config.yml</b>                 <span class="c"># regenerado (config-version: 1)</span>
+└── shops/                        <span class="c"># tiendas de ejemplo nuevas</span></div>
+
+      <ol class="steps">
+        <li><h4>Reemplazá el jar y arrancá el servidor una vez</h4><p>Vas a ver en consola la detección, la carpeta de backup usada y el aviso de que se regeneran los archivos.</p></li>
+        <li><h4>Recuperá tus tiendas</h4><p>Copiá tus <code class="inline">shops/*.yml</code> personalizados desde la carpeta de backup a <code class="inline">shops/</code>. Hacé lo mismo con cualquier cambio que tuvieras en <code class="inline">messages.yml</code> o <code class="inline">menus/</code>.</p></li>
+        <li><h4>Aplicá con <code class="inline">/nshop reload</code></h4><p>No hace falta reiniciar de nuevo.</p></li>
+      </ol>
+
+      <div class="callout danger">
+        <strong>No borres la carpeta backups/ hasta haber recuperado tus tiendas</strong>
+        Es la única copia de tus precios e items propios de antes de la 1.3.0. Tampoco edites <code class="inline">config-version</code> a mano para "saltarte" el backup: la clave es la que le dice al plugin si tus archivos están al día.
+      </div>
+    </section>
+
+    <!-- ======================= ARRANQUE Y AVISOS ======================= -->
+    <section class="doc" id="arranque">
+      <p class="kicker">Empezar</p>
+      <h2>Arranque y avisos de versión <span class="pill pill-new">1.2.5</span></h2>
+      <p class="intro">Qué imprime NShop en consola al iniciar y cómo funciona el aviso de versión nueva.</p>
+
+      <h3 class="sub">Banner y resumen de arranque</h3>
+      <div class="code-block">
+        <div class="bar"><span>consola</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-plaintext">NShop v1.3.0
+ • Idioma: ES
+ • Tiempo de carga: 84ms
+ • Tiendas cargadas: 3
+ • Items de tienda cargados: 27
+ • Menus cargados: 2
+ • Entradas del menu principal: 4
+ • Economia: NBank
+ • Validacion YAML: OK</code></pre>
+      </div>
+      <p>Antes del resumen se dibuja un banner con la versión, el autor y la web. Los números dependen de tus archivos; los de arriba son solo ilustrativos.</p>
+
+      <h3 class="sub"><code class="inline">update-check</code></h3>
+      <div class="code-block">
+        <div class="bar"><span>config.yml</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml"># Solo acepta true o false.
+update-check: true</code></pre>
+      </div>
+      <ul style="margin:14px 0; padding-left:20px;">
+        <li>La consulta corre en un hilo aparte; el aviso, si corresponde, se imprime en consola al terminar.</li>
+        <li>Compara la versión instalada contra la publicada en SpigotMC y/o Modrinth y avisa si alguna es superior.</li>
+        <li>El tiempo de espera es fijo (5 segundos); no hay clave de configuración para cambiarlo.</li>
+        <li>Las URLs de cada plataforma son las constantes <code class="inline">UpdateChecker.SPIGOT_RESOURCE_URL</code> y <code class="inline">UpdateChecker.MODRINTH_PROJECT_URL</code>. Vienen vacías: mientras sigan así, esa plataforma simplemente no se consulta. Para activarlas hay que completarlas en el código y recompilar.</li>
+      </ul>
+      <div class="callout note">
+        <strong>Sobre la sección de la 1.2.5</strong>
+        La 1.2.5 documentaba <code class="inline">update-check</code> como una sección con <code class="inline">check-on-start</code>, <code class="inline">notify-console</code>, <code class="inline">timeout-ms</code> y URLs. Desde la 1.3.0 esas subclaves no existen: <code class="inline">update-check</code> es un simple <code class="inline">true</code>/<code class="inline">false</code> y la validación YAML rechaza cualquier otro tipo.
+      </div>
     </section>
 
     <!-- ======================= CONSTRUCTOR DE TIENDA ======================= -->
@@ -947,6 +1181,10 @@
       <h3 class="sub">Ajustes generales</h3>
       <table class="kv-table">
         <tr><th>Clave</th><th>Tipo</th><th>Descripción</th></tr>
+        <tr><td><code class="field">config-version</code><span class="pill pill-new">1.3.0</span></td><td class="type">int</td>
+          <td>Versión del esquema de configuración. Es obligatorio y no se edita a mano: si no coincide con la que espera el plugin, se dispara el <a href="#actualizacion" class="inline-link">backup automático</a> en el próximo arranque.</td></tr>
+        <tr><td><code class="field">update-check</code><span class="pill pill-new">1.3.0</span></td><td class="type">boolean</td>
+          <td>Activa o desactiva el aviso de versión nueva en consola. Ver <a href="#arranque" class="inline-link">Arranque y avisos</a>.</td></tr>
         <tr><td><code class="field">main-menu-enabled</code></td><td class="type">boolean</td>
           <td>Si es <code class="inline">false</code>, <code class="inline">/nshop</code> no abre ningún menú. Solo
           siguen funcionando <code class="inline">/nshop &lt;tienda&gt;</code>, <code class="inline">/nshop reload</code>
@@ -1010,22 +1248,18 @@
 
       <h3 class="sub">gui-sounds</h3>
       <p>Sonidos de <em>navegación</em> de menús (<code class="inline">open-main-menu</code>,
-      <code class="inline">open-shop</code>, <code class="inline">switch-page</code>,
-      <code class="inline">select-item</code>, <code class="inline">change-amount</code>,
+      <code class="inline">open-shop</code>, <code class="inline">select-item</code>, <code class="inline">change-amount</code>,
       <code class="inline">close-menu</code>) — cada uno con <code class="inline">enabled</code>,
       <code class="inline">sound</code> (nombre de <code class="inline">Sound</code> de Bukkit),
       <code class="inline">volume</code> y <code class="inline">pitch</code>. Son independientes de los sonidos de
       <em>resultado</em> de compra/venta, que se configuran con más detalle en <a href="#messages-yml" class="inline-link">messages.yml</a>.</p>
 
       <h3 class="sub">default-item-settings</h3>
-      <p>Reglas por defecto para <em>vender de vuelta</em>, aplicadas a todos los items de todas las tiendas
-      (cada item puede sobreescribirlas individualmente):</p>
+      <p>Reglas por defecto para <em>vender de vuelta</em>, aplicadas a todos los items de todas las tiendas:</p>
       <table class="kv-table">
         <tr><th>Clave</th><th>Descripción</th></tr>
         <tr><td><code class="field">compare-display-name</code></td><td>Si es <code class="inline">false</code>, vender solo compara el material — un item renombrado se vende igual.</td></tr>
-        <tr><td><code class="field">strip-meta-on-buy</code></td><td>Quita nombre/lore personalizados al item apenas se compra.</td></tr>
-        <tr><td><code class="field">compare-damage</code></td><td>Si se compara también la durabilidad/daño del item al venderlo.</td></tr>
-      </table>
+        </table>
     </section>
 
     <!-- ======================= MESSAGES.YML ======================= -->
@@ -1288,7 +1522,14 @@ items:
         <tr><td><code class="field">economy</code></td><td class="type">string</td><td>(Opcional) sobreescribe la economía de la tienda para este item puntual.</td></tr>
         <tr><td><code class="field">permission</code></td><td class="type">string</td><td>(Opcional) permiso requerido para ver/comprar este item específico.</td></tr>
         <tr><td><code class="field">slot</code></td><td class="type">int</td><td>Posición en el inventario de la tienda.</td></tr>
+        <tr><td><code class="field">texture-value</code><span class="pill pill-new">nuevo</span></td><td class="type">string</td><td>Valor Base64 de una cabeza (ej. el "Value" de minecraft-heads.com). Fuerza el material a <code class="inline">PLAYER_HEAD</code> y tiene prioridad sobre <code class="inline">material</code>.</td></tr>
+        <tr><td><code class="field">texture-url</code><span class="pill pill-new">nuevo</span></td><td class="type">string</td><td>Solo el <b>hash</b> de la textura en textures.minecraft.net, no la URL completa. Misma prioridad que <code class="inline">texture-value</code>.</td></tr>
       </table>
+
+      <div class="callout note">
+        <strong>Las texturas son del ícono del menú</strong>
+        En un item normal, <code class="inline">texture-value</code>/<code class="inline">texture-url</code> definen cómo se ve el botón en la tienda. Para entregar una cabeza con textura al comprarla, usá <code class="inline">texture-value</code>/<code class="inline">texture-url</code> dentro de <a href="#custom-item" class="inline-link">custom-item</a>.
+      </div>
 
       <div class="callout warn">
         <strong>El item entregado no lleva nombre/lore</strong>
@@ -1418,11 +1659,32 @@ items:
         <tr><td><code class="field">displayname</code></td><td class="type">string</td><td>Nombre del item entregado.</td></tr>
         <tr><td><code class="field">lore</code></td><td class="type">lista</td><td>Lore propio del item entregado (independiente del lore del menú, ver arriba).</td></tr>
         <tr><td><code class="field">append-shop-lore</code></td><td class="type">boolean <span class="pill pill-default">default: false</span></td><td>Si se agrega también el <code class="inline">lore:</code> del menú al item entregado.</td></tr>
+        <tr><td><code class="field">base-material</code> / <code class="field">display-name</code><span class="pill pill-new">alias</span></td><td class="type">string</td><td>Alias de <code class="inline">material</code> y <code class="inline">displayname</code>: se usan si esas claves no están.</td></tr>
+        <tr><td><code class="field">texture-value</code> / <code class="field">texture-url</code><span class="pill pill-new">nuevo</span></td><td class="type">string</td><td>Convierten el item entregado en una cabeza con textura (misma sintaxis que en <a href="#items-normales" class="inline-link">items normales</a>) y ganan sobre <code class="inline">material</code>.</td></tr>
         <tr><td><code class="field">custom-model-data</code></td><td class="type">int</td><td>Custom Model Data para resource packs.</td></tr>
         <tr><td><code class="field">unbreakable</code></td><td class="type">boolean</td><td>Marca el item como irrompible.</td></tr>
         <tr><td><code class="field">item-flags</code></td><td class="type">lista</td><td>Flags de Bukkit, ej. <code class="inline">HIDE_ATTRIBUTES</code>, <code class="inline">HIDE_ENCHANTS</code>.</td></tr>
         <tr><td><code class="field">enchantments</code></td><td class="type">mapa</td><td><code class="inline">encantamiento: nivel</code>, ej. <code class="inline">sharpness: 5</code>.</td></tr>
       </table>
+
+      <h3 class="sub" id="req-uso">Requisito de uso — <code class="inline">custom-item.requirements.use</code> <span class="pill pill-new">nuevo</span></h3>
+      <p>Aunque el jugador ya tenga el item en el inventario, solo puede activar sus acciones o gastar un uso con click si tiene el permiso indicado. Es distinto del <code class="inline">permission</code> del item de tienda, que controla quién lo <em>ve y compra</em>.</p>
+      <div class="code-block">
+        <div class="bar"><span>custom-item.requirements</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">requirements:
+  use:
+    permission: nshop.use.manzana_fortuna
+    deny-message: '&amp;cNo tienes permiso para usar esta manzana especial.'</code></pre>
+      </div>
+      <table class="kv-table">
+        <tr><th>Clave</th><th>Descripción</th></tr>
+        <tr><td><code class="field">permission</code></td><td>Nodo requerido. Es obligatorio si definís el bloque <code class="inline">use</code>.</td></tr>
+        <tr><td><code class="field">deny-message</code></td><td>(Opcional) mensaje enviado al jugador sin permiso, con colores. Si lo omitís se usa <code class="inline">general.no-permission</code> de <a href="#messages-yml" class="inline-link">messages.yml</a> con <code class="inline">%permission%</code>.</td></tr>
+      </table>
+      <div class="callout warn">
+        <strong>Solo controla los clicks</strong>
+        El requisito se evalúa cuando un click dispararía acciones o gastaría un uso, y cancela la interacción. No bloquea los efectos pasivos ni el uso como tótem.
+      </div>
 
       <h3 class="sub">Variables disponibles en cualquier lore de custom-item</h3>
       <p><code class="inline">%buy-price%</code>, <code class="inline">%sell-price%</code>,
@@ -1603,6 +1865,7 @@ items:
         <tr><td><code class="field">nshop.admin</code></td><td class="type">op</td><td>Administración general.</td></tr>
         <tr><td><code class="field">nshop.admin.reload</code></td><td class="type">op</td><td><code class="inline">/nshop reload</code>.</td></tr>
         <tr><td><code class="field">nshop.bypass.gamemode</code> / <code class="field">nshop.bypass.world</code></td><td class="type">false</td><td>Ignoran los bloqueos de <code class="inline">disable-shops-in-*</code>.</td></tr>
+        <tr><td><code class="field">&lt;el que definas&gt;</code></td><td class="type">—</td><td>Cualquier nodo puesto en el <code class="inline">permission</code> de un item o en <code class="inline">requirements.use.permission</code> de un custom-item.</td></tr>
         <tr><td><code class="field">nshop.shop.&lt;id&gt;</code></td><td class="type">—</td><td>Se genera por cada tienda con <code class="inline">permission-required: true</code>, usando el ID del archivo en minúsculas.</td></tr>
       </table>
     </section>
@@ -1629,7 +1892,7 @@ items:
         <pre><code class="language-xml">&lt;dependency&gt;
   &lt;groupId&gt;dev.cheft&lt;/groupId&gt;
   &lt;artifactId&gt;NShop&lt;/artifactId&gt;
-  &lt;version&gt;1.2.4&lt;/version&gt;
+  &lt;version&gt;1.3.0&lt;/version&gt;
   &lt;scope&gt;provided&lt;/scope&gt;
 &lt;/dependency&gt;</code></pre>
       </div>
@@ -1652,7 +1915,9 @@ nshop.getCustomItemService();   // construir/leer items personalizados
 nshop.getEconomy();             // puente hacia NBank
 nshop.getConfigManager();       // config.yml ya parseado
 nshop.getMessagesManager();     // enviar mensajes con el mismo formato que NShop
-nshop.getMenusManager();        // menus/*.yml ya parseados</code></pre>
+nshop.getMenusManager();        // menus/*.yml ya parseados
+nshop.getMainMenu();            // menús GUI ya construidos (también getShopMenu / getConfirmMenu)
+nshop.getSellCommand();         // el ejecutor de /sell</code></pre>
       </div>
 
       <table class="kv-table">
@@ -1683,6 +1948,11 @@ nshop.getMenusManager();        // menus/*.yml ya parseados</code></pre>
           <b>ShopItemRef</b>
           <p class="muted" style="margin:8px 0 0;"><code class="inline">record</code> con <code class="inline">shop()</code> e <code class="inline">item()</code> — lo que devuelven las búsquedas por material/stack.</p>
         </div>
+      </div>
+
+      <div class="callout note">
+        <strong>Añadido en la 1.3.0</strong>
+        <code class="inline">NShop.CURRENT_CONFIG_VERSION</code> (constante con la versión del esquema de config), <code class="inline">ShopsManager#getShopCount()</code> / <code class="inline">getItemCount()</code>, <code class="inline">MenusManager#getLoadedMenuCount()</code> / <code class="inline">getMainMenuEntryCount()</code>. En <code class="inline">ShopItem</code>: <code class="inline">isCommandItem()</code>, <code class="inline">getPermission()</code>, <code class="inline">getHead()</code>, <code class="inline">getTextureValue()</code>, <code class="inline">getTextureUrl()</code>, <code class="inline">isTexturedHead()</code>. En <code class="inline">CustomItemSettings</code>: <code class="inline">getUsePermission()</code>, <code class="inline">getUseDenyMessage()</code>, <code class="inline">hasUseRequirement()</code>.
       </div>
 
       <h3 class="sub" id="api-custom-items">Construir items personalizados desde código</h3>
@@ -1757,7 +2027,7 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
 
 <footer class="wiki-footer">
   <span>NShop — tienda GUI multi-economía para Paper/Spigot.</span>
-  <span>Documentación generada para la versión 1.2.4.</span>
+  <span>Documentación generada para la versión 1.3.0.</span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -2346,6 +2616,51 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
 
   renderItems();
   updatePreview();
+})();
+</script>
+
+<script>
+/* Hover: spotlight que sigue al cursor + botones "magnéticos" en el hero.
+   Solo con ratón (hover:hover + pointer:fine) y sin prefers-reduced-motion. */
+(function () {
+  var mq = window.matchMedia;
+  if (!mq || !mq('(hover: hover) and (pointer: fine)').matches) return;
+  if (mq('(prefers-reduced-motion: reduce)').matches) return;
+
+  var raf = 0, last = null;
+  function paint() {
+    raf = 0;
+    if (!last) return;
+    var e = last, target = e.target && e.target.closest ? e.target.closest('.card, .hero') : null;
+    if (target) {
+      var r = target.getBoundingClientRect();
+      target.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      target.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }
+  }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    last = e;
+    if (!raf) raf = requestAnimationFrame(paint);
+  }, { passive: true });
+
+  // Botones del hero: se inclinan levemente hacia el cursor.
+  var STRENGTH = 0.22, MAX = 8;
+  document.querySelectorAll('.hero .cta-row .btn').forEach(function (btn) {
+    btn.addEventListener('pointermove', function (e) {
+      var r = btn.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) * STRENGTH;
+      var dy = (e.clientY - (r.top + r.height / 2)) * STRENGTH;
+      dx = Math.max(-MAX, Math.min(MAX, dx));
+      dy = Math.max(-MAX, Math.min(MAX, dy));
+      btn.style.setProperty('--tx', dx.toFixed(1) + 'px');
+      btn.style.setProperty('--ty', dy.toFixed(1) + 'px');
+    });
+    btn.addEventListener('pointerleave', function () {
+      btn.style.removeProperty('--tx');
+      btn.style.removeProperty('--ty');
+    });
+  });
 })();
 </script>
 </body>
