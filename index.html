@@ -817,6 +817,161 @@
     .btn:hover, .badge:hover, .sidebar-group a:hover, .colorstrip span:hover, .to-top.visible:hover, .topbar nav a:hover { translate: none; }
     .theme-btn:hover { rotate: none; }
   }
+
+  /* =====================================================================
+     1.4.1 — efectos visuales: aurora + partículas en el hero, texto con
+     degradado animado, bordes giratorios, demos interactivas (caída del
+     cielo, tótem, voucher) y línea de tiempo de animaciones.
+     Todo respeta prefers-reduced-motion (ver bloque al final).
+     ===================================================================== */
+  @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+  /* ---------- hero: aurora, partículas, degradado ---------- */
+  .hero .aurora { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .hero .aurora i {
+    position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%;
+    filter: blur(70px); opacity: .5; mix-blend-mode: screen;
+    animation: aurora-float 14s ease-in-out infinite alternate;
+  }
+  .hero .aurora i:nth-child(1) { background: #0a84ff; left: -8%; top: -30%; }
+  .hero .aurora i:nth-child(2) { background: #bf5af2; right: -10%; top: -10%; animation-duration: 18s; animation-delay: -4s; opacity: .38; }
+  .hero .aurora i:nth-child(3) { background: #30d158; left: 30%; bottom: -45%; animation-duration: 22s; animation-delay: -9s; opacity: .26; }
+  @keyframes aurora-float {
+    0%   { translate: 0 0; scale: 1; }
+    50%  { translate: 6% 10%; scale: 1.15; }
+    100% { translate: -5% -6%; scale: .95; }
+  }
+  .hero canvas.fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .grad-text {
+    background: linear-gradient(100deg, #64d2ff, #bf5af2, #ff9f0a, #64d2ff);
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: grad-slide 7s linear infinite;
+  }
+  @keyframes grad-slide { to { background-position: 250% 0; } }
+
+  .hero .stats { display: flex; flex-wrap: wrap; gap: 14px 34px; margin: 4px 0 30px; }
+  .hero .stat b {
+    display: block; font-size: clamp(26px, 4vw, 38px); font-weight: 650; letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums; color: #fff;
+  }
+  .hero .stat span { font-size: 12.5px; color: #9c9ca3; }
+
+  /* ---------- tarjeta con borde giratorio ---------- */
+  .card.glow { isolation: isolate; }
+  .card.glow::after {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; z-index: -1;
+    background: conic-gradient(from var(--ang), transparent 0 55%, var(--accent) 75%, #bf5af2 88%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: ang-spin 5s linear infinite;
+  }
+  @keyframes ang-spin { to { --ang: 360deg; } }
+
+  .pill-ver { background: linear-gradient(90deg, #0a84ff, #bf5af2); color: #fff; border: 0; }
+  .fx-divider { height: 2px; margin: 8px 0 40px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--accent), #bf5af2, transparent); background-size: 200% 100%; animation: grad-slide 6s linear infinite; opacity: .55; }
+
+  /* ---------- escenario de demos ---------- */
+  .demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0 8px; perspective: 1100px; }
+  @media (max-width: 980px) { .demo-grid { grid-template-columns: 1fr; } }
+  .demo {
+    position: relative; border-radius: var(--radius-lg); overflow: hidden; min-height: 330px;
+    display: flex; flex-direction: column; border: 1px solid var(--border-strong);
+    background: #0b0b10; color: #f5f5f7; box-shadow: var(--shadow);
+    transform-style: preserve-3d; transition: transform .25s var(--ease-out), box-shadow .3s;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+  .demo .demo-head { padding: 16px 18px 0; z-index: 3; position: relative; }
+  .demo .demo-head b { font-size: 15px; display: block; }
+  .demo .demo-head span { font-size: 12.5px; color: #9c9ca3; }
+  .demo .stage { position: relative; flex: 1; min-height: 190px; overflow: hidden; }
+  .demo .demo-foot { padding: 12px 16px 16px; display: flex; gap: 10px; align-items: center; justify-content: space-between; z-index: 3; position: relative; }
+  .demo .demo-foot code { font-family: var(--mono); font-size: 11.5px; color: #8e8e93; }
+  .demo .go {
+    font: 600 13px var(--sans); color: #fff; background: var(--accent); border: 0; border-radius: 100px;
+    padding: 8px 16px; cursor: pointer; transition: scale .15s var(--ease-spring), filter .2s;
+  }
+  .demo .go:hover { filter: brightness(1.12); scale: 1.05; }
+  .demo .go:active { scale: .95; }
+  .demo .go[disabled] { opacity: .55; cursor: default; scale: 1; }
+  .fx-spark { position: absolute; left: 0; top: 0; width: 7px; height: 7px; border-radius: 50%; pointer-events: none; will-change: transform, opacity; z-index: 2; }
+  .fx-conf { position: absolute; left: 0; top: 0; width: 8px; height: 12px; pointer-events: none; will-change: transform, opacity; z-index: 4; }
+
+  /* — caída del cielo — */
+  .demo-fall .stage { background: linear-gradient(180deg, #0a1030 0%, #1a2a6c 55%, #2b1b4f 100%); }
+  .demo-fall .stars { position: absolute; inset: 0; background-image:
+      radial-gradient(1.4px 1.4px at 12% 18%, #fff, transparent), radial-gradient(1.2px 1.2px at 34% 40%, #cfe3ff, transparent),
+      radial-gradient(1.6px 1.6px at 58% 12%, #fff, transparent), radial-gradient(1.2px 1.2px at 78% 30%, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 90% 55%, #cfe3ff, transparent), radial-gradient(1.2px 1.2px at 22% 62%, #fff, transparent);
+    animation: twinkle 3.2s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+  .demo-fall .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: linear-gradient(180deg, #3a2f5e, #1c1633); border-top: 2px solid #5a4a8a; }
+  .demo-fall .gem { position: absolute; left: 50%; top: 0; width: 46px; height: 46px; margin-left: -23px; translate: 0 -70px; filter: drop-shadow(0 0 14px #64d2ff); }
+  .demo-fall .ring { position: absolute; left: 50%; bottom: 22px; width: 20px; height: 8px; margin-left: -10px; border: 2px solid #64d2ff; border-radius: 50%; opacity: 0; }
+  .demo-fall .msg { position: absolute; left: 0; right: 0; bottom: 44px; text-align: center; font: 600 13px var(--sans); opacity: 0; color: #7dffa8; text-shadow: 0 0 10px rgba(0,0,0,.6); }
+
+  /* — tótem — */
+  .demo-totem .stage { background: radial-gradient(90% 80% at 50% 60%, #2a0d12, #0b0508); }
+  .demo-totem .flash { position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,40,40,.75), rgba(120,0,0,.4) 60%, transparent 80%); opacity: 0; pointer-events: none; z-index: 2; }
+  .demo-totem .hearts { position: absolute; left: 14px; top: 12px; display: flex; gap: 3px; z-index: 3; }
+  .demo-totem .hearts i { width: 16px; height: 16px; background: #ff375f; clip-path: polygon(50% 100%, 0 38%, 0 18%, 20% 0, 50% 14%, 80% 0, 100% 18%, 100% 38%); transition: opacity .2s; }
+  .demo-totem .uses { position: absolute; right: 14px; top: 10px; z-index: 3; font: 600 12.5px var(--mono); color: #ffd60a; background: rgba(255,214,10,.1); border: 1px solid rgba(255,214,10,.35); padding: 4px 10px; border-radius: 100px; }
+  .demo-totem .totem { position: absolute; left: 50%; top: 48%; width: 78px; height: 96px; margin: -48px 0 0 -39px; opacity: 0; filter: drop-shadow(0 0 18px #ffd60a); }
+  .demo-totem .msg { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 600 13px var(--sans); color: #ffd60a; min-height: 18px; z-index: 3; }
+
+  /* — voucher — */
+  .demo-voucher .stage { background: radial-gradient(100% 90% at 50% 100%, #1d2a22, #0a0f0c); display: grid; place-items: center; }
+  .ticket { position: relative; width: 78%; max-width: 250px; height: 112px; display: flex; filter: drop-shadow(0 12px 22px rgba(0,0,0,.55)); animation: ticket-bob 4s ease-in-out infinite; }
+  @keyframes ticket-bob { 50% { translate: 0 -6px; rotate: .8deg; } }
+  .ticket .half { position: relative; overflow: hidden; background: linear-gradient(135deg, #ffd60a, #ff9f0a 60%, #ff7a00); color: #3a2100; padding: 14px 14px; display: flex; flex-direction: column; justify-content: center; }
+  .ticket .half.l { flex: 1; border-radius: 12px 0 0 12px; -webkit-mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000); mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000); transform-origin: 100% 100%; }
+  .ticket .half.r { width: 74px; align-items: center; border-radius: 0 12px 12px 0; border-left: 2px dashed rgba(58,33,0,.5); -webkit-mask: radial-gradient(circle 9px at 100% 50%, transparent 98%, #000); mask: radial-gradient(circle 9px at 100% 50%, transparent 98%, #000); transform-origin: 0 100%; font: 700 11px var(--mono); letter-spacing: .1em; text-align: center; }
+  .ticket b { font-size: 17px; letter-spacing: -.01em; }
+  .ticket small { font: 600 10.5px var(--mono); opacity: .75; }
+  .ticket .half::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.6) 50%, transparent 65%); translate: -130% 0; animation: shine 3.4s ease-in-out infinite; }
+  @keyframes shine { 0%, 55% { translate: -130% 0; } 100% { translate: 130% 0; } }
+  .demo-voucher .msg { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 600 13px var(--sans); color: #7dffa8; opacity: 0; }
+
+  /* ---------- línea de tiempo de una animación CUSTOM_STEPS ---------- */
+  .timeline { position: relative; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 22px 14px; margin: 18px 0 26px; box-shadow: var(--shadow); }
+  .timeline .tl-axis { display: flex; justify-content: space-between; font: 11px var(--mono); color: var(--text-secondary); margin: 0 0 8px 128px; }
+  .timeline .tl-row { display: grid; grid-template-columns: 120px 1fr; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px dashed var(--border); }
+  .timeline .tl-row:first-of-type { border-top: 0; }
+  .timeline .tl-name { font: 12px var(--mono); color: var(--text-secondary); }
+  .timeline .tl-track { position: relative; height: 26px; background: var(--bg-sunken); border-radius: 100px; overflow: hidden; }
+  .timeline .tl-bar { position: absolute; top: 3px; bottom: 3px; border-radius: 100px; width: 0; left: var(--at); font: 600 11px/20px var(--sans); color: #fff; padding: 0 10px; white-space: nowrap; overflow: hidden; transition: width .6s var(--ease-out); transition-delay: var(--d, 0s); }
+  .timeline.in .tl-bar { width: var(--w); }
+  .timeline .t-sound { background: #0a84ff; } .timeline .t-msg { background: #30b0c7; } .timeline .t-part { background: #bf5af2; } .timeline .t-give { background: #30d158; } .timeline .t-close { background: #ff9f0a; }
+  .timeline .tl-play { position: absolute; top: 0; bottom: 0; width: 2px; left: 128px; background: var(--accent); box-shadow: 0 0 12px var(--accent); opacity: 0; }
+  .timeline.in .tl-play { animation: tl-sweep 4.4s linear .3s infinite; }
+  @keyframes tl-sweep { 0% { left: 150px; opacity: 1; } 92% { opacity: 1; } 100% { left: calc(100% - 22px); opacity: 0; } }
+
+  /* ---------- selector de pasos (recetas) ---------- */
+  .recipe-tag { display: inline-flex; align-items: center; gap: 6px; font: 600 11.5px var(--mono); padding: 3px 10px; border-radius: 100px; background: var(--accent-soft); color: var(--accent); margin-right: 6px; }
+
+  .toc-ej { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 6px; }
+  .toc-ej a { text-decoration: none; font-size: 13px; font-weight: 590; padding: 8px 14px; border-radius: 100px; border: 1px solid var(--border-strong); color: var(--text); background: var(--bg-elevated); transition: translate .25s var(--ease-out), border-color .2s, color .2s, box-shadow .3s; }
+  @media (hover: hover) and (pointer: fine) { .toc-ej a:hover { translate: 0 -3px; border-color: var(--accent); color: var(--accent); box-shadow: 0 10px 22px color-mix(in srgb, var(--accent) 22%, transparent); } }
+
+  .lang-flags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 22px; }
+  @media (max-width: 760px) { .lang-flags { grid-template-columns: repeat(2, 1fr); } }
+  .lang-flags .lg { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; position: relative; overflow: hidden; transition: translate .3s var(--ease-out), border-color .2s, box-shadow .3s; }
+  .lang-flags .lg b { display: block; font-size: 15px; }
+  .lang-flags .lg code { font-size: 12px; font-family: var(--mono); color: var(--text-secondary); }
+  .lang-flags .lg .sample { display: block; margin-top: 8px; font: 12.5px var(--mono); color: var(--accent); min-height: 18px; }
+  .lang-flags .lg.def::after { content: "por defecto"; position: absolute; right: 10px; top: 10px; font: 600 10px var(--mono); background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 100px; }
+  @media (hover: hover) and (pointer: fine) { .lang-flags .lg:hover { translate: 0 -4px; border-color: var(--accent); box-shadow: 0 14px 28px color-mix(in srgb, var(--accent) 20%, transparent); } }
+
+  .reveal-pop { opacity: 0; translate: 0 18px; scale: .98; transition: opacity .6s var(--ease-out), translate .6s var(--ease-out), scale .6s var(--ease-out); }
+  .reveal-pop.in { opacity: 1; translate: 0 0; scale: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero .aurora i, .grad-text, .fx-divider, .card.glow::after, .ticket, .ticket .half::after, .demo-fall .stars, .timeline.in .tl-play { animation: none !important; }
+    .reveal-pop { opacity: 1; translate: none; scale: 1; }
+    .demo { transform: none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -833,7 +988,7 @@
 <div class="topbar">
   <button class="menu-btn" id="menuBtn" aria-label="Abrir navegación">☰</button>
   <a href="#top" class="brand">NShop<span class="dot">.</span><span style="color:var(--text-secondary);font-weight:400;">docs</span></a>
-  <span class="ver">v1.3.0</span>
+  <span class="ver">v1.4.1</span>
   <nav>
     <a href="#empezar">Guía</a>
     <a href="#constructor">Constructor</a>
@@ -848,7 +1003,8 @@
       <h4>Empezar</h4>
       <ul>
         <li><a href="#empezar">Bienvenida</a></li>
-        <li><a href="#novedades">Novedades 1.3.0</a></li>
+        <li><a href="#demos">✨ NShop en acción</a></li>
+        <li><a href="#novedades">Novedades 1.4.1</a></li>
         <li><a href="#instalacion">Instalación y requisitos</a></li>
         <li><a href="#estructura">Estructura de carpetas</a></li>
         <li><a href="#actualizacion">Actualizar y backup</a></li>
@@ -865,6 +1021,7 @@
       <h4>Configuración</h4>
       <ul>
         <li><a href="#config-yml">config.yml</a></li>
+        <li><a href="#idiomas">🌍 Idiomas (lang/)</a></li>
         <li><a href="#messages-yml">messages.yml</a></li>
         <li><a href="#main-menu">menus/main-menu.yml</a></li>
         <li><a href="#confirm-menu">menus/confirm-menu.yml</a></li>
@@ -880,6 +1037,23 @@
         <li><a href="#req-uso">Requisito de uso</a></li>
         <li><a href="#usos">Usos por instancia</a></li>
         <li><a href="#acciones-efectos">Acciones, efectos y atributos</a></li>
+        <li><a href="#animaciones">🎬 Animaciones de compra</a></li>
+        <li><a href="#vouchers">🎟️ Vender vouchers</a></li>
+        <li><a href="#admin-panel">🛠️ Panel de administración</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <h4>Recetas</h4>
+      <ul>
+        <li><a href="#ejemplos">Recetas listas para copiar</a></li>
+        <li><a href="#ej-totem">Tótem reutilizable</a></li>
+        <li><a href="#ej-totem-vip">Tótem VIP infinito</a></li>
+        <li><a href="#ej-notch">Manzana de Notch</a></li>
+        <li><a href="#ej-rayo">Bastón de rayos</a></li>
+        <li><a href="#ej-pico">Pico con Prisa</a></li>
+        <li><a href="#ej-resourcepack">Item de resource pack</a></li>
+        <li><a href="#ej-cabeza">Cabeza Base64</a></li>
+        <li><a href="#ej-kit">Kit por comando</a></li>
       </ul>
     </div>
     <div class="sidebar-group">
@@ -904,29 +1078,106 @@
   <main>
 
     <section class="hero" id="empezar">
-      <p class="eyebrow">Documentación de NShop 1.3.0</p>
-      <h1>Una tienda GUI para tu servidor, configurable hasta el último color.</h1>
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <canvas class="fx-canvas" id="heroFx" aria-hidden="true"></canvas>
+      <p class="eyebrow">Documentación de NShop 1.4.1</p>
+      <h1>Una tienda GUI para tu servidor, configurable <span class="grad-text">hasta el último color.</span></h1>
       <p class="lead">NShop es una tienda multi-economía para Paper/Spigot integrada con NBank. Esta guía explica cada
       archivo de configuración en detalle — qué hace cada clave, qué valores acepta y cómo se relacionan entre sí —
-      y cierra con una sección dedicada a integrar NShop desde tu propio plugin.</p>
+      incluye recetas listas para copiar (tótems, manzanas de Notch, vouchers…) y cierra con una sección dedicada a
+      integrar NShop desde tu propio plugin.</p>
+      <div class="stats" aria-label="NShop en números">
+        <div class="stat"><b data-count="6">6</b><span>idiomas incluidos</span></div>
+        <div class="stat"><b data-count="3">3</b><span>animaciones de compra</span></div>
+        <div class="stat"><b>∞</b><span>pasos en tus cinemáticas</span></div>
+        <div class="stat"><b data-count="4">4</b><span>plugins de items / vouchers</span></div>
+      </div>
       <div class="cta-row">
         <a href="#instalacion" class="btn btn-primary">Empezar la instalación</a>
-        <a href="#developer-api" class="btn btn-ghost-dark">Ir a la Developer API</a>
+        <a href="#demos" class="btn btn-ghost-dark">Ver las animaciones ✨</a>
+        <a href="#ejemplos" class="btn btn-ghost-dark">Recetas listas</a>
       </div>
       <div class="badges">
         <span class="badge"><b>NBank</b> — dependencia obligatoria</span>
         <span class="badge"><b>PlaceholderAPI</b> — opcional</span>
         <span class="badge"><b>Paper/Spigot</b> — 1.21.x</span>
-        <span class="badge">Sin dependencias externas de items</span>
-        <span class="badge"><b>1.3.0</b> — backup automático de config</span>
+        <span class="badge"><b>MimiVouchers</b> — vouchers</span>
+        <span class="badge"><b>ItemsAdder / Nexo / Oraxen</b> — items de resource pack</span>
+        <span class="badge"><b>1.4.1</b> — idiomas, vouchers y animaciones</span>
       </div>
+    </section>
+
+    <!-- ======================= DEMOS ======================= -->
+    <section class="doc" id="demos">
+      <p class="kicker">Empezar</p>
+      <h2>NShop en acción <span class="pill pill-ver">interactivo</span></h2>
+      <p class="intro">Tres cosas que NShop hace al comprar o usar un item. Tocá los botones: son simulaciones
+      visuales de lo que ve el jugador, y debajo está la configuración real de cada una.</p>
+
+      <div class="demo-grid">
+        <div class="demo demo-fall">
+          <div class="demo-head"><b>Lluvia del cielo</b><span>Animación <code class="inline">FALLING_ITEM</code></span></div>
+          <div class="stage">
+            <div class="stars"></div>
+            <svg class="gem" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gemG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b6f0ff"/><stop offset="1" stop-color="#2d9cff"/></linearGradient></defs><polygon points="24,2 44,16 38,44 10,44 4,16" fill="url(#gemG)" stroke="#e8fbff" stroke-width="2" stroke-linejoin="round"/><polygon points="24,2 32,16 24,44 16,16" fill="rgba(255,255,255,.28)"/></svg>
+            <div class="ring"></div>
+            <div class="msg">✔ ¡Aquí tenés tu item!</div>
+            <div class="ground"></div>
+          </div>
+          <div class="demo-foot"><code>purchase-animation: lluvia_de_cielo</code><button class="go" type="button">Comprar</button></div>
+        </div>
+
+        <div class="demo demo-totem">
+          <div class="demo-head"><b>Tótem reutilizable</b><span>Usos que solo se gastan al resucitar</span></div>
+          <div class="stage">
+            <div class="hearts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="uses">Usos: 3/3</div>
+            <svg class="totem" viewBox="0 0 80 98" aria-hidden="true"><path d="M40 3 L74 20 L70 62 Q64 88 40 95 Q16 88 10 62 L6 20 Z" fill="#f7c948" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M40 12 L64 24 L61 60 Q56 80 40 86 Z" fill="rgba(255,255,255,.18)"/><rect x="22" y="30" width="12" height="11" rx="2" fill="#2b1b00"/><rect x="46" y="30" width="12" height="11" rx="2" fill="#2b1b00"/><rect x="31" y="52" width="18" height="6" rx="2" fill="#2b1b00"/><rect x="26" y="45" width="28" height="4" rx="2" fill="#30d158"/></svg>
+            <div class="flash"></div>
+            <div class="msg"></div>
+          </div>
+          <div class="demo-foot"><code>click: TOTEM</code><button class="go" type="button">💀 /damage @s 100</button></div>
+        </div>
+
+        <div class="demo demo-voucher">
+          <div class="demo-head"><b>Venta de vouchers</b><span>Integración con <code class="inline">MimiVouchers</code></span></div>
+          <div class="stage">
+            <div class="ticket"><div class="half l"><b>VOUCHER VIP</b><small>rango_vip · x1</small></div><div class="half r">CANJEAR<br>★</div></div>
+            <div class="msg">✔ Voucher VIP canjeado</div>
+          </div>
+          <div class="demo-foot"><code>voucher: rango_vip</code><button class="go" type="button">Canjear</button></div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:14px;">Configuración real: <a class="inline-link" href="#animaciones">animaciones de compra</a> ·
+      <a class="inline-link" href="#ej-totem">tótem reutilizable</a> · <a class="inline-link" href="#vouchers">venta de vouchers</a>.</p>
     </section>
 
     <!-- ======================= NOVEDADES ======================= -->
     <section class="doc" id="novedades">
       <p class="kicker">Empezar</p>
-      <h2>Novedades de la 1.3.0 <span class="pill pill-new">nuevo</span></h2>
-      <p class="intro">Resumen de lo que cambió desde la 1.2.4 (1.2.5 y 1.3.0), con enlace a la sección que lo explica a fondo.</p>
+      <h2>Novedades de la 1.4.1 <span class="pill pill-ver">nuevo</span></h2>
+      <p class="intro">Lo que trae la 1.4.x (configuración versión 4), con enlace a la sección que lo explica a fondo.
+      Más abajo siguen las novedades de versiones anteriores.</p>
+      <div class="grid-2">
+        <div class="card glow reveal-pop"><b>🌍 Multi-idioma en <code class="inline">lang/</code></b> <span class="pill pill-ver">1.4.1</span>
+          <p class="muted" style="margin:8px 0 0;">Seis idiomas (<code class="inline">en_US</code>, <code class="inline">es_ES</code>, <code class="inline">pt_BR</code>, <code class="inline">fr_FR</code>, <code class="inline">de_DE</code>, <code class="inline">it_IT</code>) con mensajes, menús, config y tiendas traducidos. Inglés por defecto. <a href="#idiomas" class="inline-link">Ver el sistema →</a></p></div>
+        <div class="card glow reveal-pop"><b>🎟️ Venta de vouchers (MimiVouchers)</b> <span class="pill pill-ver">1.4.1</span>
+          <p class="muted" style="margin:8px 0 0;">Un item con <code class="inline">voucher: &lt;id&gt;</code> entrega el voucher al comprarlo. <a href="#vouchers" class="inline-link">Ver cómo →</a></p></div>
+        <div class="card reveal-pop"><b>🎬 Animaciones de compra</b> <span class="pill pill-new">1.4.0</span>
+          <p class="muted" style="margin:8px 0 0;">Item cayendo del cielo, destello al recibirlo o tu propia cinemática paso a paso, sin límite de pasos. <a href="#animaciones" class="inline-link">Ver detalles →</a></p></div>
+        <div class="card reveal-pop"><b>🛠️ Panel <code class="inline">/nshop admin</code></b> <span class="pill pill-new">1.4.0</span>
+          <p class="muted" style="margin:8px 0 0;">Creá y editá tiendas, items y animaciones desde menús dentro del juego. <a href="#admin-panel" class="inline-link">Ver el panel →</a></p></div>
+        <div class="card reveal-pop"><b>🛡️ Tótems arreglados</b> <span class="pill pill-ver">1.4.1</span>
+          <p class="muted" style="margin:8px 0 0;">Los usos solo se gastan al resucitar, soportan usos infinitos, acciones <code class="inline">click: TOTEM</code> y requisito de uso. <a href="#ej-totem" class="inline-link">Ver la receta →</a></p></div>
+        <div class="card reveal-pop"><b>🧩 Items de resource pack</b> <span class="pill pill-new">1.4.0</span>
+          <p class="muted" style="margin:8px 0 0;">Items de ItemsAdder, Nexo u Oraxen con <code class="inline">custom-item.resource-pack</code>. <a href="#ej-resourcepack" class="inline-link">Ver el ejemplo →</a></p></div>
+        <div class="card reveal-pop"><b>💾 Backup y migración inteligentes</b> <span class="pill pill-new">1.4.1</span>
+          <p class="muted" style="margin:8px 0 0;">Copia de seguridad, regeneración de lo que no editaste, fusión de claves nuevas y rollback si algo falla. <a href="#actualizacion" class="inline-link">Ver detalles →</a></p></div>
+        <div class="card reveal-pop"><b>🎨 MiniMessage + colores legacy</b> <span class="pill pill-new">1.4.0</span>
+          <p class="muted" style="margin:8px 0 0;">Mezclá <code class="inline">&amp;a</code>, <code class="inline">&amp;#RRGGBB</code> y tags <code class="inline">&lt;gradient&gt;</code>; el banner de consola ya sale en color. <a href="#colores" class="inline-link">Ver colores →</a></p></div>
+      </div>
+
+      <h3 class="sub">Versiones anteriores (1.2.5 y 1.3.0)</h3>
       <div class="grid-2">
         <div class="card"><b>Backup automático de configuración</b> <span class="pill pill-new">1.3.0</span>
           <p class="muted" style="margin:8px 0 0;">Si tu <code class="inline">config.yml</code> es de una versión anterior, NShop mueve todo a <code class="inline">backups/</code> y regenera los archivos por defecto. <a href="#actualizacion" class="inline-link">Ver cómo actualizar →</a></p></div>
@@ -941,9 +1192,9 @@
         <div class="card"><b>Cabezas con textura en items</b> <span class="pill pill-new">nuevo</span>
           <p class="muted" style="margin:8px 0 0;"><code class="inline">texture-value</code> / <code class="inline">texture-url</code> en items de tienda y custom-items. <a href="#items-normales" class="inline-link">Ver items normales →</a></p></div>
       </div>
-      <div class="callout warn">
-        <strong>Acción requerida al actualizar desde la 1.2.x</strong>
-        Tus <code class="inline">shops/*.yml</code> personalizados se moverán a una carpeta de backup y serán reemplazados por los de ejemplo. Leé <a href="#actualizacion" class="inline-link">Actualizar y backup automático</a> antes de subir el jar.
+      <div class="callout note">
+        <strong>Actualizar desde 1.3.x o anterior ya no pierde tus tiendas</strong>
+        NShop hace un backup, conserva lo que editaste (tiendas, mensajes, menús) y solo agrega lo nuevo. Si no tocaste un archivo, se regenera con la versión nueva. Si venías de antes de los idiomas, tus <code class="inline">messages.yml</code> y <code class="inline">menus/</code> pasan a <code class="inline">lang/es_ES/</code>. Leé <a href="#actualizacion" class="inline-link">Actualizar y backup automático</a>.
       </div>
     </section>
 
@@ -999,16 +1250,23 @@
       podés agregar tantas tiendas como quieras sin tocar código.</p>
 
       <div class="filetree">plugins/NShop/
-├── <b>config.yml</b>            <span class="c"># ajustes generales del plugin</span>
-├── <b>messages.yml</b>          <span class="c"># todos los mensajes que puede recibir un jugador</span>
-├── menus/
-│   ├── <b>main-menu.yml</b>     <span class="c"># menú principal (/nshop)</span>
-│   └── <b>confirm-menu.yml</b>  <span class="c"># menú de cantidad + confirmación</span>
-└── shops/
-    ├── <b>blocks.yml</b>        <span class="c"># una tienda = un archivo</span>
-    ├── <b>food.yml</b>
-    ├── <b>gear.yml</b>
-    └── <b>tu-tienda.yml</b>     <span class="c"># cualquier .yml nuevo se carga solo</span></div>
+├── <b>config.yml</b>            <span class="c"># ajustes generales (language: en_US)</span>
+├── <b>lang/</b>                 <span class="c"># un idioma por carpeta (ver "Idiomas")</span>
+│   ├── <b>en_US/</b>            <span class="c"># inglés: idioma por defecto y canónico</span>
+│   │   ├── messages.yml     <span class="c"># mensajes que ve el jugador</span>
+│   │   ├── menus/
+│   │   │   ├── main-menu.yml     <span class="c"># menú principal (/nshop)</span>
+│   │   │   └── confirm-menu.yml  <span class="c"># menú de cantidad + confirmación</span>
+│   │   ├── config.yml       <span class="c"># plantilla de config en ese idioma</span>
+│   │   └── shops/           <span class="c"># plantillas de tiendas de ejemplo</span>
+│   ├── es_ES/  pt_BR/  fr_FR/  de_DE/  it_IT/
+│   └── <b>tu_IDIOMA/</b>        <span class="c"># los tuyos: copiá una carpeta y traducila</span>
+├── <b>shops/</b>                <span class="c"># tus tiendas activas (una tienda = un archivo)</span>
+│   ├── blocks.yml
+│   ├── food.yml
+│   ├── gear.yml
+│   └── <b>tu-tienda.yml</b>     <span class="c"># cualquier .yml nuevo se carga solo</span>
+└── backups/                 <span class="c"># copias automáticas al actualizar</span></div>
 
       <p>El nombre del archivo (sin <code class="inline">.yml</code>) es el <b>ID de la tienda</b>: se usa en
       <code class="inline">/nshop &lt;id&gt;</code> y en <code class="inline">shop-id</code> dentro de
@@ -1020,36 +1278,44 @@
     <!-- ======================= ACTUALIZACIÓN ======================= -->
     <section class="doc" id="actualizacion">
       <p class="kicker">Empezar</p>
-      <h2>Actualizar y backup automático <span class="pill pill-new">1.3.0</span></h2>
-      <p class="intro">Al iniciar, NShop compara la clave <code class="inline">config-version</code> de tu <code class="inline">config.yml</code> con la versión del esquema de configuración que espera el plugin (hoy <code class="inline">1</code>). Si no coinciden — o si la clave no existe, como en cualquier config anterior a la 1.3.0 — respalda todo y regenera los archivos por defecto.</p>
+      <h2>Actualizar y backup automático <span class="pill pill-ver">1.4.1</span></h2>
+      <p class="intro">Al iniciar, NShop compara la clave <code class="inline">config-version</code> de tu <code class="inline">config.yml</code>
+      con la versión del esquema que espera el plugin (hoy <code class="inline">4</code>). Si no coincide, <b>copia</b> toda tu configuración a
+      <code class="inline">backups/</code> y actualiza archivo por archivo <b>sin perder lo que editaste</b>.</p>
 
       <table class="kv-table">
         <tr><th>Situación al arrancar</th><th>Qué hace NShop</th></tr>
-        <tr><td><code class="field">config-version</code> distinta o ausente</td><td>Crea <code class="inline">plugins/NShop/backups/backup-&lt;fecha&gt;_&lt;hora&gt;/</code>, mueve ahí <code class="inline">config.yml</code>, <code class="inline">messages.yml</code>, <code class="inline">menus/</code> y <code class="inline">shops/</code>, y genera los de esta versión. Cada paso se informa por consola.</td></tr>
-        <tr><td><code class="field">config.yml</code> no existe</td><td>Instalación nueva: no hay nada que migrar, no se toca nada.</td></tr>
-        <tr><td><code class="field">config.yml</code> corrupto</td><td>No se mueve nada; la validación YAML normal muestra el error en consola.</td></tr>
-        <tr><td><code class="field">/nshop reload</code></td><td>Nunca dispara el backup: solo corre en el arranque, para no perder una config válida por un reload manual.</td></tr>
+        <tr><td><code class="field">config-version</code> distinta o ausente</td><td>Crea <code class="inline">backups/backup-&lt;fecha&gt;_&lt;hora&gt;/</code> con una <b>copia</b> (no mueve nada) y después revisa cada archivo.</td></tr>
+        <tr><td>Archivo <b>sin editar</b></td><td>Se regenera desde cero con la versión nueva, así queda 100 % al día.</td></tr>
+        <tr><td>Archivo <b>con tus cambios</b></td><td>Se conserva intacto y solo se <b>agregan las claves nuevas</b> que falten. Nunca se pisa ni se borra nada tuyo.</td></tr>
+        <tr><td><code class="field">shops/*.yml</code></td><td>Solo se regeneran si están idénticas a las de ejemplo; a las editadas no se les fusiona nada (si borraste un item de ejemplo, no vuelve).</td></tr>
+        <tr><td>Venís de antes de los idiomas</td><td><code class="inline">messages.yml</code> y <code class="inline">menus/</code> pasan a <code class="inline">lang/es_ES/</code> con tus ediciones y <code class="inline">language</code> queda en <code class="inline">es_ES</code>, para que no cambie nada.</td></tr>
+        <tr><td>La validación YAML falla tras actualizar</td><td><b>Rollback</b>: restaura todo desde el backup y muestra los errores en consola.</td></tr>
+        <tr><td><code class="field">config.yml</code> no existe</td><td>Instalación nueva: se genera todo en inglés (<code class="inline">en_US</code>).</td></tr>
+        <tr><td><code class="field">/nshop reload</code></td><td>Nunca dispara el backup: solo corre en el arranque.</td></tr>
       </table>
 
       <div class="filetree">plugins/NShop/
 ├── <b>backups/</b>
-│   └── backup-2026-09-25_21-37-10/   <span class="c"># tu configuración anterior, intacta</span>
+│   └── backup-2026-10-12_18-30-02/   <span class="c"># tu configuración anterior, intacta</span>
 │       ├── config.yml
 │       ├── messages.yml
 │       ├── menus/
-│       └── shops/                    <span class="c"># acá están tus tiendas personalizadas</span>
-├── <b>config.yml</b>                 <span class="c"># regenerado (config-version: 1)</span>
-└── shops/                        <span class="c"># tiendas de ejemplo nuevas</span></div>
+│       ├── lang/
+│       └── shops/                    <span class="c"># tus tiendas, tal cual estaban</span>
+├── <b>config.yml</b>                 <span class="c"># tus valores + claves nuevas (config-version: 4)</span>
+├── <b>lang/</b>                      <span class="c"># idiomas generados / migrados</span>
+└── shops/                        <span class="c"># tus tiendas, conservadas</span></div>
 
       <ol class="steps">
-        <li><h4>Reemplazá el jar y arrancá el servidor una vez</h4><p>Vas a ver en consola la detección, la carpeta de backup usada y el aviso de que se regeneran los archivos.</p></li>
-        <li><h4>Recuperá tus tiendas</h4><p>Copiá tus <code class="inline">shops/*.yml</code> personalizados desde la carpeta de backup a <code class="inline">shops/</code>. Hacé lo mismo con cualquier cambio que tuvieras en <code class="inline">messages.yml</code> o <code class="inline">menus/</code>.</p></li>
-        <li><h4>Aplicá con <code class="inline">/nshop reload</code></h4><p>No hace falta reiniciar de nuevo.</p></li>
+        <li><h4>Reemplazá el jar y arrancá el servidor una vez</h4><p>En consola vas a ver la detección, la carpeta de backup y, archivo por archivo, si se regeneró, se fusionó o se dejó igual.</p></li>
+        <li><h4>Revisá el resultado</h4><p>Todo lo tuyo sigue en su lugar. Las claves nuevas aparecen con su valor por defecto y comentario.</p></li>
+        <li><h4>Aplicá cambios posteriores con <code class="inline">/nshop reload</code></h4><p>No hace falta reiniciar de nuevo.</p></li>
       </ol>
 
-      <div class="callout danger">
-        <strong>No borres la carpeta backups/ hasta haber recuperado tus tiendas</strong>
-        Es la única copia de tus precios e items propios de antes de la 1.3.0. Tampoco edites <code class="inline">config-version</code> a mano para "saltarte" el backup: la clave es la que le dice al plugin si tus archivos están al día.
+      <div class="callout warn">
+        <strong>Dejá la carpeta backups/ hasta confirmar que todo está bien</strong>
+        Es tu red de seguridad. Tampoco edites <code class="inline">config-version</code> a mano para "saltarte" la migración: es la clave que le dice al plugin si tus archivos están al día.
       </div>
     </section>
 
@@ -1183,6 +1449,10 @@ update-check: true</code></pre>
         <tr><th>Clave</th><th>Tipo</th><th>Descripción</th></tr>
         <tr><td><code class="field">config-version</code><span class="pill pill-new">1.3.0</span></td><td class="type">int</td>
           <td>Versión del esquema de configuración. Es obligatorio y no se edita a mano: si no coincide con la que espera el plugin, se dispara el <a href="#actualizacion" class="inline-link">backup automático</a> en el próximo arranque.</td></tr>
+        <tr><td><code class="field">language</code><span class="pill pill-ver">1.4.1</span></td><td class="type">string</td>
+          <td>Idioma activo (<code class="inline">en_US</code> por defecto). Elige la carpeta <code class="inline">lang/&lt;código&gt;/</code> de mensajes y menús. Ver <a href="#idiomas" class="inline-link">Idiomas</a>.</td></tr>
+        <tr><td><code class="field">purchase-animations</code><span class="pill pill-new">1.4.0</span></td><td class="type">sección</td>
+          <td>Presets de animación de compra. Ver <a href="#animaciones" class="inline-link">Animaciones de compra</a>.</td></tr>
         <tr><td><code class="field">update-check</code><span class="pill pill-new">1.3.0</span></td><td class="type">boolean</td>
           <td>Activa o desactiva el aviso de versión nueva en consola. Ver <a href="#arranque" class="inline-link">Arranque y avisos</a>.</td></tr>
         <tr><td><code class="field">main-menu-enabled</code></td><td class="type">boolean</td>
@@ -1260,6 +1530,69 @@ update-check: true</code></pre>
         <tr><th>Clave</th><th>Descripción</th></tr>
         <tr><td><code class="field">compare-display-name</code></td><td>Si es <code class="inline">false</code>, vender solo compara el material — un item renombrado se vende igual.</td></tr>
         </table>
+    </section>
+
+    <section class="doc" id="idiomas">
+      <p class="kicker">Configuración</p>
+      <h2>Idiomas (<code class="inline">lang/</code>) <span class="pill pill-ver">1.4.1</span></h2>
+      <p class="intro">Todo lo que ve el jugador — mensajes, menús, tiendas de ejemplo y hasta la configuración — viene
+      traducido. Cada idioma vive en su carpeta <code class="inline">lang/&lt;código&gt;/</code>, la clave
+      <code class="inline">language</code> de <code class="inline">config.yml</code> elige cuál se usa, y todo se puede editar.
+      <b>El inglés (<code class="inline">en_US</code>) es el idioma por defecto.</b></p>
+
+      <div class="lang-flags">
+        <div class="lg def reveal-pop"><b>English</b><code>en_US</code><span class="sample" data-text="Purchase complete!"></span></div>
+        <div class="lg reveal-pop"><b>Español</b><code>es_ES</code><span class="sample" data-text="¡Compra completada!"></span></div>
+        <div class="lg reveal-pop"><b>Português</b><code>pt_BR</code><span class="sample" data-text="Compra concluída!"></span></div>
+        <div class="lg reveal-pop"><b>Français</b><code>fr_FR</code><span class="sample" data-text="Achat terminé !"></span></div>
+        <div class="lg reveal-pop"><b>Deutsch</b><code>de_DE</code><span class="sample" data-text="Kauf abgeschlossen!"></span></div>
+        <div class="lg reveal-pop"><b>Italiano</b><code>it_IT</code><span class="sample" data-text="Acquisto completato!"></span></div>
+      </div>
+
+      <h3 class="sub">Cambiar de idioma</h3>
+      <ol class="steps">
+        <li><h4>Con el comando</h4><p><code class="inline">/nshop language es_ES</code> (permiso <code class="inline">nshop.admin.language</code>). Traduce mensajes, menús, <code class="inline">config.yml</code> (conservando todos tus valores) y las tiendas de ejemplo que no hayas editado, y recarga. Sin argumentos muestra el idioma actual y los disponibles. También acepta códigos cortos: <code class="inline">es</code>, <code class="inline">pt-br</code>…</p></li>
+        <li><h4>O a mano</h4><p>Cambiá <code class="inline">language: es_ES</code> en <code class="inline">config.yml</code> y hacé <code class="inline">/nshop reload</code>. Así cambian mensajes y menús; la config y las tiendas no se retraducen (para eso usá el comando).</p></li>
+      </ol>
+
+      <h3 class="sub">Qué hay dentro de cada carpeta</h3>
+      <table class="kv-table">
+        <tr><th>Archivo</th><th>Para qué sirve</th></tr>
+        <tr><td><code class="field">messages.yml</code></td><td>Los mensajes del idioma. <b>Se usan en vivo</b>: editalos y recargá. Incluye una sección <code class="inline">texts:</code> con textos sueltos (<code class="inline">unavailable</code>, <code class="inline">mode-buy</code>, <code class="inline">mode-sell</code>, textos de la guía de items…).</td></tr>
+        <tr><td><code class="field">menus/main-menu.yml</code><br><code class="field">menus/confirm-menu.yml</code></td><td>Los menús traducidos. También en vivo. <code class="inline">confirm-menu.yml</code> trae <code class="inline">mode-buy</code> / <code class="inline">mode-sell</code> para el título.</td></tr>
+        <tr><td><code class="field">config.yml</code><br><code class="field">shops/*.yml</code></td><td>Plantillas de referencia en ese idioma. Se usan al <b>cambiar de idioma</b> y al crear las tiendas de ejemplo de una instalación nueva. Podés editarlas para personalizar esos puntos de partida.</td></tr>
+      </table>
+
+      <h3 class="sub">Validación contra <code class="inline">en_US</code></h3>
+      <p>Como en otros plugins de la familia, <code class="inline">lang/en_US/messages.yml</code> es la referencia: cada idioma debe tener
+      <b>las mismas claves</b> y <b>los mismos <code class="inline">%placeholders%</code></b>. Si el idioma <b>activo</b> tiene un problema, el plugin
+      no arranca y la consola te dice qué corregir; en los demás idiomas solo avisa.</p>
+      <div class="code-block">
+        <div class="bar"><span>consola</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-plaintext">[YAML] - lang/es_ES/messages.yml: falta la clave 'general.language-changed'. Copiala desde lang/en_US/messages.yml y traduce el valor.
+[YAML] - lang/es_ES/messages.yml: placeholders incorrectos en 'shop.item-bought.message'. Esperados [item, price, prefix], encontrados [item, prefix].</code></pre>
+      </div>
+
+      <p class="muted">Un mensaje que falte nunca queda en blanco: NShop completa con el texto en inglés mientras corregís el archivo.</p>
+
+      <h3 class="sub">Crear tu propio idioma</h3>
+      <ol class="steps">
+        <li><h4>Copiá una carpeta</h4><p>Duplicá <code class="inline">lang/en_US/</code> como <code class="inline">lang/ca_ES/</code> (formato <code class="inline">idioma_PAÍS</code>).</p></li>
+        <li><h4>Traducí solo los valores</h4><p>No cambies claves ni <code class="inline">%placeholders%</code>. Los códigos de color (<code class="inline">&amp;a</code>, <code class="inline">&lt;gradient&gt;</code>…) se mantienen.</p></li>
+        <li><h4>Activalo</h4><p><code class="inline">/nshop language ca_ES</code> o <code class="inline">language: ca_ES</code> + <code class="inline">/nshop reload</code>.</p></li>
+      </ol>
+      <div class="code-block">
+        <div class="bar"><span>config.yml</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">config-version: 4
+
+# Idioma del plugin. Los idiomas viven en lang/&lt;código&gt;/ (mensajes y menús).
+language: en_US</code></pre>
+      </div>
+
+      <div class="callout note">
+        <strong>Qué sigue en español</strong>
+        El panel <code class="inline">/nshop admin</code> y los mensajes de la consola (errores de validación, migración) todavía están en español.
+      </div>
     </section>
 
     <!-- ======================= MESSAGES.YML ======================= -->
@@ -1794,6 +2127,491 @@ items:
       Si definís tu propio <code class="inline">guide.lore</code>, se usa tal cual.</p>
     </section>
 
+    <section class="doc" id="animaciones">
+      <p class="kicker">Tiendas</p>
+      <h2>Animaciones de compra <span class="pill pill-new">1.4.0</span></h2>
+      <p class="intro">Qué ve y oye el jugador al comprar: nada (por defecto), el item <b>cayendo del cielo</b> con el menú
+      cerrado, un <b>destello</b> al recibirlo, o una <b>cinemática</b> 100 % tuya paso a paso. Todo es configurable y
+      las cinemáticas <b>no tienen límite de pasos</b>.</p>
+
+      <h3 class="sub">Los tres tipos</h3>
+      <div class="grid-3">
+        <div class="card reveal-pop"><b><code class="inline">FALLING_ITEM</code></b>
+          <p class="muted" style="margin:8px 0 0;">Cierra el menú y hace caer una copia visual del item desde <code class="inline">height</code> bloques; al aterrizar se entrega el item de verdad.</p></div>
+        <div class="card reveal-pop"><b><code class="inline">GIVE_EFFECT</code></b>
+          <p class="muted" style="margin:8px 0 0;">No cierra el menú: entrega el item al instante con un sonido y partículas, como un pequeño destello.</p></div>
+        <div class="card reveal-pop"><b><code class="inline">CUSTOM_STEPS</code></b>
+          <p class="muted" style="margin:8px 0 0;">Tu propia secuencia: sonidos, partículas, mensajes, entrega y cierre del menú, cada uno con su <code class="inline">delay</code>.</p></div>
+      </div>
+
+      <h3 class="sub">Línea de tiempo de una cinemática</h3>
+      <p>Cada paso arranca <code class="inline">delay</code> ticks después de la compra (20 ticks = 1 segundo). Así se ve la
+      cinemática de ejemplo <code class="inline">cinematica_personalizada</code>:</p>
+      <div class="timeline" aria-label="Línea de tiempo de la cinemática de ejemplo">
+        <div class="tl-axis"><span>0 ticks</span><span>10</span><span>20</span><span>30</span><span>40 ticks</span></div>
+        <div class="tl-play"></div>
+        <div class="tl-row"><span class="tl-name">sound</span><div class="tl-track"><span class="tl-bar t-sound" style="--at:0%;--w:12%;--d:.0s">dragón</span><span class="tl-bar t-sound" style="--at:87%;--w:12%;--d:.5s">level-up</span></div></div>
+        <div class="tl-row"><span class="tl-name">message</span><div class="tl-track"><span class="tl-bar t-msg" style="--at:0%;--w:26%;--d:.1s">✦ en camino…</span><span class="tl-bar t-msg" style="--at:90%;--w:10%;--d:.6s">✔</span></div></div>
+        <div class="tl-row"><span class="tl-name">particle</span><div class="tl-track"><span class="tl-bar t-part" style="--at:50%;--w:24%;--d:.3s">PORTAL ×30</span></div></div>
+        <div class="tl-row"><span class="tl-name">give-item</span><div class="tl-track"><span class="tl-bar t-give" style="--at:100%;--w:0%;--d:.7s"></span><span class="tl-bar t-give" style="--at:92%;--w:8%;--d:.7s">🎁</span></div></div>
+      </div>
+
+      <h3 class="sub">Configuración: <code class="inline">purchase-animations</code> en <code class="inline">config.yml</code></h3>
+      <div class="code-block">
+        <div class="bar"><span>config.yml</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">purchase-animations:
+  enabled: true
+  default: none            # preset global; "none" = sin animación
+  presets:
+
+    lluvia_de_cielo:
+      type: FALLING_ITEM
+      close-menu: true
+      height: 15             # bloques de caída
+      duration-ticks: 40
+      sound-start: 'ENTITY_FIREWORK_ROCKET_LAUNCH:1:1'   # SONIDO:volumen:pitch
+      sound-land: 'ENTITY_ITEM_PICKUP:1:1.4'
+      particle-land: 'CLOUD:20'                           # PARTÍCULA:cantidad
+
+    brillo_al_recibir:
+      type: GIVE_EFFECT
+      close-menu: false
+      sound: 'ENTITY_PLAYER_LEVELUP:0.6:1.6'
+      particle: 'HAPPY_VILLAGER:12'
+
+    cinematica_personalizada:
+      type: CUSTOM_STEPS
+      close-menu: true
+      steps:
+        - {type: sound,    value: 'ENTITY_ENDER_DRAGON_GROWL:1:1', delay: 0}
+        - {type: message,  value: '&amp;d✦ Tu compra está en camino...', delay: 0}
+        - {type: particle, value: 'PORTAL:30', delay: 20}
+        - {type: sound,    value: 'ENTITY_PLAYER_LEVELUP:1:1.4', delay: 35}
+        - {type: give-item, delay: 40}
+        - {type: message,  value: '&amp;a✔ ¡Aquí tenés tu item!', delay: 40}</code></pre>
+      </div>
+
+      <table class="kv-table">
+        <tr><th>Tipo de paso</th><th>Qué hace</th><th><code class="inline">value</code></th></tr>
+        <tr><td><code class="field">sound</code></td><td>Reproduce un sonido.</td><td><code class="inline">SONIDO:volumen:pitch</code></td></tr>
+        <tr><td><code class="field">particle</code></td><td>Genera partículas alrededor del jugador.</td><td><code class="inline">PARTÍCULA:cantidad</code></td></tr>
+        <tr><td><code class="field">message</code></td><td>Envía un mensaje (acepta colores y MiniMessage).</td><td>texto</td></tr>
+        <tr><td><code class="field">give-item</code></td><td>Entrega el item en ese instante.</td><td>—</td></tr>
+        <tr><td><code class="field">close-menu</code></td><td>Cierra el menú en ese instante.</td><td>—</td></tr>
+      </table>
+      <div class="callout note">
+        <strong>La compra nunca se pierde</strong>
+        Si ningún paso usa <code class="inline">give-item</code>, el item se entrega solo al terminar la secuencia.
+      </div>
+
+      <h3 class="sub">Asignar una animación</h3>
+      <div class="code-block">
+        <div class="bar"><span>shops/gear.yml</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">purchase-animation: brillo_al_recibir      # nivel tienda: aplica a todos sus items
+
+items:
+  totem_of_undying:
+    material: TOTEM_OF_UNDYING
+    buy-price: 300
+    purchase-animation: lluvia_de_cielo    # nivel item: anula la de la tienda</code></pre>
+      </div>
+
+      <p>Un item hereda la animación de su tienda; la tienda hereda <code class="inline">default</code> si no define una;
+      <code class="inline">none</code> la desactiva. Los <a href="#items-comando" class="inline-link">items de comando</a> y de
+      <a href="#vouchers" class="inline-link">voucher</a> no usan animación (no entregan un item físico).</p>
+    </section>
+
+    <!-- ======================= VOUCHERS ======================= -->
+    <section class="doc" id="vouchers">
+      <p class="kicker">Tiendas</p>
+      <h2>Vender vouchers con MimiVouchers <span class="pill pill-ver">1.4.1</span></h2>
+      <p class="intro"><a class="inline-link" href="https://www.spigotmc.org/resources/mimivouchers.136729/" target="_blank" rel="noopener">MimiVouchers</a>
+      es un plugin gratuito de vouchers (recompensas de economía, lootboxes, claves premium). NShop puede <b>venderlos en cualquier tienda</b>
+      con una sola clave: <code class="inline">voucher</code>.</p>
+
+      <div class="callout note">
+        <strong>Cómo funciona por dentro</strong>
+        MimiVouchers todavía no tiene API pública, así que NShop ejecuta <code class="inline">/mimivoucher give &lt;jugador&gt; &lt;id&gt; &lt;cantidad&gt;</code>
+        desde la consola al comprar (se usa el nombre completo, no <code class="inline">/mv</code>, porque choca con Multiverse).
+      </div>
+
+      <ol class="steps">
+        <li><h4>Creá el voucher en MimiVouchers</h4><p>Definilo en un <code class="inline">.yml</code> dentro de <code class="inline">plugins/MimiVouchers/vouchers/</code> y comprobá con <code class="inline">/mv list</code> que carga. Anotá su <b>id</b>.</p></li>
+        <li><h4>Agregá el item a tu tienda</h4><p>En <code class="inline">shops/&lt;tienda&gt;.yml</code>, con la clave <code class="inline">voucher</code> (ejemplo abajo). <code class="inline">material</code> es solo el icono que se ve en la tienda.</p></li>
+        <li><h4>Recargá y probá</h4><p><code class="inline">/nshop reload</code>, abrí la tienda y comprá: el voucher llega al inventario como lo entregue MimiVouchers.</p></li>
+      </ol>
+      <div class="code-block">
+        <div class="bar"><span>shops/gear.yml — voucher básico</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">items:
+  voucher_vip:
+    material: PAPER                 # solo es el icono en la tienda
+    displayname: '&amp;6&amp;lVoucher VIP'
+    slot: 18
+    amount: 1                       # cantidad de vouchers por compra
+    buy-price: 1000
+    economy: money
+    voucher: rango_vip              # id del voucher en MimiVouchers
+    lore:
+      - '&amp;7Canjealo para obtener VIP.'
+      - ''
+      - '&amp;7Precio: &amp;a%buy-price%'
+      - '&amp;8Los vouchers no se pueden vender.'</code></pre>
+      </div>
+      <div class="code-block">
+        <div class="bar"><span>shops/gear.yml — forma extendida, con permiso</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">  voucher_lootbox:
+    material: ENDER_CHEST
+    displayname: '&amp;d&amp;lLootbox misteriosa'
+    slot: 19
+    amount: 1
+    buy-price: 250
+    economy: tokens
+    permission: nshop.buy.lootbox   # solo ve/compra quien tenga este permiso
+    voucher:
+      plugin: MIMIVOUCHERS          # por ahora el único soportado
+      id: lootbox_comun
+    lore:
+      - '&amp;7Una lootbox con premios al azar.'
+      - '&amp;7Precio: &amp;a%buy-price% Tokens'</code></pre>
+      </div>
+
+      <table class="kv-table">
+        <tr><th>Comportamiento</th><th>Detalle</th></tr>
+        <tr><td>Venta de vuelta</td><td>No: igual que los items de comando, NShop no sabe qué entregó exactamente el plugin.</td></tr>
+        <tr><td>MimiVouchers no instalado</td><td>La compra se cancela <b>antes de cobrar</b> y el jugador ve el mensaje <code class="inline">shop.custom-item-unavailable</code>.</td></tr>
+        <tr><td><code class="field">permission</code> / <code class="field">economy</code></td><td>Funcionan igual que en cualquier item.</td></tr>
+        <tr><td><code class="field">amount</code></td><td>Se pasa como cantidad al comando; comprar varias veces entrega esa cantidad por compra.</td></tr>
+      </table>
+      <div class="callout note">
+        <strong>¿Usás otro plugin de vouchers?</strong>
+        Cualquier plugin que entregue su voucher por comando funciona con un <a href="#items-comando" class="inline-link">item de comando</a>:
+        <code class="inline">command: 'minombredelplugin give %player% mi_voucher %amount%'</code>.
+      </div>
+    </section>
+
+    <!-- ======================= EJEMPLOS ======================= -->
+    <section class="doc" id="ejemplos">
+      <p class="kicker">Tiendas</p>
+      <h2>Recetas listas para copiar <span class="pill pill-ver">nuevo</span></h2>
+      <p class="intro">Ejemplos completos y probados de items personalizados. Pegalos dentro de <code class="inline">items:</code> de
+      cualquier <code class="inline">shops/*.yml</code>, ajustá el <code class="inline">slot</code> y hacé <code class="inline">/nshop reload</code>.</p>
+      <div class="toc-ej">
+        <a href="#ej-totem">🛡️ Tótem reutilizable</a>
+        <a href="#ej-totem-vip">♾️ Tótem VIP infinito</a>
+        <a href="#ej-notch">🍎 Manzana de Notch</a>
+        <a href="#ej-rayo">⚡ Bastón de rayos</a>
+        <a href="#ej-pico">⛏️ Pico con Prisa</a>
+        <a href="#ej-resourcepack">🧩 Item de resource pack</a>
+        <a href="#ej-cabeza">🗿 Cabeza Base64</a>
+        <a href="#ej-kit">🎒 Kit por comando</a>
+      </div>
+
+      <h3 class="sub" id="ej-totem">🛡️ Tótem reutilizable (3 usos)</h3>
+      <p>Un tótem que te salva de la muerte tres veces. Los usos <b>solo se gastan al resucitar</b> (nunca al hacer click) y se ven en el lore.</p>
+      <div class="code-block">
+        <div class="bar"><span>shops/gear.yml — totem_reutilizable</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">  totem_reutilizable:
+    material: TOTEM_OF_UNDYING
+    slot: 20
+    amount: 1
+    buy-price: 100
+    economy: tokens                # o 'money'
+    lore:
+      - '&amp;7Precio: &amp;a%buy-price%'
+      - '&amp;8Tótem de 3 usos.'
+    custom-item:
+      source: 'nshop:totem_reutilizable'
+      material: TOTEM_OF_UNDYING
+      displayname: '&amp;6&amp;lTótem Reutilizable'
+      append-shop-lore: false
+      lore:
+        - '&amp;7Te salva de la muerte 3 veces.'
+      uses:
+        enabled: true
+        max: 3                     # -1 = infinito
+        totem: true                # gasta usos al resucitar, NO al hacer click
+        lore: '&amp;7Usos restantes: &amp;e%uses%&amp;7/&amp;e%max_uses%'
+      actions-enabled: true
+      actions:
+        mensaje:
+          click: TOTEM             # solo se ejecuta al resucitar
+          type: message
+          value: '&amp;6¡Tu tótem te salvó!'
+        sonido:
+          click: TOTEM
+          type: sound
+          value: 'ITEM_TOTEM_USE:1:1'
+        regeneracion:
+          click: TOTEM
+          type: console_command
+          value: 'effect give %player% regeneration 10 1 true'
+      effects-enabled: false
+      guide:
+        enabled: false</code></pre>
+      </div>
+
+      <div class="callout note">
+        <strong>Cómo probarlo</strong>
+        Comprá el tótem y ponelo en una mano: debe decir <code class="inline">Usos restantes: 3/3</code>. Hacé click derecho: sigue en 3/3.
+        En supervivencia ejecutá <code class="inline">/damage @s 100</code> (no <code class="inline">/kill</code>, que ignora los tótems): resucitás, ves el mensaje y el tótem vuelve a tu mano con 2/3. En la tercera muerte te salva y desaparece.
+      </div>
+      <table class="kv-table">
+        <tr><th>Clave</th><th>Efecto en un tótem</th></tr>
+        <tr><td><code class="field">uses.totem: true</code></td><td>El item gasta usos al resucitar. Con <code class="inline">false</code> los gasta según <code class="inline">consume-click</code>.</td></tr>
+        <tr><td><code class="field">uses.max: -1</code></td><td>Usos infinitos: el tótem nunca se gasta.</td></tr>
+        <tr><td><code class="field">click: TOTEM</code></td><td>Acciones que corren solo al resucitar.</td></tr>
+        <tr><td><code class="field">requirements.use.permission</code></td><td>Sin el permiso, el tótem <b>no salva</b> al jugador y recibe el <code class="inline">deny-message</code>.</td></tr>
+      </table>
+
+      <h3 class="sub" id="ej-totem-vip">♾️ Tótem VIP infinito con requisito de uso</h3>
+      <div class="code-block">
+        <div class="bar"><span>shops/gear.yml — totem_vip</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">  totem_vip:
+    material: TOTEM_OF_UNDYING
+    slot: 21
+    amount: 1
+    buy-price: 5000
+    economy: money
+    permission: nshop.buy.totem_vip          # requisito de COMPRA
+    purchase-animation: lluvia_de_cielo
+    lore:
+      - '&amp;7Precio: &amp;a%buy-price%'
+      - '&amp;bNunca se gasta.'
+    custom-item:
+      source: 'nshop:totem_vip'
+      material: TOTEM_OF_UNDYING
+      displayname: '&amp;b&amp;lTótem VIP &amp;7(&amp;b∞&amp;7)'
+      lore:
+        - '&amp;7Te salva de la muerte, siempre.'
+      uses:
+        enabled: true
+        max: -1
+        totem: true
+        lore: '&amp;7Usos: &amp;b∞'
+      actions:
+        sonido:
+          click: TOTEM
+          type: sound
+          value: 'ITEM_TOTEM_USE:1:0.8'
+      requirements:
+        use:                                  # requisito de USO
+          permission: nshop.use.totem_vip
+          deny-message: '&amp;cSolo los VIP pueden usar este tótem.'
+      guide:
+        enabled: false</code></pre>
+      </div>
+
+      <h3 class="sub" id="ej-notch">🍎 Manzana de Notch (consumible con efectos)</h3>
+      <p>Una manzana encantada que, al hacer click derecho, da los efectos de la clásica manzana de Notch y se gasta.
+      Como la acción cancela el comer vanilla, <b>los efectos los controlás vos</b>.</p>
+      <div class="code-block">
+        <div class="bar"><span>shops/gear.yml — manzana_notch</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">  manzana_notch:
+    material: ENCHANTED_GOLDEN_APPLE
+    slot: 22
+    amount: 1
+    buy-price: 2500
+    economy: money
+    lore:
+      - '&amp;7Precio: &amp;a%buy-price%'
+    custom-item:
+      source: 'nshop:manzana_notch'
+      material: ENCHANTED_GOLDEN_APPLE
+      displayname: '&amp;d&amp;lManzana de Notch'
+      lore:
+        - '&amp;7Click derecho para activarla:'
+        - '&amp;7Regeneración, resistencia, absorción'
+        - '&amp;7y resistencia al fuego.'
+      uses:
+        enabled: true
+        max: 1                      # se gasta al usarla
+        consume-on-interact: true
+        consume-click: RIGHT_CLICK
+        totem: false
+        lore: '&amp;7Un solo uso.'
+      actions-enabled: true
+      actions:
+        regeneracion:
+          click: RIGHT_CLICK
+          type: console_command
+          value: 'effect give %player% regeneration 20 1 true'
+        resistencia:
+          click: RIGHT_CLICK
+          type: console_command
+          value: 'effect give %player% resistance 300 0 true'
+        fuego:
+          click: RIGHT_CLICK
+          type: console_command
+          value: 'effect give %player% fire_resistance 300 0 true'
+        absorcion:
+          click: RIGHT_CLICK
+          type: console_command
+          value: 'effect give %player% absorption 120 3 true'
+        sonido:
+          click: RIGHT_CLICK
+          type: sound
+          value: 'ENTITY_PLAYER_BURP:1:1'
+      guide:
+        enabled: false</code></pre>
+      </div>
+
+      <h3 class="sub" id="ej-rayo">⚡ Bastón de rayos (usos + cooldown)</h3>
+      <div class="code-block">
+        <div class="bar"><span>shops/gear.yml — baston_rayos</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">  baston_rayos:
+    material: BLAZE_ROD
+    slot: 23
+    amount: 1
+    buy-price: 1200
+    economy: money
+    lore:
+      - '&amp;7Precio: &amp;a%buy-price%'
+    custom-item:
+      source: 'nshop:baston_rayos'
+      material: BLAZE_ROD
+      displayname: '&amp;e&amp;lBastón de Rayos'
+      lore:
+        - '&amp;7Click derecho: invoca un rayo delante de vos.'
+      cooldown: 10                  # segundos entre usos
+      uses:
+        enabled: true
+        max: 20
+        consume-on-interact: true
+        consume-click: RIGHT_CLICK
+        lore: '&amp;7Cargas: &amp;e%uses%&amp;7/&amp;e%max_uses%'
+      actions-enabled: true
+      actions:
+        rayo:
+          click: RIGHT_CLICK
+          type: console_command
+          value: 'execute at %player% run summon minecraft:lightning_bolt ^ ^ ^6'
+        sonido:
+          click: RIGHT_CLICK
+          type: sound
+          value: 'ENTITY_LIGHTNING_BOLT_THUNDER:0.6:1.2'
+      guide:
+        enabled: false</code></pre>
+      </div>
+
+      <h3 class="sub" id="ej-pico">⛏️ Pico con Prisa pasiva</h3>
+      <p>Los <code class="inline">effects</code> se aplican mientras el item está en el slot indicado (<code class="inline">HAND</code>, <code class="inline">OFF_HAND</code>, <code class="inline">HEAD</code>, <code class="inline">CHEST</code>, <code class="inline">LEGS</code>, <code class="inline">FEET</code> o <code class="inline">ANY</code>).</p>
+      <div class="code-block">
+        <div class="bar"><span>shops/gear.yml — pico_minero</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">  pico_minero:
+    material: DIAMOND_PICKAXE
+    slot: 24
+    amount: 1
+    buy-price: 3000
+    economy: money
+    lore:
+      - '&amp;7Precio: &amp;a%buy-price%'
+    custom-item:
+      source: 'nshop:pico_minero'
+      material: DIAMOND_PICKAXE
+      displayname: '&amp;b&amp;lPico del Minero'
+      lore:
+        - '&amp;7Prisa II mientras lo tenés en la mano.'
+      enchantments:
+        efficiency: 5
+        unbreaking: 3
+      effects-enabled: true
+      effects:
+        prisa:
+          type: HASTE
+          slot: HAND
+          duration: 40
+          amplifier: 1
+      guide:
+        enabled: false</code></pre>
+      </div>
+
+      <h3 class="sub" id="ej-resourcepack">🧩 Item de ItemsAdder / Nexo / Oraxen</h3>
+      <p>NShop toma el item base del plugin (con su modelo 3D y textura) y le puede seguir agregando lore, encantamientos, acciones, usos…
+      Si el plugin o el id no existe, se usa <code class="inline">material</code> como respaldo.</p>
+      <div class="code-block">
+        <div class="bar"><span>shops/gear.yml — espada_legendaria</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">  espada_legendaria:
+    material: NETHERITE_SWORD      # respaldo si el plugin/id no existe
+    slot: 25
+    amount: 1
+    buy-price: 2000
+    economy: tokens
+    purchase-animation: lluvia_de_cielo
+    custom-item:
+      source: 'nshop:espada_legendaria'
+      resource-pack:
+        plugin: ITEMSADDER         # ITEMSADDER | NEXO | ORAXEN
+        id: 'miaddon:espada_legendaria'
+      displayname: '&amp;6&amp;lEspada Legendaria'
+      lore:
+        - '&amp;7Forjada con el modelo y la textura'
+        - '&amp;7de tu resource pack.'
+      actions-enabled: true
+      actions:
+        golpe:
+          click: RIGHT_CLICK
+          type: sound
+          value: 'ITEM_TRIDENT_THROW:1:1'
+      requirements:
+        use:
+          permission: nshop.use.espada_legendaria
+          deny-message: '&amp;cNo tenés permiso para usar la Espada Legendaria.'</code></pre>
+      </div>
+
+      <h3 class="sub" id="ej-cabeza">🗿 Cabeza decorativa con textura Base64</h3>
+      <p>Entrá a <a class="inline-link" href="https://minecraft-heads.com" target="_blank" rel="noopener">minecraft-heads.com</a>, abrí la cabeza que quieras, copiá el <b>Value</b> y pegalo en <code class="inline">texture-value</code>.
+      No hace falta <code class="inline">material</code>: NShop lo fuerza a <code class="inline">PLAYER_HEAD</code>.</p>
+      <div class="code-block">
+        <div class="bar"><span>shops/blocks.yml — cabeza</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">  cabeza_decorativa:
+    texture-value: 'PEGA_AQUI_EL_VALUE_DE_MINECRAFT-HEADS'
+    displayname: '&amp;dCabeza decorativa'
+    slot: 14
+    amount: 1
+    buy-price: 50
+    sell-price: 20
+    lore:
+      - '&amp;7Cabeza cosmética con un Value'
+      - '&amp;7de minecraft-heads.com.'</code></pre>
+      </div>
+
+      <h3 class="sub" id="ej-kit">🎒 Kit por comando</h3>
+      <div class="code-block">
+        <div class="bar"><span>shops/gear.yml — kit</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">  kit_caida_de_pluma:
+    material: FEATHER
+    displayname: '&amp;bKit: Caída de Pluma'
+    slot: 26
+    amount: 1
+    buy-price: 500
+    command: 'give %player% diamond_boots[enchantments={levels:{"minecraft:feather_falling":4}}] %amount%'
+    lore:
+      - '&amp;7Botas de diamante con Caída de Pluma IV.'
+      - '&amp;7Precio: &amp;a%buy-price%'
+      - '&amp;8No se puede vender.'</code></pre>
+      </div>
+
+      <div class="callout warn">
+        <strong>Sintaxis de <code class="inline">/give</code> según tu versión</strong>
+        En 1.21 los encantamientos van como componentes (<code class="inline">[enchantments={...}]</code>), no como NBT <code class="inline">{Enchantments:[...]}</code>. Probá el comando a mano antes de ponerlo en la tienda.
+      </div>
+    </section>
+
+    <!-- ======================= PANEL ADMIN ======================= -->
+    <section class="doc" id="admin-panel">
+      <p class="kicker">Tiendas</p>
+      <h2>Panel de administración <span class="pill pill-new">1.4.0</span></h2>
+      <p class="intro">Con <code class="inline">/nshop admin</code> (permiso <code class="inline">nshop.admin.manage</code>) manejás tiendas, items
+      y animaciones desde menús dentro del juego, sin tocar los YAML. Los cambios se guardan en los mismos archivos de <code class="inline">shops/</code> y <code class="inline">config.yml</code>.</p>
+      <div class="grid-3">
+        <div class="card reveal-pop"><b>🏪 Tiendas</b><p class="muted" style="margin:8px 0 0;">Crear, editar y borrar. Título, filas, economía, permiso, animación por defecto y relleno de vidrio.</p></div>
+        <div class="card reveal-pop"><b>📦 Items</b><p class="muted" style="margin:8px 0 0;">Nombre, cantidad, precios, economía, slot, permiso, animación, cabeza Base64 y comando. Borrar con Shift+click.</p></div>
+        <div class="card reveal-pop"><b>🎬 Animaciones</b><p class="muted" style="margin:8px 0 0;">Crear presets, activarlos/desactivarlos y elegir la animación por defecto. Pasos sin límite.</p></div>
+      </div>
+      <p style="margin-top:14px;">Los valores se piden por el chat: escribí el texto y listo, o <code class="inline">cancelar</code> para abortar. El panel avisa si un
+      texto tiene una etiqueta MiniMessage mal escrita (por ejemplo <code class="inline">&lt;shadow:&gt;</code> sin argumento).</p>
+    </section>
+
     <!-- ======================= COLORES ======================= -->
     <section class="doc" id="colores">
       <p class="kicker">Referencia</p>
@@ -1851,6 +2669,8 @@ items:
         <tr><td><code class="field">/nshop &lt;tienda&gt;</code></td><td>Abre una tienda específica directamente por su ID.</td></tr>
         <tr><td><code class="field">/nshop reload</code></td><td>Recarga toda la configuración sin reiniciar el servidor.</td></tr>
         <tr><td><code class="field">/nshop help</code></td><td>Muestra la ayuda de comandos.</td></tr>
+        <tr><td><code class="field">/nshop language [código]</code><span class="pill pill-ver">1.4.1</span></td><td>Muestra o cambia el idioma (<code class="inline">es</code>, <code class="inline">pt-br</code>…). Alias: <code class="inline">lang</code>, <code class="inline">idioma</code>.</td></tr>
+        <tr><td><code class="field">/nshop admin</code><span class="pill pill-new">1.4.0</span></td><td>Panel de administración de tiendas, items y animaciones.</td></tr>
         <tr><td><code class="field">/sell hand</code></td><td>Vende el item en la mano del jugador.</td></tr>
         <tr><td><code class="field">/sell all</code></td><td>Vende todo lo vendible del inventario.</td></tr>
       </table>
@@ -1864,6 +2684,8 @@ items:
         <tr><td><code class="field">nshop.sell.hand</code> / <code class="field">nshop.sell.all</code></td><td class="type">true</td><td>Sub-permisos de <code class="inline">/sell</code>.</td></tr>
         <tr><td><code class="field">nshop.admin</code></td><td class="type">op</td><td>Administración general.</td></tr>
         <tr><td><code class="field">nshop.admin.reload</code></td><td class="type">op</td><td><code class="inline">/nshop reload</code>.</td></tr>
+        <tr><td><code class="field">nshop.admin.language</code></td><td class="type">op</td><td><code class="inline">/nshop language</code>.</td></tr>
+        <tr><td><code class="field">nshop.admin.manage</code></td><td class="type">op</td><td><code class="inline">/nshop admin</code>.</td></tr>
         <tr><td><code class="field">nshop.bypass.gamemode</code> / <code class="field">nshop.bypass.world</code></td><td class="type">false</td><td>Ignoran los bloqueos de <code class="inline">disable-shops-in-*</code>.</td></tr>
         <tr><td><code class="field">&lt;el que definas&gt;</code></td><td class="type">—</td><td>Cualquier nodo puesto en el <code class="inline">permission</code> de un item o en <code class="inline">requirements.use.permission</code> de un custom-item.</td></tr>
         <tr><td><code class="field">nshop.shop.&lt;id&gt;</code></td><td class="type">—</td><td>Se genera por cada tienda con <code class="inline">permission-required: true</code>, usando el ID del archivo en minúsculas.</td></tr>
@@ -1892,7 +2714,7 @@ items:
         <pre><code class="language-xml">&lt;dependency&gt;
   &lt;groupId&gt;dev.cheft&lt;/groupId&gt;
   &lt;artifactId&gt;NShop&lt;/artifactId&gt;
-  &lt;version&gt;1.3.0&lt;/version&gt;
+  &lt;version&gt;1.4.1&lt;/version&gt;
   &lt;scope&gt;provided&lt;/scope&gt;
 &lt;/dependency&gt;</code></pre>
       </div>
@@ -2027,7 +2849,7 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
 
 <footer class="wiki-footer">
   <span>NShop — tienda GUI multi-economía para Paper/Spigot.</span>
-  <span>Documentación generada para la versión 1.3.0.</span>
+  <span>Documentación generada para la versión 1.4.1.</span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -2662,6 +3484,243 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
     });
   });
 })();
+</script>
+<script>
+/* NShop docs 1.4.1 — efectos: partículas del hero, contadores, demos interactivas
+   (caída del cielo, tótem, voucher), línea de tiempo y revelados al hacer scroll.
+   Vanilla JS + Web Animations API; respeta prefers-reduced-motion y falla en silencio. */
+(function () {
+  'use strict';
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function onVisible(el, cb, once) {
+    if (!hasIO) { cb(true); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { cb(e.isIntersecting); if (e.isIntersecting && once) io.unobserve(el); });
+    }, { threshold: .25 });
+    io.observe(el);
+  }
+
+  /* ---------- partículas del hero (red de puntos que reacciona al cursor) ---------- */
+  (function heroParticles() {
+    var hero = $('.hero'), cv = $('#heroFx');
+    if (!hero || !cv || reduced) return;
+    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), pts = [], run = false, mouse = { x: -999, y: -999 };
+    function size() {
+      var r = hero.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(22, Math.min(64, Math.round(W * H / 16000)));
+      pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: rnd(0, W), y: rnd(0, H), vx: rnd(-.25, .25), vy: rnd(-.25, .25), r: rnd(1, 2.2) });
+    }
+    function frame() {
+      if (!run) return;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < 14000) { var f = (1 - d2 / 14000) * .6; p.x += dx * f * .03; p.y += dy * f * .03; }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = 'rgba(160,210,255,.75)'; ctx.fill();
+        for (var j = i + 1; j < pts.length; j++) {
+          var q = pts[j], ax = p.x - q.x, ay = p.y - q.y, dd = ax * ax + ay * ay;
+          if (dd < 9500) { ctx.strokeStyle = 'rgba(120,180,255,' + (.22 * (1 - dd / 9500)).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    size();
+    window.addEventListener('resize', size);
+    hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }, { passive: true });
+    hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -999; });
+    onVisible(hero, function (v) { if (v && !run) { run = true; requestAnimationFrame(frame); } else if (!v) run = false; });
+  })();
+
+  /* ---------- contadores ---------- */
+  $$('[data-count]').forEach(function (el) {
+    var end = parseFloat(el.getAttribute('data-count')), suffix = el.getAttribute('data-suffix') || '';
+    if (reduced || isNaN(end)) { el.textContent = (isNaN(end) ? el.getAttribute('data-count') : end) + suffix; return; }
+    onVisible(el, function (v) {
+      if (!v) return;
+      var t0 = performance.now(), dur = 1400;
+      (function tick(t) {
+        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(end * e) + suffix;
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    }, true);
+  });
+
+  /* ---------- revelados y línea de tiempo ---------- */
+  $$('.reveal-pop, .timeline').forEach(function (el, i) {
+    el.style.transitionDelay = el.classList.contains('timeline') ? '' : Math.min(i % 6, 5) * 60 + 'ms';
+    onVisible(el, function (v) { if (v) el.classList.add('in'); }, true);
+  });
+
+  /* ---------- muestras de idioma (máquina de escribir) ---------- */
+  $$('.lang-flags .lg .sample').forEach(function (el) {
+    var txt = el.getAttribute('data-text') || '';
+    if (reduced) { el.textContent = txt; return; }
+    onVisible(el, function (v) {
+      if (!v) return;
+      var i = 0; el.textContent = '';
+      var iv = setInterval(function () { el.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(iv); }, 38);
+    }, true);
+  });
+
+  /* ---------- utilidades de partículas para las demos ---------- */
+  function burst(stage, x, y, n, colors, spread, up) {
+    if (reduced) return;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('i'); s.className = 'fx-spark';
+      s.style.background = colors[i % colors.length]; s.style.boxShadow = '0 0 8px ' + colors[i % colors.length];
+      stage.appendChild(s);
+      var a = up ? rnd(-2.6, -.55) : rnd(0, 6.283), d = rnd(.4, 1) * spread;
+      var dx = Math.cos(a) * d, dy = Math.sin(a) * d;
+      var an = s.animate([
+        { transform: 'translate(' + x + 'px,' + y + 'px) scale(1)', opacity: 1 },
+        { transform: 'translate(' + (x + dx) + 'px,' + (y + dy + 30) + 'px) scale(.1)', opacity: 0 }
+      ], { duration: rnd(600, 1100), easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+      an.onfinish = (function (el) { return function () { el.remove(); }; })(s);
+    }
+  }
+  function confetti(stage, n) {
+    if (reduced) return;
+    var cols = ['#ffd60a', '#ff375f', '#0a84ff', '#30d158', '#bf5af2', '#ff9f0a'], w = stage.clientWidth;
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement('i'); c.className = 'fx-conf'; c.style.background = cols[i % cols.length];
+      stage.appendChild(c);
+      var x0 = w / 2 + rnd(-30, 30), dx = rnd(-w / 1.6, w / 1.6), up = rnd(40, 120), fall = stage.clientHeight + 30;
+      var an = c.animate([
+        { transform: 'translate(' + x0 + 'px, 70px) rotate(0)', opacity: 1 },
+        { transform: 'translate(' + (x0 + dx * .6) + 'px, ' + (70 - up) + 'px) rotate(' + rnd(120, 300) + 'deg)', opacity: 1, offset: .3 },
+        { transform: 'translate(' + (x0 + dx) + 'px, ' + fall + 'px) rotate(' + rnd(500, 900) + 'deg)', opacity: .9 }
+      ], { duration: rnd(1300, 2200), easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'forwards', delay: rnd(0, 160) });
+      an.onfinish = (function (el) { return function () { el.remove(); }; })(c);
+    }
+  }
+
+  /* ---------- inclinación 3D de las demos ---------- */
+  if (!reduced && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.demo').forEach(function (d) {
+      d.addEventListener('pointermove', function (e) {
+        var r = d.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+        d.style.setProperty('--ry', (px * 7).toFixed(2) + 'deg'); d.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
+      });
+      d.addEventListener('pointerleave', function () { d.style.setProperty('--rx', '0deg'); d.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  /* ---------- demo 1: item cayendo del cielo ---------- */
+  (function () {
+    var root = $('.demo-fall'); if (!root) return;
+    var stage = $('.stage', root), gem = $('.gem', root), ring = $('.ring', root), msg = $('.msg', root), btn = $('.go', root);
+    var busy = false, visible = false;
+    async function play() {
+      if (busy) return; busy = true; btn.disabled = true;
+      msg.style.opacity = 0;
+      var H = stage.clientHeight, landY = H - 34 - 46 + 6, W = stage.clientWidth;
+      if (reduced) { gem.style.translate = '0 ' + landY + 'px'; msg.style.opacity = 1; await sleep(1200); gem.style.translate = '0 -70px'; busy = false; btn.disabled = false; return; }
+      var trail = setInterval(function () {
+        var r = gem.getBoundingClientRect(), s = stage.getBoundingClientRect();
+        burst(stage, r.left - s.left + 23 + rnd(-8, 8), r.top - s.top + 20, 2, ['#64d2ff', '#ffffff'], 26, true);
+      }, 55);
+      var fall = gem.animate([{ translate: '0 -70px', rotate: '0deg' }, { translate: '0 ' + landY + 'px', rotate: '540deg' }],
+        { duration: 1150, easing: 'cubic-bezier(.55,0,.9,.45)', fill: 'forwards' });
+      await fall.finished.catch(function () {});
+      clearInterval(trail);
+      ring.animate([{ transform: 'scale(1)', opacity: .95 }, { transform: 'scale(11,5)', opacity: 0 }], { duration: 700, easing: 'ease-out' });
+      burst(stage, W / 2, landY + 20, 26, ['#64d2ff', '#ffffff', '#ffd60a'], 120, true);
+      stage.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(5px)' }, { transform: 'translateY(-3px)' }, { transform: 'translateY(0)' }], { duration: 320 });
+      gem.animate([{ translate: '0 ' + landY + 'px' }, { translate: '0 ' + (landY - 22) + 'px' }, { translate: '0 ' + landY + 'px' }], { duration: 420, easing: 'ease-out' });
+      msg.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 400, fill: 'forwards' });
+      msg.style.opacity = 1;
+      await sleep(2300);
+      var back = gem.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
+      await back.finished.catch(function () {});
+      fall.cancel(); back.cancel(); msg.style.opacity = 0;
+      busy = false; btn.disabled = false;
+    }
+    btn.addEventListener('click', play);
+    onVisible(root, function (v) { visible = v; if (v && !busy) setTimeout(play, 500); }, false);
+    setInterval(function () { if (visible && !busy) play(); }, 9000);
+  })();
+
+  /* ---------- demo 2: tótem ---------- */
+  (function () {
+    var root = $('.demo-totem'); if (!root) return;
+    var stage = $('.stage', root), flash = $('.flash', root), totem = $('.totem', root), msg = $('.msg', root), btn = $('.go', root),
+        usesEl = $('.uses', root), hearts = $$('.hearts i', root), uses = 3, busy = false, max = 3;
+    function paintUses() { usesEl.textContent = 'Usos: ' + uses + '/' + max; }
+    async function type(text) { msg.textContent = ''; for (var i = 1; i <= text.length; i++) { msg.textContent = text.slice(0, i); await sleep(24); } }
+    async function play() {
+      if (busy) return;
+      if (uses <= 0) { uses = max; paintUses(); btn.textContent = '💀 /damage @s 100'; msg.textContent = ''; totem.style.opacity = 0; return; }
+      busy = true; btn.disabled = true; msg.textContent = '';
+      hearts.forEach(function (h, i) { setTimeout(function () { h.style.opacity = .15; }, i * 70); });
+      if (!reduced) {
+        flash.animate([{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'ease-out' });
+        stage.animate([{ transform: 'translate(0)' }, { transform: 'translate(-7px,3px)' }, { transform: 'translate(6px,-4px)' }, { transform: 'translate(-4px,2px)' }, { transform: 'translate(0)' }], { duration: 420 });
+      }
+      await sleep(reduced ? 100 : 520);
+      var W = stage.clientWidth, H = stage.clientHeight, last = uses === 1;
+      if (!reduced) {
+        totem.animate([
+          { opacity: 0, transform: 'translateY(34px) scale(.2) rotate(-30deg)' },
+          { opacity: 1, transform: 'translateY(-14px) scale(1.3) rotate(8deg)', offset: .55 },
+          { opacity: 1, transform: 'translateY(-4px) scale(1) rotate(0)' }
+        ], { duration: 800, easing: 'cubic-bezier(.2,.9,.3,1.2)', fill: 'forwards' });
+        burst(stage, W / 2, H * .48, 36, ['#ffd60a', '#ff9f0a', '#30d158', '#ffffff'], 130, false);
+        setTimeout(function () { burst(stage, W / 2, H * .48, 22, ['#ffd60a', '#30d158'], 90, false); }, 260);
+      } else { totem.style.opacity = 1; }
+      hearts.forEach(function (h, i) { setTimeout(function () { h.style.opacity = 1; }, 450 + i * 90); });
+      uses--; paintUses();
+      if (!reduced) usesEl.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)', background: 'rgba(255,214,10,.4)' }, { transform: 'scale(1)' }], { duration: 480 });
+      await type(last ? '¡Último uso! El tótem se gasta.' : '¡Tu tótem te salvó!');
+      await sleep(1100);
+      if (last) {
+        if (!reduced) await totem.animate([{ opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }, { opacity: 0, transform: 'scale(1.6) translateY(-20px)', filter: 'blur(6px)' }], { duration: 600, fill: 'forwards' }).finished.catch(function () {});
+        totem.style.opacity = 0; btn.textContent = '↺ Recargar tótem';
+      } else {
+        if (!reduced) await totem.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).finished.catch(function () {});
+        totem.style.opacity = 0;
+      }
+      busy = false; btn.disabled = false;
+    }
+    paintUses();
+    btn.addEventListener('click', play);
+  })();
+
+  /* ---------- demo 3: voucher ---------- */
+  (function () {
+    var root = $('.demo-voucher'); if (!root) return;
+    var stage = $('.stage', root), t = $('.ticket', root), l = $('.half.l', root), r = $('.half.r', root), msg = $('.msg', root), btn = $('.go', root), busy = false;
+    btn.addEventListener('click', async function () {
+      if (busy) return; busy = true; btn.disabled = true;
+      if (reduced) { msg.style.opacity = 1; await sleep(1600); msg.style.opacity = 0; busy = false; btn.disabled = false; return; }
+      t.style.animationPlayState = 'paused';
+      var a1 = l.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(-26px, 18px) rotate(-16deg)', opacity: .0 }], { duration: 750, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
+      var a2 = r.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(30px, 22px) rotate(20deg)', opacity: 0 }], { duration: 750, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
+      confetti(stage, 46);
+      burst(stage, stage.clientWidth / 2, stage.clientHeight / 2, 18, ['#ffd60a', '#ffffff'], 90, false);
+      msg.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 450, fill: 'forwards', delay: 250 });
+      await sleep(250); msg.style.opacity = 1;
+      await sleep(2300);
+      msg.style.opacity = 0;
+      a1.cancel(); a2.cancel();
+      t.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 450, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+      t.style.animationPlayState = 'running';
+      busy = false; btn.disabled = false;
+    });
+  })();
+})();
+
 </script>
 </body>
 </html>
