@@ -819,7 +819,7 @@
   }
 
   /* =====================================================================
-     1.4.1 — efectos visuales: aurora + partículas en el hero, texto con
+     1.4.3 — efectos visuales: aurora + partículas en el hero, texto con
      degradado animado, bordes giratorios, demos interactivas (caída del
      cielo, tótem, voucher) y línea de tiempo de animaciones.
      Todo respeta prefers-reduced-motion (ver bloque al final).
@@ -988,7 +988,7 @@
 <div class="topbar">
   <button class="menu-btn" id="menuBtn" aria-label="Abrir navegación">☰</button>
   <a href="#top" class="brand">NShop<span class="dot">.</span><span style="color:var(--text-secondary);font-weight:400;">docs</span></a>
-  <span class="ver">v1.4.1</span>
+  <span class="ver">v1.4.3</span>
   <nav>
     <a href="#empezar">Guía</a>
     <a href="#constructor">Constructor</a>
@@ -1004,7 +1004,7 @@
       <ul>
         <li><a href="#empezar">Bienvenida</a></li>
         <li><a href="#demos">✨ NShop en acción</a></li>
-        <li><a href="#novedades">Novedades 1.4.1</a></li>
+        <li><a href="#novedades">Novedades 1.4.3</a></li>
         <li><a href="#instalacion">Instalación y requisitos</a></li>
         <li><a href="#estructura">Estructura de carpetas</a></li>
         <li><a href="#actualizacion">Actualizar y backup</a></li>
@@ -1031,6 +1031,8 @@
       <h4>Tiendas</h4>
       <ul>
         <li><a href="#tiendas">Fundamentos de shops/*.yml</a></li>
+        <li><a href="#paginas">🧭 Páginas de tienda</a></li>
+        <li><a href="#cabezas">👤 Cabezas de jugador</a></li>
         <li><a href="#items-normales">Items normales</a></li>
         <li><a href="#items-comando">Items de comando</a></li>
         <li><a href="#custom-item">Items personalizados</a></li>
@@ -1080,7 +1082,7 @@
     <section class="hero" id="empezar">
       <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <canvas class="fx-canvas" id="heroFx" aria-hidden="true"></canvas>
-      <p class="eyebrow">Documentación de NShop 1.4.1</p>
+      <p class="eyebrow">Documentación de NShop 1.4.3</p>
       <h1>Una tienda GUI para tu servidor, configurable <span class="grad-text">hasta el último color.</span></h1>
       <p class="lead">NShop es una tienda multi-economía para Paper/Spigot integrada con NBank. Esta guía explica cada
       archivo de configuración en detalle — qué hace cada clave, qué valores acepta y cómo se relacionan entre sí —
@@ -1103,7 +1105,7 @@
         <span class="badge"><b>Paper/Spigot</b> — 1.21.x</span>
         <span class="badge"><b>MimiVouchers</b> — vouchers</span>
         <span class="badge"><b>ItemsAdder / Nexo / Oraxen</b> — items de resource pack</span>
-        <span class="badge"><b>1.4.1</b> — idiomas, vouchers y animaciones</span>
+        <span class="badge"><b>1.4.3</b> — páginas, cabezas de jugador e idiomas</span>
       </div>
     </section>
 
@@ -1155,9 +1157,25 @@
     <!-- ======================= NOVEDADES ======================= -->
     <section class="doc" id="novedades">
       <p class="kicker">Empezar</p>
-      <h2>Novedades de la 1.4.1 <span class="pill pill-ver">nuevo</span></h2>
-      <p class="intro">Lo que trae la 1.4.x (configuración versión 4), con enlace a la sección que lo explica a fondo.
-      Más abajo siguen las novedades de versiones anteriores.</p>
+      <h2>Novedades de la 1.4.3 <span class="pill pill-ver">nuevo</span></h2>
+      <p class="intro">Lo que trae la 1.4.3 (tiendas multipagina y cabezas de jugador) y las correcciones 1.4.2 de
+      archivos e idiomas, con enlace a la sección que lo explica a fondo. Más abajo siguen las novedades de versiones anteriores.</p>
+      <div class="grid-2">
+        <div class="card glow reveal-pop"><b>🧭 Tiendas multipagina</b> <span class="pill pill-ver">1.4.3</span>
+          <p class="muted" style="margin:8px 0 0;">Con <code class="inline">pages: N</code> la tienda tiene las páginas que quieras, cada item elige la suya con <code class="inline">page</code> y el botón de siguiente/anterior va donde vos decidas. <a href="#paginas" class="inline-link">Ver páginas →</a></p></div>
+        <div class="card glow reveal-pop"><b>👤 Cabezas de jugador</b> <span class="pill pill-ver">1.4.3</span>
+          <p class="muted" style="margin:8px 0 0;"><code class="inline">texture-value: '%player_name%'</code> o <code class="inline">head: self</code> muestran la cabeza de quien abre la tienda, en items, menús y botones. <a href="#cabezas" class="inline-link">Ver cabezas →</a></p></div>
+        <div class="card glow reveal-pop"><b>🔙 Botón de volver con cabeza</b> <span class="pill pill-ver">1.4.3</span>
+          <p class="muted" style="margin:8px 0 0;">Arreglado el bug de siempre: el <code class="inline">back-button</code> ahora sí acepta el Value Base64 de minecraft-heads.com. <a href="#cabezas" class="inline-link">Ver cómo →</a></p></div>
+        <div class="card reveal-pop"><b>📁 Arranque con todo generado</b> <span class="pill pill-new">1.4.2</span>
+          <p class="muted" style="margin:8px 0 0;">Al arrancar con la key, la raíz queda como siempre la conociste: <code class="inline">config.yml</code>, <code class="inline">messages.yml</code>, <code class="inline">menus/</code> y <code class="inline">shops/</code> en inglés. <a href="#estructura" class="inline-link">Ver estructura →</a></p></div>
+        <div class="card reveal-pop"><b>🌍 Sistema de idiomas corregido</b> <span class="pill pill-new">1.4.2</span>
+          <p class="muted" style="margin:8px 0 0;">Cambiar de idioma ahora crea y actualiza los archivos; tus ediciones nunca se pisan y un YAML roto se revierte solo. <a href="#idiomas" class="inline-link">Ver idiomas →</a></p></div>
+        <div class="card reveal-pop"><b>🗑️ Tiendas de fábrica editables</b> <span class="pill pill-new">1.4.2</span>
+          <p class="muted" style="margin:8px 0 0;">Borrá las tiendas de ejemplo y las categorías del menú y armalo todo desde cero: nada de fábrica se regenera ni se reinyecta. <a href="#main-menu" class="inline-link">Ver main-menu →</a></p></div>
+      </div>
+
+      <h3 class="sub">Versiones anteriores (1.4.0 y 1.4.1)</h3>
       <div class="grid-2">
         <div class="card glow reveal-pop"><b>🌍 Multi-idioma en <code class="inline">lang/</code></b> <span class="pill pill-ver">1.4.1</span>
           <p class="muted" style="margin:8px 0 0;">Seis idiomas (<code class="inline">en_US</code>, <code class="inline">es_ES</code>, <code class="inline">pt_BR</code>, <code class="inline">fr_FR</code>, <code class="inline">de_DE</code>, <code class="inline">it_IT</code>) con mensajes, menús, config y tiendas traducidos. Inglés por defecto. <a href="#idiomas" class="inline-link">Ver el sistema →</a></p></div>
@@ -1193,8 +1211,8 @@
           <p class="muted" style="margin:8px 0 0;"><code class="inline">texture-value</code> / <code class="inline">texture-url</code> en items de tienda y custom-items. <a href="#items-normales" class="inline-link">Ver items normales →</a></p></div>
       </div>
       <div class="callout note">
-        <strong>Actualizar desde 1.3.x o anterior ya no pierde tus tiendas</strong>
-        NShop hace un backup, conserva lo que editaste (tiendas, mensajes, menús) y solo agrega lo nuevo. Si no tocaste un archivo, se regenera con la versión nueva. Si venías de antes de los idiomas, tus <code class="inline">messages.yml</code> y <code class="inline">menus/</code> pasan a <code class="inline">lang/es_ES/</code>. Leé <a href="#actualizacion" class="inline-link">Actualizar y backup automático</a>.
+        <strong>Actualizar desde 1.3.x o 1.4.x ya no pierde nada</strong>
+        NShop hace un backup, conserva lo que editaste (tiendas, mensajes, menús) y solo agrega lo nuevo. Si no tocaste un archivo, se regenera con la versión nueva. Desde la 1.4.2, tus <code class="inline">messages.yml</code> y <code class="inline">menus/</code> de la raíz <b>se quedan en su sitio</b> (son los archivos activos) y solo reciben las claves nuevas que falten. Leé <a href="#actualizacion" class="inline-link">Actualizar y backup automático</a>.
       </div>
     </section>
 
@@ -1214,10 +1232,14 @@
         </li>
         <li>
           <h4>Copiá NShop.jar a la carpeta plugins</h4>
-          <p>Reiniciá el servidor (o usá un plugin de carga en caliente). Al arrancar por primera vez, NShop genera
+          <p>Reiniciá el servidor (o usá un plugin de carga en caliente). Al arrancar por primera vez con la key en
+          <code class="inline">config.yml</code>, NShop genera todo en inglés (<code class="inline">en_US</code>):
           <code class="inline">config.yml</code>, <code class="inline">messages.yml</code>, la carpeta
-          <code class="inline">menus/</code> y una carpeta <code class="inline">shops/</code> con tres tiendas de
-          ejemplo (<code class="inline">blocks</code>, <code class="inline">food</code>, <code class="inline">gear</code>).</p>
+          <code class="inline">menus/</code> (<code class="inline">main-menu.yml</code> y
+          <code class="inline">confirm-menu.yml</code>), una carpeta <code class="inline">shops/</code> con tres
+          tiendas de ejemplo (<code class="inline">blocks</code>, <code class="inline">food</code>,
+          <code class="inline">gear</code>) y <code class="inline">lang/</code> con los 6 idiomas — todos activos y
+          editables, igual que en las versiones clásicas.</p>
         </li>
         <li>
           <h4>(Opcional) instalá PlaceholderAPI</h4>
@@ -1247,11 +1269,16 @@
       <h2>Estructura de carpetas</h2>
       <p class="intro">Todo vive dentro de <code class="inline">plugins/NShop/</code>. NShop carga automáticamente
       cualquier <code class="inline">.yml</code> que encuentre dentro de <code class="inline">shops/</code>, así que
-      podés agregar tantas tiendas como quieras sin tocar código.</p>
+      podés agregar tantas tiendas como quieras sin tocar código. Al primer arranque con la key, la carpeta se genera
+      <b>completa y en inglés</b> (<code class="inline">en_US</code>), igual que en las versiones clásicas.</p>
 
       <div class="filetree">plugins/NShop/
 ├── <b>config.yml</b>            <span class="c"># ajustes generales (language: en_US)</span>
-├── <b>lang/</b>                 <span class="c"># un idioma por carpeta (ver "Idiomas")</span>
+├── <b>messages.yml</b>          <span class="c"># mensajes que ve el jugador (ACTIVO, editable)</span>
+├── <b>menus/</b>               <span class="c"># menús activos (ACTIVOS, editables)</span>
+│   ├── main-menu.yml     <span class="c"># menú principal (/nshop)</span>
+│   └── confirm-menu.yml  <span class="c"># menú de cantidad + confirmación</span>
+├── <b>lang/</b>                 <span class="c"># plantillas de los 6 idiomas (ver "Idiomas")</span>
 │   ├── <b>en_US/</b>            <span class="c"># inglés: idioma por defecto y canónico</span>
 │   │   ├── messages.yml     <span class="c"># mensajes que ve el jugador</span>
 │   │   ├── menus/
@@ -1264,8 +1291,9 @@
 ├── <b>shops/</b>                <span class="c"># tus tiendas activas (una tienda = un archivo)</span>
 │   ├── blocks.yml
 │   ├── food.yml
-│   ├── gear.yml
+│   ├── gear.yml           <span class="c"># tiendas de ejemplo: editables y borrables (1.4.2)</span>
 │   └── <b>tu-tienda.yml</b>     <span class="c"># cualquier .yml nuevo se carga solo</span>
+├── .shops-initialized       <span class="c"># marcador interno: las de fábrica ya se crearon</span>
 └── backups/                 <span class="c"># copias automáticas al actualizar</span></div>
 
       <p>El nombre del archivo (sin <code class="inline">.yml</code>) es el <b>ID de la tienda</b>: se usa en
@@ -1273,6 +1301,24 @@
       <code class="inline">main-menu.yml</code>. <code class="inline">shops-load-order</code> en
       <code class="inline">config.yml</code> solo decide el orden de aparición si la tienda no define su propio
       <code class="inline">order</code>.</p>
+
+      <div class="callout note">
+        <strong>Primer arranque: todo se genera en inglés (corrección 1.4.2)</strong>
+        Al iniciar el plugin con la key activada, <code class="inline">config.yml</code>,
+        <code class="inline">messages.yml</code>, <code class="inline">menus/</code> (con
+        <code class="inline">main-menu.yml</code> y <code class="inline">confirm-menu.yml</code>),
+        <code class="inline">shops/</code> (con <code class="inline">blocks</code>,
+        <code class="inline">food</code> y <code class="inline">gear</code>) y <code class="inline">lang/</code>
+        (los 6 idiomas) se generan en el idioma activo — inglés por defecto. Los archivos de la raíz son
+        <b>los que el plugin usa de verdad</b>: editalos ahí directamente, no hace falta entrar a <code class="inline">lang/</code>.
+      </div>
+      <div class="callout note">
+        <strong>El marcador <code class="inline">.shops-initialized</code></strong>
+        Las tiendas de fábrica (<code class="inline">blocks</code>, <code class="inline">food</code>,
+        <code class="inline">gear</code>) se crean <b>una sola vez</b>. Si borrás una (o todas), no vuelven a
+        aparecer: podés armar la carpeta desde cero con tus propios nombres. ¿Querés recuperarlas? Borrá
+        <code class="inline">shops/*.yml</code> <b>y</b> el marcador, y reiniciá: las tiendas por defecto vuelven a crearse.
+      </div>
     </section>
 
     <!-- ======================= ACTUALIZACIÓN ======================= -->
@@ -1288,8 +1334,10 @@
         <tr><td><code class="field">config-version</code> distinta o ausente</td><td>Crea <code class="inline">backups/backup-&lt;fecha&gt;_&lt;hora&gt;/</code> con una <b>copia</b> (no mueve nada) y después revisa cada archivo.</td></tr>
         <tr><td>Archivo <b>sin editar</b></td><td>Se regenera desde cero con la versión nueva, así queda 100 % al día.</td></tr>
         <tr><td>Archivo <b>con tus cambios</b></td><td>Se conserva intacto y solo se <b>agregan las claves nuevas</b> que falten. Nunca se pisa ni se borra nada tuyo.</td></tr>
-        <tr><td><code class="field">shops/*.yml</code></td><td>Solo se regeneran si están idénticas a las de ejemplo; a las editadas no se les fusiona nada (si borraste un item de ejemplo, no vuelve).</td></tr>
-        <tr><td>Venís de antes de los idiomas</td><td><code class="inline">messages.yml</code> y <code class="inline">menus/</code> pasan a <code class="inline">lang/es_ES/</code> con tus ediciones y <code class="inline">language</code> queda en <code class="inline">es_ES</code>, para que no cambie nada.</td></tr>
+        <tr><td><code class="field">shops/*.yml</code></td><td>Solo se regeneran si están idénticas a las de ejemplo; a las editadas no se les fusiona nada (si borraste un item de ejemplo, no vuelve). Desde la 1.4.2 las tiendas de fábrica <b>no se regeneran jamás</b>: borrálas y quedan borradas (<a href="#main-menu" class="inline-link">ver main-menu</a>).</td></tr>
+        <tr><td><code class="field">lang/</code> (los 6 idiomas incluidos)</td><td>En cada arranque se actualizan con la versión del JAR: si no los editaste se regeneran completos; si los editaste, solo se agregan las claves nuevas que falten — tus traducciones nunca se borran ni se pisan.</td></tr>
+        <tr><td>Idiomas personalizados (<code class="field">lang/xx_XX/</code>)</td><td>También reciben las claves nuevas automáticamente, tomadas desde <code class="inline">lang/en_US</code>.</td></tr>
+        <tr><td>Venís de antes de los idiomas</td><td><b>Nada se mueve ni se borra</b> (desde la 1.4.2): tu <code class="inline">messages.yml</code> y tu <code class="inline">menus/</code> de la raíz se quedan en su sitio — son los archivos activos — y solo se les agregan las claves nuevas que falten. El backup se hace igualmente por seguridad.</td></tr>
         <tr><td>La validación YAML falla tras actualizar</td><td><b>Rollback</b>: restaura todo desde el backup y muestra los errores en consola.</td></tr>
         <tr><td><code class="field">config.yml</code> no existe</td><td>Instalación nueva: se genera todo en inglés (<code class="inline">en_US</code>).</td></tr>
         <tr><td><code class="field">/nshop reload</code></td><td>Nunca dispara el backup: solo corre en el arranque.</td></tr>
@@ -1551,7 +1599,7 @@ update-check: true</code></pre>
 
       <h3 class="sub">Cambiar de idioma</h3>
       <ol class="steps">
-        <li><h4>Con el comando</h4><p><code class="inline">/nshop language es_ES</code> (permiso <code class="inline">nshop.admin.language</code>). Traduce mensajes, menús, <code class="inline">config.yml</code> (conservando todos tus valores) y las tiendas de ejemplo que no hayas editado, y recarga. Sin argumentos muestra el idioma actual y los disponibles. También acepta códigos cortos: <code class="inline">es</code>, <code class="inline">pt-br</code>…</p></li>
+        <li><h4>Con el comando</h4><p><code class="inline">/nshop language es_ES</code> (permiso <code class="inline">nshop.admin.language</code>). Traduce los archivos activos de la raíz — <code class="inline">messages.yml</code>, <code class="inline">menus/</code> y las tiendas de ejemplo que no hayas editado — más <code class="inline">config.yml</code> (conservando todos tus valores), y recarga. Al volver a <code class="inline">en_US</code> la raíz regresa al inglés. Si un archivo tiene ediciones propias, estas se conservan y solo se agregan las claves nuevas. Sin argumentos muestra el idioma actual y los disponibles. También acepta códigos cortos: <code class="inline">es</code>, <code class="inline">pt-br</code>…</p></li>
         <li><h4>O a mano</h4><p>Cambiá <code class="inline">language: es_ES</code> en <code class="inline">config.yml</code> y hacé <code class="inline">/nshop reload</code>. Así cambian mensajes y menús; la config y las tiendas no se retraducen (para eso usá el comando).</p></li>
       </ol>
 
@@ -1562,6 +1610,21 @@ update-check: true</code></pre>
         <tr><td><code class="field">menus/main-menu.yml</code><br><code class="field">menus/confirm-menu.yml</code></td><td>Los menús traducidos. También en vivo. <code class="inline">confirm-menu.yml</code> trae <code class="inline">mode-buy</code> / <code class="inline">mode-sell</code> para el título.</td></tr>
         <tr><td><code class="field">config.yml</code><br><code class="field">shops/*.yml</code></td><td>Plantillas de referencia en ese idioma. Se usan al <b>cambiar de idioma</b> y al crear las tiendas de ejemplo de una instalación nueva. Podés editarlas para personalizar esos puntos de partida.</td></tr>
       </table>
+
+      <h3 class="sub">Archivos siempre al día <span class="pill pill-new">1.4.2</span></h3>
+      <p>Hasta la 1.4.1 había un bug: si cambiabas de idioma, los archivos que ya existían <b>nunca se actualizaban</b>
+      (solo se creaban si faltaban) y la validación contra el idioma canónico rechazaba los packs viejos con errores de
+      "clave faltante". Ahora, en cada arranque y en cada cambio de idioma:</p>
+      <ol class="steps">
+        <li><h4>Todo se actualiza con la versión del JAR</h4><p>Los archivos activos de la raíz y los packs de los 6 idiomas incluidos se revisan uno por uno en cada arranque y en cada cambio de idioma.</p></li>
+        <li><h4>Sin cambios tuyos → se regenera completo</h4><p>Si el archivo no tenía ediciones propias, se regenera con comentarios y estructura al día.</p></li>
+        <li><h4>Con cambios tuyos → solo se agregan las claves nuevas</h4><p>Tus traducciones y ajustes <b>nunca se borran ni se pisan</b>: únicamente entran las claves que faltan.</p></li>
+        <li><h4>Los idiomas personalizados también</h4><p>Las carpetas propias tipo <code class="inline">lang/ca_ES/</code> reciben las claves nuevas automáticamente desde <code class="inline">lang/en_US</code>.</p></li>
+      </ol>
+      <div class="callout warn">
+        <strong>YAML roto al cambiar de idioma = cambio revertido</strong>
+        Si el pack nuevo no pasa la validación, el cambio de idioma <b>se revierte solo</b> al idioma anterior, el plugin sigue funcionando y tu <code class="inline">config.yml</code> queda intacta.
+      </div>
 
       <h3 class="sub">Validación contra <code class="inline">en_US</code></h3>
       <p>Como en otros plugins de la familia, <code class="inline">lang/en_US/messages.yml</code> es la referencia: cada idioma debe tener
@@ -1722,6 +1785,9 @@ categories:
     lore:
       - '&7Objetos utiles de combate'
       - '&7y exploracion.'
+    # 1.4.3: el icono puede ser una cabeza de jugador
+    # texture-value: '%player_name%'   -> cabeza de quien abre el menu
+    # head: self                        -> lo mismo que %player_name%
 
   sell-hand:
     action: sell-hand     # en vez de shop-id: ejecuta /sell hand directamente
@@ -1734,10 +1800,23 @@ categories:
         <tr><th>Clave</th><th>Descripción</th></tr>
         <tr><td><code class="field">shop-id</code></td><td>Abre esa tienda. Alternativa a <code class="inline">action</code>.</td></tr>
         <tr><td><code class="field">action</code></td><td>Ejecuta una acción del plugin en vez de abrir una tienda (ej. <code class="inline">sell-hand</code>).</td></tr>
-        <tr><td><code class="field">material</code> / <code class="field">head: self</code> / <code class="field">texture-value</code> / <code class="field">texture-url</code></td><td>Ícono del botón — mismas opciones de cabeza que NBank.</td></tr>
+        <tr><td><code class="field">material</code> / <code class="field">head: self</code> / <code class="field">texture-value</code> / <code class="field">texture-url</code> <span class="pill pill-ver">1.4.3</span></td><td>Ícono del botón — mismas opciones de cabeza que NBank. Desde la 1.4.3, <code class="inline">texture-value</code> también acepta <code class="inline">%player_name%</code> (cabeza del jugador que abre el menú) y <code class="inline">head:</code> acepta <code class="inline">self</code> o un nombre de cuenta. <a href="#cabezas" class="inline-link">Ver cabezas →</a></td></tr>
         <tr><td><code class="field">glow</code></td><td>Aplica brillo de encantado sin mostrar el encantamiento.</td></tr>
-        <tr><td><code class="field">filler</code></td><td>Relleno decorativo de los slots vacíos del inventario.</td></tr>
+        <tr><td><code class="field">filler</code></td><td>Relleno decorativo de los slots vacíos del inventario. También admite cabeza (<code class="inline">texture-value</code>/<code class="inline">head</code>).</td></tr>
       </table>
+
+      <div class="callout note">
+        <strong>Las tiendas de fábrica y las categorías son 100 % tuyas <span class="pill pill-ver">1.4.2</span></strong>
+        Antes, el plugin "detectaba" las tiendas que se generan por defecto y las reinyectaba. Ahora son datos como
+        cualquier otro: podés <b>eliminarlas</b> (borrá <code class="inline">shops/food.yml</code> y no se regenera — el
+        plugin arranca igual y solo avisa en consola), <b>renombrarlas</b> o <b>borrarlas todas y crear el menú desde
+        cero</b> con tus propios nombres: nada de fábrica resucita, ni el relleno ni las categorías vuelven solas. Sin
+        tiendas el plugin también arranca. Si una categoría queda huérfana (apunta a una tienda borrada o renombrada),
+        la validación la convierte en <b>aviso</b> (no error) y al clickearla el jugador ve "tienda inválida" mientras
+        la corregís con calma. Las secciones <code class="inline">categories</code> y <code class="inline">filler</code>
+        de este archivo las gestiona el usuario: la actualización nunca las vuelve a pisar. El panel
+        <code class="inline">/nshop admin</code> sigue permitiendo crear y eliminar tiendas en el juego.
+      </div>
     </section>
 
     <!-- ======================= CONFIRM MENU ======================= -->
@@ -1780,7 +1859,9 @@ buttons:
       <p>Cada botón de <code class="inline">add-*</code>/<code class="inline">remove-*</code> suma o resta
       <code class="inline">amount-delta</code> a la cantidad seleccionada. <code class="inline">confirm</code>
       ejecuta la compra/venta con la cantidad actual; <code class="inline">cancel</code>/<code class="inline">back</code>
-      vuelven a la tienda sin hacer nada.</p>
+      vuelven a la tienda sin hacer nada — y desde la 1.4.3, a la <b>misma página</b> donde estabas. Los botones
+      también aceptan <code class="inline">texture-value</code>/<code class="inline">head</code> para mostrarse como
+      cabezas <span class="pill pill-ver">1.4.3</span>.</p>
     </section>
 
     <!-- ======================= TIENDAS FUNDAMENTOS ======================= -->
@@ -1788,7 +1869,7 @@ buttons:
       <p class="kicker">Tiendas</p>
       <h2>Fundamentos de shops/*.yml</h2>
       <p class="intro">Cada archivo dentro de <code class="inline">shops/</code> es una tienda completa: su propio
-      título, tamaño de inventario, economía por defecto, botón de "volver" y lista de items.</p>
+      título, tamaño de inventario, economía por defecto, botón de "volver", sus <a href="#paginas" class="inline-link">páginas</a> y lista de items.</p>
 
       <div class="code-block">
         <div class="bar"><span>shops/blocks.yml — cabecera</span><button class="copy-btn" data-copy>Copiar</button></div>
@@ -1804,6 +1885,15 @@ back-button:
   slot: 31
   material: ARROW
   displayname: '&e&l← Volver al menu'
+  # texture-value: '%player_name%'   # 1.4.3: el boton puede ser una cabeza
+
+# Paginas (1.4.3): cuantas paginas tiene la tienda (1 = una sola).
+# Cada item elige la suya con "page: N"; los botones solo aparecen si existen.
+# pages: 2
+# next-page-button:
+#   slot: 34
+#   material: SPECTRAL_ARROW
+#   displayname: '&e&lSiguiente &7(%page%/%pages%)'
 
 filler:
   enabled: true
@@ -1826,8 +1916,10 @@ items:
         <tr><td><code class="field">rows</code></td><td>Filas del inventario (máx. 6). Si tenés más items de los que caben, subí <code class="inline">rows</code> o creá otra tienda.</td></tr>
         <tr><td><code class="field">economy</code></td><td>ID de economía de NBank por defecto para todos los items de esta tienda.</td></tr>
         <tr><td><code class="field">permission-required</code> / <code class="field">permission</code></td><td>Restringe el acceso a esta tienda a un permiso específico. Si es <code class="inline">false</code>, cualquiera entra.</td></tr>
-        <tr><td><code class="field">back-button</code></td><td>Botón que vuelve al menú principal (slot, material, nombre).</td></tr>
-        <tr><td><code class="field">filler</code></td><td>Relleno decorativo de los slots vacíos.</td></tr>
+        <tr><td><code class="field">back-button</code> <span class="pill pill-ver">1.4.3</span></td><td>Botón que vuelve al menú principal (slot, material, nombre). Desde la 1.4.3 también puede ser una cabeza: <code class="inline">texture-value</code> (Value Base64 de minecraft-heads.com o <code class="inline">%player_name%</code>) o <code class="inline">head: self</code>; si están presentes mandan sobre el material. <a href="#cabezas" class="inline-link">Ver cabezas →</a></td></tr>
+        <tr><td><code class="field">pages</code> <span class="pill pill-ver">1.4.3</span></td><td>Cuántas páginas tiene la tienda (1 = una sola, el valor por defecto). Los items eligen la suya con <code class="inline">page: N</code>. <a href="#paginas" class="inline-link">Ver páginas →</a></td></tr>
+        <tr><td><code class="field">next-page-button</code> / <code class="field">prev-page-button</code> <span class="pill pill-ver">1.4.3</span></td><td>Botones de navegación con el <b>slot que vos elijas</b> (más material, displayname y opciones de cabeza). Solo se muestran si existe la página destino.</td></tr>
+        <tr><td><code class="field">filler</code></td><td>Relleno decorativo de los slots vacíos. También admite cabeza (<code class="inline">texture-value</code>/<code class="inline">head</code>).</td></tr>
       </table>
 
       <div class="callout note">
@@ -1835,6 +1927,134 @@ items:
         No hace falta registrar la tienda en ningún otro lado: NShop escanea toda la carpeta <code class="inline">shops/</code>
         al iniciar y al hacer <code class="inline">/nshop reload</code>. Para que aparezca un botón en el menú principal,
         agregala vos mismo en <a href="#main-menu" class="inline-link">main-menu.yml</a> con su <code class="inline">shop-id</code>.
+      </div>
+    </section>
+
+    <!-- ======================= PAGINAS (1.4.3) ======================= -->
+    <section class="doc" id="paginas">
+      <p class="kicker">Tiendas</p>
+      <h2>Páginas de tienda <span class="pill pill-ver">1.4.3</span></h2>
+      <p class="intro">Una tienda ya no está limitada a una sola pantalla: con <code class="inline">pages</code> decidís
+      cuántas páginas tiene, cada item elige la suya con <code class="inline">page</code> y <b>el slot del botón de
+      siguiente/anterior página lo ponés vos</b> donde mejor quede en tu diseño.</p>
+
+      <div class="code-block">
+        <div class="bar"><span>shops/mi-tienda.yml — tienda de 2 páginas</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">title: '&8&lTienda &7- &f%page%/%pages%'   # %page% y %pages% en el titulo
+rows: 4
+pages: 2                        # cuantas paginas tiene la tienda (1 = una sola)
+
+next-page-button:               # SOLO se muestra si hay pagina siguiente
+  slot: 34                      # TU eliges donde va el boton
+  material: SPECTRAL_ARROW
+  displayname: '&e&lSiguiente &7(%page%/%pages%)'
+  # texture-value: '%player_name%'   # tambien puede ser una cabeza
+
+prev-page-button:               # SOLO se muestra si hay pagina anterior
+  slot: 32
+  material: ARROW
+  displayname: '&e&l← Anterior'
+
+items:
+  piedra:
+    material: STONE
+    slot: 10                    # sin "page" -> pagina 1
+    buy-price: 2
+  diamante:
+    material: DIAMOND
+    slot: 10                    # el MISMO slot vale: es en la pagina 2
+    page: 2
+    buy-price: 50</code></pre>
+      </div>
+
+      <table class="kv-table">
+        <tr><th>Clave</th><th>Descripción</th></tr>
+        <tr><td><code class="field">pages</code></td><td>Cuántas páginas tiene la tienda (1 = una sola, por defecto). Si la clave no existe, la tienda es de una página y todo queda igual que siempre.</td></tr>
+        <tr><td><code class="field">page</code> (por item)</td><td>Página donde vive el item. Los items sin <code class="inline">page</code> van a la página 1.</td></tr>
+        <tr><td><code class="field">next-page-button</code></td><td>Botón para ir a la página siguiente: <code class="inline">slot</code>, <code class="inline">material</code>, <code class="inline">displayname</code> y opciones de cabeza (<code class="inline">texture-value</code>/<code class="inline">head</code>). Solo aparece si <b>hay</b> página siguiente.</td></tr>
+        <tr><td><code class="field">prev-page-button</code></td><td>Botón para volver a la página anterior, con las mismas opciones. Solo aparece si hay página anterior.</td></tr>
+        <tr><td><code class="field">%page%</code> / <code class="field">%pages%</code></td><td>Variables para los displaynames de los botones y el título de la tienda: página actual y total de páginas.</td></tr>
+      </table>
+
+      <div class="grid-2">
+        <div class="card"><b>Validación por página + slot</b>
+          <p class="muted" style="margin:8px 0 0;">Dos items pueden usar el MISMO slot en páginas distintas: el validador compara página+slot, no solo slot.</p></div>
+        <div class="card"><b>El botón de volver está en todas las páginas</b>
+          <p class="muted" style="margin:8px 0 0;">El <code class="inline">back-button</code> se pinta en todas las páginas; los de página solo cuando existe la página destino. Si un item ocupa ese slot en la última página, el item sigue siendo clickable.</p></div>
+        <div class="card"><b>La confirmación recuerda la página</b>
+          <p class="muted" style="margin:8px 0 0;">Al confirmar una compra/venta o cancelar, volvés a la misma página de la tienda donde estabas.</p></div>
+        <div class="card"><b>Slot fuera de rango = error exacto</b>
+          <p class="muted" style="margin:8px 0 0;">Si <code class="inline">next-page-button.slot</code> queda fuera del inventario, la validación lo rechaza con el error exacto (ej. "fuera de rango [0, 35]") y el plugin no arranca con config rota.</p></div>
+      </div>
+
+      <div class="callout note">
+        <strong>Compatibilidad total</strong>
+        Las tiendas que ya tenés no cambian: sin <code class="inline">pages</code> siguen siendo de una página. Las
+        plantillas de los 6 idiomas incluyen ejemplos comentados de páginas y cabezas, traducidos a cada idioma.
+      </div>
+    </section>
+
+    <!-- ======================= CABEZAS DE JUGADOR (1.4.3) ======================= -->
+    <section class="doc" id="cabezas">
+      <p class="kicker">Tiendas</p>
+      <h2>Cabezas de jugador <span class="pill pill-ver">1.4.3</span></h2>
+      <p class="intro"><code class="inline">texture-value</code> ahora entiende la variable
+      <code class="inline">%player_name%</code> (y <code class="inline">%player%</code>), y <code class="inline">head:</code>
+      acepta <code class="inline">self</code> o el nombre de una cuenta: la cabeza se resuelve al vuelo para cada jugador.
+      Y se arregló el bug de siempre: <b>el botón de volver al menú ya también puede ser una cabeza</b> — hasta la 1.4.2
+      solo aceptaba material y el Value Base64 que ya estaba programado no se aplicaba.</p>
+
+      <h3 class="sub">Cómo se resuelve el value</h3>
+      <table class="kv-table">
+        <tr><th>Valor de <code class="inline">texture-value</code> / <code class="inline">head</code></th><th>Resultado</th></tr>
+        <tr><td><code class="field">%player_name%</code>, <code class="field">%player%</code> o <code class="field">head: self</code></td><td>La cabeza del jugador que abre la tienda o el menú, resuelta en vivo para cada uno.</td></tr>
+        <tr><td><code class="field">%player_name%Notch</code> (variable + nombre)</td><td>La cabeza de esa cuenta (ej. Notch), igual para todos los jugadores.</td></tr>
+        <tr><td><code class="field">head: Notch</code></td><td>Nombre de cuenta válido (2-16 caracteres) → la cabeza de esa cuenta.</td></tr>
+        <tr><td>Cualquier otra cosa</td><td>Se interpreta como el Value Base64 de <a class="inline-link" href="https://minecraft-heads.com" target="_blank" rel="noopener">minecraft-heads.com</a>, igual que siempre.</td></tr>
+      </table>
+
+      <h3 class="sub">Dónde funciona</h3>
+      <div class="grid-3">
+        <div class="card reveal-pop"><b>📦 Items de tienda</b><p class="muted" style="margin:6px 0 0;"><code class="inline">texture-value</code>/<code class="inline">head</code> en cualquier item normal o de comando.</p></div>
+        <div class="card reveal-pop"><b>🧱 Relleno (filler)</b><p class="muted" style="margin:6px 0 0;">El relleno de la tienda también puede ser una cabeza.</p></div>
+        <div class="card reveal-pop"><b>🔙 Botones de la tienda</b><p class="muted" style="margin:6px 0 0;"><code class="inline">back-button</code>, <code class="inline">next-page-button</code> y <code class="inline">prev-page-button</code> aceptan cabeza — el bug del back-button quedó arreglado.</p></div>
+        <div class="card reveal-pop"><b>🏪 Iconos del main-menu</b><p class="muted" style="margin:6px 0 0;">Cada categoría del <a href="#main-menu" class="inline-link">menú principal</a> puede usar <code class="inline">%player_name%</code> o <code class="inline">head: self</code>.</p></div>
+        <div class="card reveal-pop"><b>✔ Menú de confirmación</b><p class="muted" style="margin:6px 0 0;">Los botones del <a href="#confirm-menu" class="inline-link">confirm-menu</a> también aceptan <code class="inline">texture-value</code>.</p></div>
+        <div class="card reveal-pop"><b>🎛️ El material da igual</b><p class="muted" style="margin:6px 0 0;">Si hay cabeza, el material se fuerza a <code class="inline">PLAYER_HEAD</code> y manda sobre el <code class="inline">material</code>.</p></div>
+      </div>
+
+      <h3 class="sub">Ejemplos</h3>
+      <div class="code-block">
+        <div class="bar"><span>shops/blocks.yml — cabeza del jugador que abre la tienda</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">items:
+  tu_cabeza:
+    material: STONE            # da igual: con cabeza se muestra PLAYER_HEAD
+    displayname: '&eTu cabeza'
+    slot: 12
+    buy-price: 10
+    texture-value: '%player_name%'
+    # head: self               # lo mismo que %player_name%</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="bar"><span>shops/blocks.yml — botón de volver con cabeza (bug arreglado en 1.4.3)</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">back-button:
+  slot: 31
+  displayname: '&e&l← Volver al menu'
+  texture-value: 'VALUE_BASE64_DE_MINECRAFT-HEADS'   # cabeza fija de minecraft-heads.com
+  # texture-value: '%player_name%'                   # cabeza del jugador que ve la tienda
+  # head: self                                       # lo mismo que %player_name%
+  # value: '...'                                     # "value" tambien vale como alias</code></pre>
+      </div>
+
+      <p>Si <code class="inline">texture-value</code>/<code class="inline">head</code> están presentes
+      <b>mandan sobre <code class="inline">material</code></b>. También acepta <code class="inline">value:</code> como
+      alias de <code class="inline">texture-value:</code>.</p>
+
+      <div class="callout note">
+        <strong>En los items normales sigue siendo solo el ícono</strong>
+        Igual que antes: en un item normal, la textura define cómo se ve el botón en la tienda. Para vender una cabeza
+        con textura al jugador, usá <a href="#custom-item" class="inline-link">custom-item</a>.
       </div>
     </section>
 
@@ -1855,8 +2075,10 @@ items:
         <tr><td><code class="field">economy</code></td><td class="type">string</td><td>(Opcional) sobreescribe la economía de la tienda para este item puntual.</td></tr>
         <tr><td><code class="field">permission</code></td><td class="type">string</td><td>(Opcional) permiso requerido para ver/comprar este item específico.</td></tr>
         <tr><td><code class="field">slot</code></td><td class="type">int</td><td>Posición en el inventario de la tienda.</td></tr>
-        <tr><td><code class="field">texture-value</code><span class="pill pill-new">nuevo</span></td><td class="type">string</td><td>Valor Base64 de una cabeza (ej. el "Value" de minecraft-heads.com). Fuerza el material a <code class="inline">PLAYER_HEAD</code> y tiene prioridad sobre <code class="inline">material</code>.</td></tr>
+        <tr><td><code class="field">texture-value</code><span class="pill pill-new">nuevo</span> <span class="pill pill-ver">1.4.3</span></td><td class="type">string</td><td>Valor Base64 de una cabeza (ej. el "Value" de minecraft-heads.com) o la variable <code class="inline">%player_name%</code> para la cabeza del jugador que ve la tienda. Fuerza el material a <code class="inline">PLAYER_HEAD</code> y tiene prioridad sobre <code class="inline">material</code>. <a href="#cabezas" class="inline-link">Ver cabezas →</a></td></tr>
         <tr><td><code class="field">texture-url</code><span class="pill pill-new">nuevo</span></td><td class="type">string</td><td>Solo el <b>hash</b> de la textura en textures.minecraft.net, no la URL completa. Misma prioridad que <code class="inline">texture-value</code>.</td></tr>
+        <tr><td><code class="field">head</code> <span class="pill pill-ver">1.4.3</span></td><td class="type">string</td><td><code class="inline">self</code> = cabeza del jugador que ve la tienda; un nombre de cuenta (2-16 caracteres) = la cabeza de esa cuenta. Misma prioridad que <code class="inline">texture-value</code>.</td></tr>
+        <tr><td><code class="field">page</code> <span class="pill pill-ver">1.4.3</span></td><td class="type">int</td><td>Página de la tienda donde vive el item (solo con <code class="inline">pages: 2</code> o más). Sin <code class="inline">page</code> el item va a la página 1. <a href="#paginas" class="inline-link">Ver páginas →</a></td></tr>
       </table>
 
       <div class="callout note">
@@ -2575,6 +2797,13 @@ items:
       - '&amp;7de minecraft-heads.com.'</code></pre>
       </div>
 
+      <div class="callout note">
+        <strong>¿La cabeza del propio jugador? <span class="pill pill-ver">1.4.3</span></strong>
+        En vez del Value fijo, poné <code class="inline">texture-value: '%player_name%'</code> o
+        <code class="inline">head: self</code>: cada comprador ve su propia cabeza. Todos los detalles en
+        <a href="#cabezas" class="inline-link">Cabezas de jugador</a>.
+      </div>
+
       <h3 class="sub" id="ej-kit">🎒 Kit por comando</h3>
       <div class="code-block">
         <div class="bar"><span>shops/gear.yml — kit</span><button class="copy-btn" data-copy>Copiar</button></div>
@@ -2653,6 +2882,7 @@ items:
         <tr><td>Línea de usos (<code class="inline">uses.lore</code>)</td><td><code class="inline">%uses%</code>, <code class="inline">%max_uses%</code></td></tr>
         <tr><td>Comandos de items (<code class="inline">command</code>, acciones)</td><td><code class="inline">%player%</code>, <code class="inline">%amount%</code></td></tr>
         <tr><td>Menú de confirmar</td><td><code class="inline">%item-name%</code>, <code class="inline">%amount%</code>, <code class="inline">%price%</code>, <code class="inline">%economy%</code>, <code class="inline">%mode%</code></td></tr>
+        <tr><td>Tienda multipagina: título y botones de página <span class="pill pill-ver">1.4.3</span></td><td><code class="inline">%page%</code> (página actual), <code class="inline">%pages%</code> (total de páginas)</td></tr>
         <tr><td>messages.yml</td><td><code class="inline">%prefix%</code>, <code class="inline">%player%</code>, <code class="inline">%amount%</code>, <code class="inline">%item%</code>, <code class="inline">%price%</code>, <code class="inline">%economy%</code>, <code class="inline">%balance%</code>, <code class="inline">%shop%</code>, <code class="inline">%page%</code></td></tr>
       </table>
     </section>
@@ -2714,7 +2944,7 @@ items:
         <pre><code class="language-xml">&lt;dependency&gt;
   &lt;groupId&gt;dev.cheft&lt;/groupId&gt;
   &lt;artifactId&gt;NShop&lt;/artifactId&gt;
-  &lt;version&gt;1.4.1&lt;/version&gt;
+  &lt;version&gt;1.4.3&lt;/version&gt;
   &lt;scope&gt;provided&lt;/scope&gt;
 &lt;/dependency&gt;</code></pre>
       </div>
@@ -2849,7 +3079,7 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
 
 <footer class="wiki-footer">
   <span>NShop — tienda GUI multi-economía para Paper/Spigot.</span>
-  <span>Documentación generada para la versión 1.4.1.</span>
+  <span>Documentación generada para la versión 1.4.3.</span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -3486,7 +3716,7 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
 })();
 </script>
 <script>
-/* NShop docs 1.4.1 — efectos: partículas del hero, contadores, demos interactivas
+/* NShop docs 1.4.3 — efectos: partículas del hero, contadores, demos interactivas
    (caída del cielo, tótem, voucher), línea de tiempo y revelados al hacer scroll.
    Vanilla JS + Web Animations API; respeta prefers-reduced-motion y falla en silencio. */
 (function () {
