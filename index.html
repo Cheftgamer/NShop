@@ -1186,6 +1186,10 @@
         <div class="card glow reveal-pop"><b>✅ Cerrar al confirmar</b> <span class="pill pill-ver">1.4.3</span>
           <p class="muted" style="margin:8px 0 0;">Al confirmar una compra o venta el menú se cierra solo, sin volver a abrir la tienda.
           <a href="#acciones" class="inline-link">Ver cómo →</a></p></div>
+        <div class="card glow reveal-pop"><b>🧾 Preview de confirmación fiel</b> <span class="pill pill-ver">1.4.3</span>
+          <p class="muted" style="margin:8px 0 0;">Arreglado el bug #11: el item del menú de confirmación ahora se ve <b>tal cual</b> como en la tienda — cabezas Base64,
+          <code class="inline">%player_name%</code>/<code class="inline">head: self</code>, <code class="inline">texture-url</code> e items de
+          ItemsAdder, Nexo u Oraxen. <a href="#confirm-menu" class="inline-link">Ver confirm-menu →</a></p></div>
         <div class="card glow reveal-pop"><b>🔤 Placeholders completos</b> <span class="pill pill-ver">1.4.3</span>
           <p class="muted" style="margin:8px 0 0;">Todos los de <b>PlaceholderAPI</b> (cualquier expansión) más el catálogo interno de NShop:
           jugador, servidor, saldo, <code class="inline">%nshop_meta_&lt;clave&gt;%</code> y contexto
@@ -2206,6 +2210,22 @@ buttons:
       también aceptan <code class="inline">texture-value</code>/<code class="inline">head</code> para mostrarse como
       cabezas <span class="pill pill-ver">1.4.3</span>, y el título y la preview aceptan placeholders
       (<a href="#placeholders" class="inline-link">ver placeholders</a>).</p>
+
+      <div class="callout note" id="preview-fiel">
+        <b>🧾 Corregido en 1.4.3 (bug #11): la preview se ve igual que en la tienda.</b>
+        <p style="margin:8px 0 0;">Antes, al darle click a un item con cabeza Base64 o con textura custom, la preview del menú de
+        confirmación mostraba solo el material de respaldo y perdía la textura. Ahora la preview se construye con el
+        <b>mismo motor visual que la tienda</b> y detecta automáticamente qué es:</p>
+        <ul style="margin:8px 0 0 18px;">
+          <li><b>Cabeza</b> con <code class="inline">texture-value</code> (Value Base64 de minecraft-heads.com o <code class="inline">%player_name%</code>),
+          <code class="inline">head: self</code> o <code class="inline">texture-url</code> → se muestra la cabeza con su textura tal cual.</li>
+          <li><b>Item custom</b> (<code class="inline">custom-item</code> con resource-pack de <b>ItemsAdder, Nexo u Oraxen</b>, o definición
+          propia con textura) → se muestra con su modelo real; si el plugin custom no está instalado, cae al material de respaldo sin romper nada.</li>
+          <li><b>Item normal</b> → se muestra su material.</li>
+        </ul>
+        <p style="margin:8px 0 0;">La misma corrección aplica a la <b>animación de compra</b>, que ahora vuela con el item real.
+        Verificado con la suite <b>PV</b> sobre Paper 1.21.4 real (cabezas Base64 con perfil aplicado, items custom con PDC y respaldo graceful).</p>
+      </div>
     </section>
 
     <!-- ======================= TIENDAS FUNDAMENTOS ======================= -->
