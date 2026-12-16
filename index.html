@@ -1015,6 +1015,7 @@
       <h4>Herramienta</h4>
       <ul>
         <li><a href="#constructor">🛠️ Constructor de tienda</a></li>
+        <li><a href="#vista-ingame">🎮 Vista en el juego</a></li>
       </ul>
     </div>
     <div class="sidebar-group">
@@ -1033,6 +1034,8 @@
         <li><a href="#tiendas">Fundamentos de shops/*.yml</a></li>
         <li><a href="#paginas">🧭 Páginas de tienda</a></li>
         <li><a href="#cabezas">👤 Cabezas de jugador</a></li>
+        <li><a href="#acciones">🖱️ Acciones al click y botones</a></li>
+        <li><a href="#placeholders">🔤 Placeholders</a></li>
         <li><a href="#items-normales">Items normales</a></li>
         <li><a href="#items-comando">Items de comando</a></li>
         <li><a href="#custom-item">Items personalizados</a></li>
@@ -1105,7 +1108,7 @@
         <span class="badge"><b>Paper/Spigot</b> — 1.21.x</span>
         <span class="badge"><b>MimiVouchers</b> — vouchers</span>
         <span class="badge"><b>ItemsAdder / Nexo / Oraxen</b> — items de resource pack</span>
-        <span class="badge"><b>1.4.3</b> — páginas, cabezas de jugador e idiomas</span>
+        <span class="badge"><b>1.4.3</b> — acciones al click, botones, placeholders y páginas</span>
       </div>
     </section>
 
@@ -1158,8 +1161,9 @@
     <section class="doc" id="novedades">
       <p class="kicker">Empezar</p>
       <h2>Novedades de la 1.4.3 <span class="pill pill-ver">nuevo</span></h2>
-      <p class="intro">Lo que trae la 1.4.3 (tiendas multipagina y cabezas de jugador) y las correcciones 1.4.2 de
-      archivos e idiomas, con enlace a la sección que lo explica a fondo. Más abajo siguen las novedades de versiones anteriores.</p>
+      <p class="intro">Lo que trae la 1.4.3 (acciones al click, botones personalizados, placeholders, tiendas multipagina y
+      cabezas de jugador) y las correcciones 1.4.2 de archivos e idiomas, con enlace a la sección que lo explica a fondo.
+      Más abajo siguen las novedades de versiones anteriores.</p>
       <div class="grid-2">
         <div class="card glow reveal-pop"><b>🧭 Tiendas multipagina</b> <span class="pill pill-ver">1.4.3</span>
           <p class="muted" style="margin:8px 0 0;">Con <code class="inline">pages: N</code> la tienda tiene las páginas que quieras, cada item elige la suya con <code class="inline">page</code> y el botón de siguiente/anterior va donde vos decidas. <a href="#paginas" class="inline-link">Ver páginas →</a></p></div>
@@ -1167,6 +1171,26 @@
           <p class="muted" style="margin:8px 0 0;"><code class="inline">texture-value: '%player_name%'</code> o <code class="inline">head: self</code> muestran la cabeza de quien abre la tienda, en items, menús y botones. <a href="#cabezas" class="inline-link">Ver cabezas →</a></p></div>
         <div class="card glow reveal-pop"><b>🔙 Botón de volver con cabeza</b> <span class="pill pill-ver">1.4.3</span>
           <p class="muted" style="margin:8px 0 0;">Arreglado el bug de siempre: el <code class="inline">back-button</code> ahora sí acepta el Value Base64 de minecraft-heads.com. <a href="#cabezas" class="inline-link">Ver cómo →</a></p></div>
+        <div class="card glow reveal-pop"><b>🖱️ Acciones al hacer click</b> <span class="pill pill-ver">1.4.3</span>
+          <p class="muted" style="margin:8px 0 0;">Comandos de consola al click, <code class="inline">action: close</code> para cerrar el menú y
+          <code class="inline">action: open-shop</code> para abrir otra tienda, en el menú principal y en las tiendas. <a href="#acciones" class="inline-link">Ver acciones →</a></p></div>
+        <div class="card glow reveal-pop"><b>⚙️ Motor compatible con DeluxeMenus</b> <span class="pill pill-ver">1.4.3</span>
+          <p class="muted" style="margin:8px 0 0;">Lista <code class="inline">actions:</code> con las <b>25 acciones oficiales</b> de DeluxeMenus
+          (<code class="inline">[console]</code>, <code class="inline">[message]</code>, <code class="inline">[openguimenu]</code>,
+          <code class="inline">[sound]</code>, <code class="inline">[givemoney]</code>, <code class="inline">[meta]</code>…),
+          alias legacy y tags <code class="inline">&lt;delay&gt;</code>/<code class="inline">&lt;chance&gt;</code>, en <b>todos</b> los menús y tiendas.
+          Todo opcional: se desactiva no escribiéndola. <a href="#acciones" class="inline-link">Ver el motor →</a></p></div>
+        <div class="card glow reveal-pop"><b>🔘 Botones personalizados</b> <span class="pill pill-ver">1.4.3</span>
+          <p class="muted" style="margin:8px 0 0;">Sección nueva <code class="inline">buttons:</code> en cada tienda: iconos (cabezas, lore, glow) con acciones al click,
+          y <code class="inline">console-commands</code> también en los items. <a href="#acciones" class="inline-link">Ver botones →</a></p></div>
+        <div class="card glow reveal-pop"><b>✅ Cerrar al confirmar</b> <span class="pill pill-ver">1.4.3</span>
+          <p class="muted" style="margin:8px 0 0;">Al confirmar una compra o venta el menú se cierra solo, sin volver a abrir la tienda.
+          <a href="#acciones" class="inline-link">Ver cómo →</a></p></div>
+        <div class="card glow reveal-pop"><b>🔤 Placeholders completos</b> <span class="pill pill-ver">1.4.3</span>
+          <p class="muted" style="margin:8px 0 0;">Todos los de <b>PlaceholderAPI</b> (cualquier expansión) más el catálogo interno de NShop:
+          jugador, servidor, saldo, <code class="inline">%nshop_meta_&lt;clave&gt;%</code> y contexto
+          <code class="inline">%page%</code>/<code class="inline">%pages%</code>/<code class="inline">%shop%</code>.
+          <a href="#placeholders" class="inline-link">Ver placeholders →</a></p></div>
         <div class="card reveal-pop"><b>📁 Arranque con todo generado</b> <span class="pill pill-new">1.4.2</span>
           <p class="muted" style="margin:8px 0 0;">Al arrancar con la key, la raíz queda como siempre la conociste: <code class="inline">config.yml</code>, <code class="inline">messages.yml</code>, <code class="inline">menus/</code> y <code class="inline">shops/</code> en inglés. <a href="#estructura" class="inline-link">Ver estructura →</a></p></div>
         <div class="card reveal-pop"><b>🌍 Sistema de idiomas corregido</b> <span class="pill pill-new">1.4.2</span>
@@ -1221,7 +1245,8 @@
       <p class="kicker">Empezar</p>
       <h2>Instalación y requisitos</h2>
       <p class="intro">NShop necesita un solo plugin externo para funcionar: NBank, que actúa como su "banco de
-      economías". PlaceholderAPI es opcional y solo se usa si querés exponer placeholders de NShop en otros plugins.</p>
+      economías". PlaceholderAPI es opcional: si está instalado, NShop resuelve sus placeholders en títulos,
+      nombres, lore y comandos <a href="#placeholders" class="inline-link">(ver placeholders)</a>.</p>
 
       <ol class="steps">
         <li>
@@ -1424,6 +1449,9 @@ update-check: true</code></pre>
             <label class="field">Filas (rows)
               <input type="number" id="b-rows" min="1" max="6" value="4">
             </label>
+            <label class="field">Páginas (pages)
+              <input type="number" id="b-pages" min="1" max="27" value="1">
+            </label>
             <label class="field">Economía por defecto
               <input type="text" id="b-economy" value="money" spellcheck="false">
             </label>
@@ -1482,6 +1510,320 @@ update-check: true</code></pre>
             <button class="btn" id="downloadPreviewBtn" type="button">Descargar .yml</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ======================= VISTA EN EL JUEGO (1.4.3) ======================= -->
+    <style>
+      .mc-wrap { display: flex; flex-direction: column; gap: 18px; margin-top: 18px; }
+      .mc-figure { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .mc-cap { font-size: 13px; color: var(--muted, #9aa3b2); text-align: center; }
+      .mc-cap code { background: rgba(127,127,127,.14); padding: 1px 6px; border-radius: 5px; }
+      .mc-gui {
+        --slot: 40px;
+        background: #c6c6c6;
+        border: 2px solid #000;
+        box-shadow: inset 3px 3px 0 #ffffff, inset -3px -3px 0 #555555, 0 14px 40px rgba(0,0,0,.45);
+        border-radius: 3px;
+        padding: 10px 12px 12px;
+        width: max-content;
+        max-width: 100%;
+        image-rendering: pixelated;
+        user-select: none;
+      }
+      .mc-gui .mc-title {
+        font-family: 'Press Start 2P', ui-monospace, monospace;
+        font-size: 11px; letter-spacing: .5px;
+        color: #3f3f3f; margin: 2px 2px 8px; font-weight: 700;
+        text-shadow: none;
+      }
+      .mc-grid { display: grid; grid-template-columns: repeat(9, var(--slot)); gap: 2px; }
+      .mc-slot {
+        width: var(--slot); height: var(--slot);
+        background: #8b8b8b;
+        border-top: 2px solid #373737; border-left: 2px solid #373737;
+        border-bottom: 2px solid #ffffff; border-right: 2px solid #ffffff;
+        position: relative;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .mc-item {
+        width: calc(var(--slot) - 10px); height: calc(var(--slot) - 10px);
+        border-radius: 2px; position: relative; cursor: pointer;
+        image-rendering: pixelated;
+      }
+      .mc-item .count {
+        position: absolute; right: 0; bottom: -2px;
+        font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700;
+        color: #fff; text-shadow: 1px 1px 0 #3f3f3f;
+      }
+      /* ---- iconos (aproximaciones CSS de las texturas) ---- */
+      .i-grass { background: linear-gradient(#5d923a 0 34%, #6ca93f 34% 36%, #79553a 36% 100%); }
+      .i-grass::after { content: ''; position: absolute; inset: 36% 0 0; background: repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 4px, transparent 4px 9px); }
+      .i-beef { background: radial-gradient(ellipse at 45% 45%, #b06a45 0 45%, #8f4a2c 60%, #6e3a22 100%); }
+      .i-totem { background: linear-gradient(#d8b13a 0 18%, #4caf50 18% 40%, #d8b13a 40% 58%, #4caf50 58% 78%, #d8b13a 78% 100%); }
+      .i-hopper { background: linear-gradient(#4a4a4a 0 30%, #6b6b6b 30% 55%, #3d3d3d 55% 100%); }
+      .i-stone { background: linear-gradient(135deg, #909090, #7c7c7c); }
+      .i-stone::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 3px, transparent 3px 8px); }
+      .i-cobble { background: radial-gradient(circle at 30% 30%, #a0a0a0 0 22%, transparent 23%), radial-gradient(circle at 70% 55%, #8e8e8e 0 26%, transparent 27%), radial-gradient(circle at 45% 80%, #999 0 20%, transparent 21%), #7d7d7d; }
+      .i-oak { background: repeating-linear-gradient(90deg, #6b5233 0 8px, #7a5f3d 8px 16px); }
+      .i-glass { background: linear-gradient(135deg, rgba(200,230,240,.85), rgba(160,200,220,.85)); box-shadow: inset 0 0 0 2px rgba(255,255,255,.5); }
+      .i-sand { background: linear-gradient(135deg, #dccf95, #cdbd82); }
+      .i-obsidian { background: linear-gradient(135deg, #241833, #12091d); box-shadow: inset 0 0 6px rgba(90,40,160,.5); }
+      .i-nether { background: radial-gradient(circle at 40% 40%, #8a2f1f 0 40%, #5e1c12 75%, #481409 100%); }
+      .i-deepslate { background: linear-gradient(135deg, #52525a, #3f3f46); }
+      .i-granite { background: radial-gradient(circle at 30% 35%, #b98a76 0 18%, transparent 19%), radial-gradient(circle at 65% 60%, #a97764 0 22%, transparent 23%), #96705f; }
+      .i-arrow { background: linear-gradient(#bcbcbc, #a5a5a5); clip-path: polygon(0 42%, 58% 42%, 58% 22%, 100% 50%, 58% 78%, 58% 58%, 0 58%); }
+      .i-sarrow { background: linear-gradient(#f4e08c, #d8b13a); clip-path: polygon(0 42%, 58% 42%, 58% 22%, 100% 50%, 58% 78%, 58% 58%, 0 58%); }
+      .i-pane-gray { background: linear-gradient(135deg, #9d9d9d, #8a8a8a); box-shadow: inset 0 0 0 2px #767676; }
+      .i-pane-black { background: linear-gradient(135deg, #232323, #191919); box-shadow: inset 0 0 0 2px #101010; }
+      .i-pane-lime { background: linear-gradient(135deg, #8fd45f, #6fb43d); box-shadow: inset 0 0 0 2px #54922a; }
+      .i-pane-red { background: linear-gradient(135deg, #d66a5c, #b8463a); box-shadow: inset 0 0 0 2px #94352b; }
+      .i-dye-green { background: radial-gradient(circle at 40% 35%, #8fe06a 0 45%, #5cae3a 75%, #4a9130 100%); border-radius: 45% 55% 50% 50%; }
+      .i-dye-red { background: radial-gradient(circle at 40% 35%, #ef8071 0 45%, #cc4a3c 75%, #a8382c 100%); border-radius: 45% 55% 50% 50%; }
+      .i-gold { background: linear-gradient(135deg, #f2d048, #d4a017); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+      .i-paper { background: linear-gradient(#f4f1e4 0 100%); box-shadow: inset 0 0 0 2px #d9d4bc; }
+      .i-head { background: radial-gradient(circle at 35% 38%, #e0b48c 0 30%, #b98a5e 70%, #8d6544 100%); border-radius: 4px; }
+      .i-head::after { content: ''; position: absolute; left: 22%; top: 38%; width: 14%; height: 14%; background: #3d2c1e; box-shadow: calc(var(--slot) * .28) 0 0 #3d2c1e; }
+      .i-nstar { background: radial-gradient(circle at 50% 50%, #f7e9a8 0 25%, #d8b13a 60%, #8a6d1f 100%); clip-path: polygon(50% 0, 62% 36%, 98% 36%, 68% 58%, 79% 92%, 50% 70%, 21% 92%, 32% 58%, 2% 36%, 38% 36%); }
+      .i-chest { background: linear-gradient(#a06b3f 0 38%, #8a5a32 38% 100%); box-shadow: inset 0 0 0 2px #5e3d20, inset 0 -6px 0 rgba(0,0,0,.15); }
+      .i-barrier { background: repeating-linear-gradient(45deg, #c33 0 6px, #a22 6px 12px); }
+      /* ---- tooltip estilo Minecraft ---- */
+      .mc-slot .mc-tip {
+        display: none;
+        position: absolute; bottom: calc(100% + 8px); left: 50%;
+        transform: translateX(-50%);
+        min-width: 150px; max-width: 260px;
+        background: rgba(16, 0, 16, .95);
+        border: 2px solid #2a0a5e;
+        outline: 1px solid rgba(80, 0, 255, .35);
+        padding: 6px 8px;
+        z-index: 30;
+        font-family: ui-monospace, monospace;
+        font-size: 12px; line-height: 1.45;
+        white-space: pre-line;
+        pointer-events: none;
+      }
+      .mc-slot:hover .mc-tip { display: block; }
+      .mc-tip b { display: block; color: #fff; font-weight: 700; text-shadow: 1px 1px 0 rgba(0,0,0,.6); }
+      .mc-tip span { display: block; color: #a8a8a8; }
+      .mc-tip .t-gold { color: #fcfc54; }
+      .mc-tip .t-aqua { color: #55ffff; }
+      .mc-tip .t-green { color: #55ff55; }
+      .mc-tip .t-red { color: #ff5555; }
+      .mc-tip .t-yellow { color: #ffff55; }
+      @media (max-width: 560px) {
+        .mc-gui { --slot: 30px; padding: 8px; }
+        .mc-gui .mc-title { font-size: 9px; }
+        .mc-grid { gap: 1px; }
+      }
+    </style>
+    <section class="doc" id="vista-ingame">
+      <p class="kicker">Herramienta</p>
+      <h2>Cómo se ven dentro del juego <span class="pill pill-ver">1.4.3</span></h2>
+      <p class="intro">Réplicas fieles de las pantallas de NShop tal cual aparecen en Minecraft 1.21.4 con la
+      configuración por defecto (idioma <code class="inline">en_US</code>): pasá el mouse (o tocá) cada icono para ver
+      su <b>tooltip</b> con nombre y lore, igual que dentro del juego. Los textos salen de
+      <code class="inline">lang/&lt;idioma&gt;/</code>, así que con tu idioma se ven traducidos.</p>
+
+      <div class="mc-wrap">
+
+        <div class="mc-figure">
+          <div class="mc-gui">
+            <div class="mc-title">NShop - Main Menu</div>
+            <div class="mc-grid">
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-grass"><div class="mc-tip"><b class="t-green">Blocks</b><span>Buy and sell basic</span><span>building blocks.</span><span>&nbsp;</span><span class="t-yellow">Click to open</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-beef"><div class="mc-tip"><b class="t-gold">Food</b><span>Food and supplies</span><span>to survive.</span><span>&nbsp;</span><span class="t-yellow">Click to open</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-totem"><div class="mc-tip"><b class="t-light" style="color:#f5b8ff;">Gear</b><span>Useful combat and</span><span>exploration items.</span><span>&nbsp;</span><span class="t-yellow">Click to open</span><span>&nbsp;</span><span>Economy: <span style="color:#fff;">Tokens</span></span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-hopper"><div class="mc-tip"><b class="t-aqua">Sell what I hold in my hand</b><span>Click to sell the item</span><span>you are holding.</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+            </div>
+          </div>
+          <div class="mc-cap">Menú principal — <code>menus/main-menu.yml</code> (3 filas, relleno de cristal y las 4 categorías por defecto). Cada categoría abre su tienda, y admite <code>actions:</code> al click.</div>
+        </div>
+
+        <div class="mc-figure">
+          <div class="mc-gui">
+            <div class="mc-title">Shop - Blocks</div>
+            <div class="mc-grid">
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-stone"><div class="count">64</div><div class="mc-tip"><b>Stone</b><span>Buy price: <span class="t-green">$5</span></span><span>Sell price: <span class="t-red">$2</span></span><span>&nbsp;</span><span class="t-green">Left click: buy 64x</span><span class="t-red">Right click: sell 64x</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-cobble"><div class="count">64</div><div class="mc-tip"><b style="color:#d8d8d8;">Cobblestone</b><span>Buy price: <span class="t-green">$3</span></span><span>Sell price: <span class="t-red">$1</span></span><span>&nbsp;</span><span class="t-green">Left click: buy 64x</span><span class="t-red">Right click: sell 64x</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-oak"><div class="count">64</div><div class="mc-tip"><b class="t-gold">Oak Log</b><span>Buy price: <span class="t-green">$8</span></span><span>Sell price: <span class="t-red">$3</span></span><span>&nbsp;</span><span class="t-green">Left click: buy 64x</span><span class="t-red">Right click: sell 64x</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-glass"><div class="count">64</div><div class="mc-tip"><b class="t-aqua">Glass</b><span>Buy price: <span class="t-green">$10</span></span><span>Sell price: <span class="t-red">$4</span></span><span>&nbsp;</span><span class="t-green">Left click: buy 64x</span><span class="t-red">Right click: sell 64x</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-sand"><div class="count">64</div><div class="mc-tip"><b class="t-yellow">Sand</b><span>Buy price: <span class="t-green">$4</span></span><span>Sell price: <span class="t-red">$1</span></span><span>&nbsp;</span><span class="t-green">Left click: buy 64x</span><span class="t-red">Right click: sell 64x</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-obsidian"><div class="count">8</div><div class="mc-tip"><b style="color:#c7a6ff;">Obsidian</b><span>Buy price: <span class="t-green">$100</span></span><span>Sell price: <span class="t-red">$40</span></span><span>&nbsp;</span><span class="t-green">Left click: buy 8x</span><span class="t-red">Right click: sell 8x</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-nether"><div class="count">64</div><div class="mc-tip"><b class="t-red">Netherrack</b><span>Can only be sold.</span><span>Sell price: <span class="t-red">$1</span></span><span>&nbsp;</span><span class="t-green">Left click: buy 64x</span><span class="t-red">Right click: sell 64x</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-arrow"><div class="mc-tip"><b class="t-yellow">← Back to menu</b></div></div></div>
+            </div>
+          </div>
+          <div class="mc-cap">Tienda de bloques, página 1 — <code>shops/blocks.yml</code> (4 filas, relleno negro, items con precios en el lore y botón de volver; con cabezas Base64 o <code>%player_name%</code> si los configurás).</div>
+        </div>
+
+        <div class="mc-figure">
+          <div class="mc-gui">
+            <div class="mc-title">Shop - Blocks (2/2)</div>
+            <div class="mc-grid">
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-deepslate"><div class="count">64</div><div class="mc-tip"><b style="color:#c9c9d4;">Deepslate</b><span>Buy price: <span class="t-green">$7</span></span><span>Sell price: <span class="t-red">$2</span></span><span>&nbsp;</span><span class="t-green">Left click: buy 64x</span><span class="t-red">Right click: sell 64x</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-granite"><div class="count">64</div><div class="mc-tip"><b style="color:#e0b0a0;">Granite</b><span>Buy price: <span class="t-green">$6</span></span><span>Sell price: <span class="t-red">$2</span></span><span>&nbsp;</span><span class="t-green">Left click: buy 64x</span><span class="t-red">Right click: sell 64x</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-arrow"><div class="mc-tip"><b class="t-yellow">← Previous page</b><span>Vuelve a la página 1</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-black"></div></div>
+              <div class="mc-slot"><div class="mc-item i-arrow"><div class="mc-tip"><b class="t-yellow">← Back to menu</b></div></div></div>
+            </div>
+          </div>
+          <div class="mc-cap">La misma tienda con <code>pages: 2</code> — los items con <code>page: 2</code> aparecen acá, el botón <b>anterior</b> aparece solo porque existe la página 1 y el título muestra <code>%page%/%pages%</code>. Con <code>buttons:</code> podés añadir iconos propios con <code>actions:</code> (cerrar, abrir otra tienda, sonidos, [meta]…).</div>
+        </div>
+
+        <div class="mc-figure">
+          <div class="mc-gui">
+            <div class="mc-title">Buy - Stone</div>
+            <div class="mc-grid">
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-red"><div class="mc-tip"><b class="t-red">-1</b></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-red"><div class="mc-tip"><b class="t-red">-10</b></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-red"><div class="mc-tip"><b class="t-red">-64 (stack)</b></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-stone"><div class="count">64</div><div class="mc-tip"><b>Stone</b><span>&nbsp;</span><span>Amount: <span style="color:#fff;">64</span></span><span>Total price: <span style="color:#fff;">$320</span> (Money)</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-lime"><div class="mc-tip"><b class="t-green">+1</b></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-lime"><div class="mc-tip"><b class="t-green">+10</b></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-lime"><div class="mc-tip"><b class="t-green">+64 (stack)</b></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-arrow"><div class="mc-tip"><b class="t-yellow">← Back</b><span>Return to the shop</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-dye-red"><div class="mc-tip"><b class="t-red">✘ Cancel</b><span>Click to go back</span><span>to the shop.</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-dye-green"><div class="mc-tip"><b class="t-green">✔ Confirm</b><span>Click to complete</span><span>the operation.</span></div></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+              <div class="mc-slot"><div class="mc-item i-pane-gray"></div></div>
+            </div>
+          </div>
+          <div class="mc-cap">Menú de confirmación — <code>menus/confirm-menu.yml</code>: preview con <code>%amount%</code>/<code>%price%</code>, botones de cantidad y confirmar/cancelar. Al <b>confirmar</b>, la compra se ejecuta y <b>el menú se cierra</b> (1.4.3); los botones genéricos también admiten <code>actions:</code>.</div>
+        </div>
+
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><b>Todo viene del YAML</b>
+          <p class="muted" style="margin:8px 0 0;">Cada pantalla de arriba es exactamente el resultado de los archivos por defecto:
+          <code class="inline">menus/main-menu.yml</code>, <code class="inline">shops/blocks.yml</code> y
+          <code class="inline">menus/confirm-menu.yml</code>. Cambiás el YAML y el menú cambia igual.</p></div>
+        <div class="card"><b>Placeholders y acciones en vivo</b>
+          <p class="muted" style="margin:8px 0 0;">Los tooltips muestran los placeholders ya resueltos
+          (<code class="inline">%buy-price%</code>, <code class="inline">%amount%</code>, <code class="inline">%page%/%pages%</code>);
+          dentro del juego se resuelven por jugador, y cada icono puede ejecutar sus
+          <a href="#acciones" class="inline-link">acciones DeluxeMenus</a> al click.</p></div>
       </div>
     </section>
 
@@ -1858,10 +2200,12 @@ buttons:
       </div>
       <p>Cada botón de <code class="inline">add-*</code>/<code class="inline">remove-*</code> suma o resta
       <code class="inline">amount-delta</code> a la cantidad seleccionada. <code class="inline">confirm</code>
-      ejecuta la compra/venta con la cantidad actual; <code class="inline">cancel</code>/<code class="inline">back</code>
+      ejecuta la compra/venta con la cantidad actual y <b>cierra el menú</b> <span class="pill pill-ver">1.4.3</span>
+      (ya no vuelve a abrir la tienda); <code class="inline">cancel</code>/<code class="inline">back</code>
       vuelven a la tienda sin hacer nada — y desde la 1.4.3, a la <b>misma página</b> donde estabas. Los botones
       también aceptan <code class="inline">texture-value</code>/<code class="inline">head</code> para mostrarse como
-      cabezas <span class="pill pill-ver">1.4.3</span>.</p>
+      cabezas <span class="pill pill-ver">1.4.3</span>, y el título y la preview aceptan placeholders
+      (<a href="#placeholders" class="inline-link">ver placeholders</a>).</p>
     </section>
 
     <!-- ======================= TIENDAS FUNDAMENTOS ======================= -->
@@ -1981,8 +2325,8 @@ items:
           <p class="muted" style="margin:8px 0 0;">Dos items pueden usar el MISMO slot en páginas distintas: el validador compara página+slot, no solo slot.</p></div>
         <div class="card"><b>El botón de volver está en todas las páginas</b>
           <p class="muted" style="margin:8px 0 0;">El <code class="inline">back-button</code> se pinta en todas las páginas; los de página solo cuando existe la página destino. Si un item ocupa ese slot en la última página, el item sigue siendo clickable.</p></div>
-        <div class="card"><b>La confirmación recuerda la página</b>
-          <p class="muted" style="margin:8px 0 0;">Al confirmar una compra/venta o cancelar, volvés a la misma página de la tienda donde estabas.</p></div>
+        <div class="card"><b>Cancelar vuelve a tu página; confirmar cierra</b>
+          <p class="muted" style="margin:8px 0 0;">Con <code class="inline">cancel</code>/<code class="inline">back</code> volvés a la misma página de la tienda donde estabas; al <b>confirmar</b> la compra el menú se cierra. <a href="#acciones" class="inline-link">Ver acciones →</a></p></div>
         <div class="card"><b>Slot fuera de rango = error exacto</b>
           <p class="muted" style="margin:8px 0 0;">Si <code class="inline">next-page-button.slot</code> queda fuera del inventario, la validación lo rechaza con el error exacto (ej. "fuera de rango [0, 35]") y el plugin no arranca con config rota.</p></div>
       </div>
@@ -2055,6 +2399,341 @@ items:
         <strong>En los items normales sigue siendo solo el ícono</strong>
         Igual que antes: en un item normal, la textura define cómo se ve el botón en la tienda. Para vender una cabeza
         con textura al jugador, usá <a href="#custom-item" class="inline-link">custom-item</a>.
+      </div>
+    </section>
+
+    <!-- ======================= ACCIONES AL CLICK (1.4.3) ======================= -->
+    <section class="doc" id="acciones">
+      <p class="kicker">Tiendas</p>
+      <h2>Acciones al click y botones <span class="pill pill-ver">1.4.3</span></h2>
+      <p class="intro">En el <a href="#main-menu" class="inline-link">menú principal</a> y en las tiendas, cualquier icono puede
+      ejecutar <b>comandos de consola al hacer click</b>, cerrar el menú o abrir <b>otra tienda</b> (sub-menús). Las tiendas
+      además tienen una sección nueva <code class="inline">buttons:</code> para iconos personalizados, los items aceptan
+      <code class="inline">console-commands</code>, y al <b>confirmar</b> una compra o venta el menú se cierra solo.</p>
+
+      <h3 class="sub">Motor compatible con DeluxeMenus: la lista <code>actions:</code> <span class="pill pill-ver">1.4.3</span></h3>
+      <p>Además de las claves de la tabla de abajo, <b>cualquier</b> icono de NShop — categorías del
+      <a href="#main-menu" class="inline-link">menú principal</a>, items de tienda,
+      <code class="inline">buttons:</code> y hasta botones genéricos del
+      <a href="#confirm-menu" class="inline-link">menú de confirmación</a> — acepta una lista
+      <code class="inline">actions:</code> con la <b>sintaxis de acciones de DeluxeMenus</b>: las 25 acciones oficiales,
+      los alias clásicos y los tags <code class="inline">&lt;delay&gt;</code> y <code class="inline">&lt;chance&gt;</code>.
+      <b>Todo es opcional y desactivable</b>: una acción se desactiva simplemente <b>no escribiéndola</b> en el YAML, y un icono
+      sin <code class="inline">actions:</code>, sin <code class="inline">console-commands</code> y sin <code class="inline">action:</code>
+      es puramente decorativo.</p>
+
+      <table class="kv-table">
+        <tr><th>Acción</th><th>Argumento</th><th>Qué hace</th></tr>
+        <tr><td><code class="field">[player]</code></td><td>comando</td><td>Ejecuta el comando <b>como el jugador</b>.</td></tr>
+        <tr><td><code class="field">[console]</code></td><td>comando</td><td>Ejecuta el comando desde la <b>consola</b>.</td></tr>
+        <tr><td><code class="field">[commandevent]</code></td><td>comando</td><td>Alias oficial de <code class="inline">[player]</code>.</td></tr>
+        <tr><td><code class="field">[op]</code> / <code class="field">[opcommand]</code></td><td>comando</td><td>Ejecuta el comando como OP (solo durante el comando).</td></tr>
+        <tr><td><code class="field">[message]</code> / <code class="field">[msg]</code></td><td>texto</td><td>Mensaje al jugador con colores <code class="inline">&amp;</code> y placeholders.</td></tr>
+        <tr><td><code class="field">[broadcast]</code></td><td>texto</td><td>Mensaje a todo el servidor.</td></tr>
+        <tr><td><code class="field">[minimessage]</code></td><td>texto</td><td>Mensaje con formato MiniMessage (<code class="inline">&lt;green&gt;Hola</code>).</td></tr>
+        <tr><td><code class="field">[minibroadcast]</code></td><td>texto</td><td>MiniMessage a todo el servidor.</td></tr>
+        <tr><td><code class="field">[json]</code></td><td>JSON</td><td>Mensaje JSON al jugador.</td></tr>
+        <tr><td><code class="field">[jsonbroadcast]</code></td><td>JSON</td><td>Mensaje JSON a todos.</td></tr>
+        <tr><td><code class="field">[placeholder]</code></td><td>placeholders</td><td>Solo parsea placeholders (sin salida), igual que en DeluxeMenus.</td></tr>
+        <tr><td><code class="field">[openguimenu]</code></td><td>id</td><td>Abre <b>otra tienda</b>; con <code class="inline">main-menu</code> vuelve al menú principal. (alias: <code class="inline">[openmenu]</code>, <code class="inline">[menu]</code>)</td></tr>
+        <tr><td><code class="field">[close]</code></td><td>—</td><td><b>Cierra el menú</b>. (alias: <code class="inline">[closegui]</code>, <code class="inline">[closemenu]</code>)</td></tr>
+        <tr><td><code class="field">[refresh]</code></td><td>—</td><td>Re-renderiza la vista actual (misma tienda y misma página).</td></tr>
+        <tr><td><code class="field">[update]</code></td><td>slot o id</td><td>Re-renderiza un solo slot (por número o por id de item).</td></tr>
+        <tr><td><code class="field">[swapitem]</code></td><td>slot1;slot2</td><td>Intercambia dos slots de la vista abierta.</td></tr>
+        <tr><td><code class="field">[connect]</code></td><td>servidor</td><td>Envía al jugador a ese servidor de BungeeCord/Velocity. (alias: <code class="inline">[server]</code>)</td></tr>
+        <tr><td><code class="field">[chat]</code></td><td>texto</td><td>El jugador escribe ese mensaje en el chat.</td></tr>
+        <tr><td><code class="field">[sound]</code></td><td>nombre volumen pitch</td><td>Sonido al jugador (también <code class="inline">nombre;volumen;pitch</code>). (alias: <code class="inline">[playsound]</code>)</td></tr>
+        <tr><td><code class="field">[broadcastsound]</code></td><td>nombre volumen pitch</td><td>Sonido a todo el servidor.</td></tr>
+        <tr><td><code class="field">[broadcastsoundworld]</code></td><td>nombre volumen pitch</td><td>Sonido a todos los del mundo.</td></tr>
+        <tr><td><code class="field">[givemoney]</code></td><td>cantidad</td><td>Da dinero de la economía por defecto (Vault vía NBank). (alias: <code class="inline">[moneygive]</code>)</td></tr>
+        <tr><td><code class="field">[takemoney]</code></td><td>cantidad</td><td>Quita dinero. (alias: <code class="inline">[moneytake]</code>)</td></tr>
+        <tr><td><code class="field">[giveexp]</code></td><td>10 o 2L</td><td>Da XP en puntos, o en <b>niveles</b> con el sufijo <code class="inline">L</code>.</td></tr>
+        <tr><td><code class="field">[takeexp]</code></td><td>10 o 1L</td><td>Quita XP (puntos o niveles).</td></tr>
+        <tr><td><code class="field">[givepermission]</code></td><td>nodo</td><td>Da un permiso (durante la sesión). (alias: <code class="inline">[permgive]</code>)</td></tr>
+        <tr><td><code class="field">[takepermission]</code></td><td>nodo</td><td>Quita un permiso dado por NShop. (alias: <code class="inline">[permtake]</code>)</td></tr>
+        <tr><td><code class="field">[meta]</code></td><td>op clave tipo valor</td><td>Variable por jugador persistente: <code class="inline">set/remove/add/subtract/switch</code> con tipos <code class="inline">STRING, BOOLEAN, INTEGER, DOUBLE, LONG</code>. Se guarda en <code class="inline">plugins/NShop/data/meta/&lt;uuid&gt;.yml</code> y se lee con <code class="inline">%nshop_meta_&lt;clave&gt;%</code>.</td></tr>
+      </table>
+
+      <h3 class="sub">Tags de acción: <code>&lt;delay&gt;</code> y <code>&lt;chance&gt;</code></h3>
+      <p>Cada acción de la lista puede llevar los tags de DeluxeMenus: <code class="inline">&lt;delay=TICKS&gt;</code>
+      (la ejecuta más tarde, 20 ticks = 1 segundo) y <code class="inline">&lt;chance=0-100&gt;</code>
+      (solo la ejecuta ese porcentaje de las veces).</p>
+      <div class="code-block">
+        <div class="bar"><span>ejemplo — tags en cualquier acción</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">actions:
+  - '[message] &6¡Bonus por comprar!<delay=40>'
+  - '[console] crate give %player_name% daily 1 <chance=25>'
+  - '[sound] UI_BUTTON_CLICK 1 1.2'
+  - '[broadcast] &b%player_name% abrió la tienda <delay=20><chance=10>'</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="bar"><span>shops/mi-tienda.yml — botón e item con la lista actions:</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">buttons:
+  diario:                        # icono + acciones estilo DeluxeMenus
+    slot: 2
+    material: PAPER
+    displayname: '&e&lRecompensa diaria'
+    actions:
+      - '[console] crate give %player_name% daily 1'
+      - '[message] &a¡Recompensa entregada!'
+      - '[sound] ENTITY_PLAYER_LEVELUP 1 1.5'
+      - '[meta] set diarias INTEGER 1'      # suma 1 a la meta "diarias"
+
+  hub:                           # selector de servidor
+    slot: 3
+    material: NETHER_STAR
+    displayname: '&b&lIr al Hub'
+    actions:
+      - '[connect] hub'
+
+items:
+  kit_vip:                       # item con precio + acciones antes de comprar
+    material: CHEST
+    displayname: '&e&lKit VIP'
+    slot: 10
+    buy-price: 500
+    actions:
+      - '[givepermission] vip.kit'
+      - '[console] kit give %player_name% vip'
+      - '[refresh]'              # re-renderiza la vista
+
+  salir:                         # item decorativo que solo cierra
+    material: BARRIER
+    slot: 49
+    actions:
+      - '[close]'</code></pre>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><b>Orden de ejecución</b>
+          <p class="muted" style="margin:8px 0 0;">Primero <code class="inline">console-commands</code>/<code class="inline">player-commands</code>,
+          luego la lista <code class="inline">actions:</code> en orden, y al final la acción integrada
+          (<code class="inline">action:</code>/<code class="inline">shop-id</code>/comprar-vender). Si una acción
+          <b>cierra el menú</b> o <b>abre otro</b>, el resto del flujo se detiene (no se reabre la tienda ni se compra).</p></div>
+        <div class="card"><b>Contexto de tienda</b>
+          <p class="muted" style="margin:8px 0 0;">Dentro de una tienda las acciones aceptan <code class="inline">%page%</code>,
+          <code class="inline">%pages%</code> y <code class="inline">%shop%</code>, además de todos los
+          <a href="#placeholders" class="inline-link">placeholders</a>.</p></div>
+        <div class="card"><b>Acción desconocida = warning</b>
+          <p class="muted" style="margin:8px 0 0;">Una acción mal escrita se ignora con un warning en consola: el menú nunca se rompe.</p></div>
+        <div class="card"><b>Desactivar = no escribir</b>
+          <p class="muted" style="margin:8px 0 0;">No hay ninguna acción obligatoria: sin la clave en el YAML simplemente no existe.
+          Las plantillas de los 6 idiomas traen toda la lista comentada y traducida.</p></div>
+      </div>
+
+      <h3 class="sub">Acciones disponibles al hacer click</h3>
+      <table class="kv-table">
+        <tr><th>Clave</th><th>Qué hace al hacer click</th></tr>
+        <tr><td><code class="field">action: close</code></td><td>Cierra el menú (alias: <code class="inline">close-menu</code>).</td></tr>
+        <tr><td><code class="field">action: open-shop</code></td><td>Abre la tienda indicada en <code class="inline">shop-id: &lt;id&gt;</code> (alias: <code class="inline">open-menu</code>). Respeta el permiso de la tienda destino.</td></tr>
+        <tr><td><code class="field">action: sell-hand</code></td><td>Vende el item que tenés en la mano.</td></tr>
+        <tr><td><code class="field">console-commands</code></td><td>Lista de comandos ejecutados desde la <b>consola</b> del servidor.</td></tr>
+        <tr><td><code class="field">player-commands</code></td><td>Lista de comandos ejecutados <b>por el jugador</b>.</td></tr>
+        <tr><td><code class="field">shop-id</code> (solo)</td><td>Abre esa tienda, como siempre.</td></tr>
+      </table>
+      <p>Las claves se combinan libremente: una categoría puede tener <code class="inline">shop-id</code> <b>y</b> comandos a la vez
+      (los comandos se ejecutan primero y después se abre la tienda), y una entrada con <b>solo</b> comandos también es válida:
+      es un icono con acciones que no abre ninguna tienda.</p>
+
+      <h3 class="sub">En el menú principal (categories)</h3>
+      <div class="code-block">
+        <div class="bar"><span>menus/main-menu.yml — categorías con acciones nuevas</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">categories:
+
+  cerrar-menu:                    # action: close -> cierra el menu
+    action: close
+    slot: 4
+    material: BARRIER
+    displayname: '&c&lCerrar menu'
+
+  solo-comandos:                  # icono con comandos, sin abrir tiendas
+    slot: 22
+    material: PAPER
+    displayname: '&e&lRecompensa diaria'
+    console-commands:
+      - 'crate give %player_name% daily 1'
+      - 'say %player_name% reclamo su recompensa'
+    player-commands:
+      - 'me reclamo la recompensa'
+
+  blocks-con-registro:            # shop-id + comandos juntos
+    shop-id: blocks
+    slot: 6
+    material: BOOK
+    displayname: '&a&lBlocks'
+    console-commands:
+      - 'stats add %player_name% tienda_abierta'</code></pre>
+      </div>
+
+      <h3 class="sub">Botones personalizados en tiendas (buttons:)</h3>
+      <p>Sección nueva en cualquier <code class="inline">shops/*.yml</code>. Cada botón usa el icono completo de NShop
+      (<code class="inline">material</code>, cabezas con <code class="inline">texture-value</code>/<code class="inline">head: self</code>,
+      <code class="inline">lore</code>, <code class="inline">glow</code>) y las mismas acciones de la tabla de arriba.</p>
+      <div class="code-block">
+        <div class="bar"><span>shops/mi-tienda.yml — botones con acciones</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">buttons:
+
+  cerrar:
+    slot: 0
+    material: BARRIER
+    displayname: '&c&lCerrar'
+    action: close
+
+  abrir-comida:                   # sub-menu: abre OTRA tienda
+    slot: 1
+    material: CHEST
+    displayname: '&6&lTienda de comida'
+    action: open-shop
+    shop-id: food
+
+  recompensa:                     # solo comandos, el menu se queda abierto
+    slot: 2
+    material: PAPER
+    displayname: '&e&lRecompensa'
+    lore:
+      - '&7Hola &f%player_name%'
+    console-commands:
+      - 'crate give %player_name% daily 1'
+
+  vender-mano:
+    slot: 3
+    material: HOPPER
+    displayname: '&b&lVender mano'
+    action: sell-hand</code></pre>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><b>¿Quién gana cada slot?</b>
+          <p class="muted" style="margin:8px 0 0;">Prioridad de dibujo: botones de navegación (volver/páginas) &gt; <code class="inline">buttons:</code> &gt; items &gt; relleno. Si un botón comparte slot con un item, <b>el click es del botón</b>.</p></div>
+        <div class="card"><b>Validación con errores exactos</b>
+          <p class="muted" style="margin:8px 0 0;">Un botón con slot fuera de rango, con una acción desconocida o <code class="inline">action: open-shop</code> sin <code class="inline">shop-id</code> se rechaza con el error puntual y el plugin no arranca con config rota.</p></div>
+        <div class="card"><b>Un botón sin acciones es decorativo</b>
+          <p class="muted" style="margin:8px 0 0;">Un icono de <code class="inline">buttons:</code> sin <code class="inline">action</code> ni comandos no hace nada al click: útil para marcos, separadores o info.</p></div>
+        <div class="card"><b>La tienda se queda abierta tras comandos</b>
+          <p class="muted" style="margin:8px 0 0;">Si el botón solo ejecuta comandos, el menú sigue abierto. Con <code class="inline">action: close</code> se cierra después de ejecutarlos.</p></div>
+      </div>
+
+      <h3 class="sub">console-commands en los items de tienda</h3>
+      <p>Cualquier item acepta <code class="inline">console-commands:</code>: se ejecutan al hacer click y después continúa el
+      comportamiento normal (comprar/vender). Un item <b>sin precios</b> pasa a ser decorativo: solo ejecuta sus comandos,
+      sin intentar comprar ni mostrar errores.</p>
+      <div class="code-block">
+        <div class="bar"><span>shops/mi-tienda.yml — items con comandos al click</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">items:
+
+  diamante_con_efecto:
+    material: DIAMOND
+    displayname: '&bDiamante'
+    slot: 10
+    amount: 1
+    buy-price: 100
+    sell-price: 50
+    console-commands:            # se ejecuta al click, y ademas compra/vende
+      - 'effect give %player_name% glowing 3 0'
+
+  decorativo_con_comandos:       # sin precios: solo icono con acciones
+    material: NETHER_STAR
+    displayname: '&eRecompensa del dia'
+    slot: 12
+    console-commands:
+      - 'crate give %player_name% daily 1'</code></pre>
+      </div>
+
+      <h3 class="sub">Cerrar al confirmar la compra</h3>
+      <p>Al hacer click en el botón <code class="inline">confirm</code> del <a href="#confirm-menu" class="inline-link">menú de confirmación</a>,
+      la compra/venta se ejecuta y <b>el menú se cierra</b> — antes, con <code class="inline">return-to-shop-on-close: true</code>,
+      la tienda volvía a abrirse sola. Los botones <code class="inline">cancel</code> y <code class="inline">back</code>
+      siguen volviendo a la <b>misma página</b> de la tienda donde estabas.</p>
+
+      <div class="callout note">
+        <strong>Todo es opcional y retrocompatible</strong>
+        Tus menús y tiendas actuales no cambian: sin <code class="inline">buttons:</code>, <code class="inline">console-commands</code>
+        ni las acciones nuevas, todo se comporta exactamente igual que en 1.4.2. Las plantillas de los 6 idiomas traen
+        ejemplos comentados y traducidos de todas estas opciones.
+      </div>
+    </section>
+
+    <!-- ======================= PLACEHOLDERS (1.4.3) ======================= -->
+    <section class="doc" id="placeholders">
+      <p class="kicker">Tiendas</p>
+      <h2>Placeholders <span class="pill pill-ver">1.4.3</span></h2>
+      <p class="intro">Títulos, displaynames, lore y comandos aceptan variables. Las internas
+      <code class="inline">%player_name%</code> y <code class="inline">%player%</code> funcionan siempre; y si tenés
+      PlaceholderAPI instalado, <b>todos</b> sus placeholders también: economía, stats, %vault_balance%, extensiones de
+      otros plugins, cualquiera.</p>
+
+      <h3 class="sub">Dónde funcionan</h3>
+      <div class="grid-3">
+        <div class="card reveal-pop"><b>🏷️ Títulos</b><p class="muted" style="margin:6px 0 0;">El título del <a href="#main-menu" class="inline-link">main-menu</a>, de cada tienda y del <a href="#confirm-menu" class="inline-link">confirm-menu</a>.</p></div>
+        <div class="card reveal-pop"><b>📝 Nombres y lore</b><p class="muted" style="margin:6px 0 0;">Displaynames y lore del main-menu, items de tienda, <code class="inline">buttons:</code>, relleno y preview del confirm.</p></div>
+        <div class="card reveal-pop"><b>🖥️ Comandos</b><p class="muted" style="margin:6px 0 0;"><code class="inline">console-commands</code> y <code class="inline">player-commands</code> de categorías, botones e items.</p></div>
+        <div class="card reveal-pop"><b>💬 Mensajes</b><p class="muted" style="margin:6px 0 0;">Todo mensaje de <code class="inline">messages.yml</code> que se envía al jugador: chat, title, subtitle y actionbar.</p></div>
+        <div class="card reveal-pop"><b>🔘 Botones de navegación</b><p class="muted" style="margin:6px 0 0;">Los displaynames de volver y de páginas aceptan placeholders además de <code class="inline">%page%</code>/<code class="inline">%pages%</code>.</p></div>
+        <div class="card reveal-pop"><b>👤 Cabezas</b><p class="muted" style="margin:6px 0 0;"><code class="inline">texture-value: '%player_name%'</code> y <code class="inline">head: self</code> siguen resolviendo la cabeza del jugador. <a href="#cabezas" class="inline-link">Ver cabezas →</a></p></div>
+      </div>
+
+      <div class="code-block">
+        <div class="bar"><span>shops/vip.yml — placeholders internos y de PlaceholderAPI</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">title: '&8&lTienda VIP &7- &f%player_name%'
+
+buttons:
+  tu-bolsillo:
+    slot: 4
+    material: GOLD_INGOT
+    displayname: '&6&lTu saldo'
+    lore:
+      - '&7Dinero: &f%vault_balance%'      # PlaceholderAPI (Vault)
+      - '&7Rango: &f%luckperms_prefix%'    # PlaceholderAPI (LuckPerms)
+    action: close
+
+items:
+  kit-diario:
+    material: CHEST
+    displayname: '&e&lKit de %player_name%'
+    slot: 10
+    buy-price: 0
+    console-commands:
+      - 'kit give %player_name% diario'  # internos y PAPI en los comandos</code></pre>
+      </div>
+
+      <h3 class="sub">Catálogo interno de NShop <span class="pill pill-ver">1.4.3</span></h3>
+      <p>Estos placeholders funcionan <b>siempre</b>, con o sin PlaceholderAPI instalado:</p>
+      <table class="kv-table">
+        <tr><th>Grupo</th><th>Placeholders</th></tr>
+        <tr><td><b>Jugador</b></td><td><code class="inline">%player_name%</code> <code class="inline">%player%</code> <code class="inline">%player_uuid%</code> <code class="inline">%player_world%</code> <code class="inline">%player_ping%</code> <code class="inline">%player_health%</code> <code class="inline">%player_food_level%</code> <code class="inline">%player_level%</code> <code class="inline">%player_exp%</code> <code class="inline">%player_gamemode%</code> <code class="inline">%player_direction%</code> <code class="inline">%player_ip%</code> <code class="inline">%player_displayname%</code></td></tr>
+        <tr><td><b>Servidor</b></td><td><code class="inline">%server_online%</code> <code class="inline">%server_max_players%</code> <code class="inline">%server_version%</code> <code class="inline">%server_time%</code> <code class="inline">%server_date%</code></td></tr>
+        <tr><td><b>Economía</b></td><td><code class="inline">%balance%</code> <code class="inline">%vault_balance%</code> <code class="inline">%player_balance%</code> — saldo de la economía por defecto (Vault vía NBank)</td></tr>
+        <tr><td><b>Meta</b></td><td><code class="inline">%nshop_meta_&lt;clave&gt;%</code> — variables por jugador creadas con la acción <code class="inline">[meta]</code> (persisten en <code class="inline">data/meta/&lt;uuid&gt;.yml</code>)</td></tr>
+        <tr><td><b>Contexto de tienda</b></td><td><code class="inline">%page%</code> <code class="inline">%pages%</code> <code class="inline">%shop%</code> — página actual, total de páginas e id de la tienda</td></tr>
+        <tr><td><b>Precios (lore)</b></td><td><code class="inline">%buy-price%</code> <code class="inline">%sell-price%</code> <code class="inline">%amount%</code> <code class="inline">%economy%</code> <code class="inline">%price%</code> <code class="inline">%batches%</code></td></tr>
+      </table>
+      <div class="code-block">
+        <div class="bar"><span>shops/mi-tienda.yml — catálogo interno sin PlaceholderAPI</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">title: '&8&lTienda &7- &f%player_name% &8(%page%/%pages%)'
+
+buttons:
+  online:
+    slot: 4
+    material: PLAYER_HEAD
+    displayname: '&a&l%player_name%'
+    lore:
+      - '&7Mundo: &f%player_world%'
+      - '&7Ping: &f%player_ping%ms'
+      - '&7Saldo: &f%balance%'
+      - '&7Conectados: &f%server_online%&7/&f%server_max_players%'
+      - '&7Compras hoy: &f%nshop_meta_compras%'
+    actions:
+      - '[meta] set compras INTEGER 1'   # suma 1 (crea si no existe)
+      - '[refresh]'</code></pre>
+      </div>
+
+      <div class="callout note">
+        <strong>PlaceholderAPI es opcional</strong>
+        Sin PlaceholderAPI, los internos (<code class="inline">%player_name%</code>, <code class="inline">%player%</code>,
+        <code class="inline">%page%</code>, <code class="inline">%pages%</code>, precios y cantidades) siguen funcionando
+        igual y NShop arranca normal. Con PlaceholderAPI, solo tenés que instalarlo: NShop ya lo declara como
+        <code class="inline">softdepend</code> y no necesita ninguna expansión propia.
       </div>
     </section>
 
@@ -2993,6 +3672,10 @@ nshop.getSellCommand();         // el ejecutor de /sell</code></pre>
           <p class="muted" style="margin:8px 0 0;"><code class="inline">getId()</code>, <code class="inline">getMaterial()</code>, <code class="inline">getBuyPrice()</code>, <code class="inline">getSellPrice()</code>, <code class="inline">isBuyable()</code>, <code class="inline">isSellable()</code>, <code class="inline">isCustomItem()</code>, <code class="inline">getCustomItem()</code>.</p>
         </div>
         <div class="card">
+          <b>ShopButton <span class="pill pill-ver">1.4.3</span></b>
+          <p class="muted" style="margin:8px 0 0;"><code class="inline">getSlot()</code>, <code class="inline">getAction()</code>, <code class="inline">getShopId()</code>, <code class="inline">getConsoleCommands()</code>, <code class="inline">getPlayerCommands()</code>, <code class="inline">getDisplay()</code>. En <code class="inline">Shop</code>: <code class="inline">getButton(slot)</code>, <code class="inline">getButtonsBySlot()</code>, <code class="inline">getButtonCount()</code>.</p>
+        </div>
+        <div class="card">
           <b>CustomItemSettings</b>
           <p class="muted" style="margin:8px 0 0;"><code class="inline">getSource()</code>, <code class="inline">isUsesEnabled()</code>, <code class="inline">getMaxUses()</code>, <code class="inline">isActionsEnabled()</code>, <code class="inline">isEffectsEnabled()</code>, <code class="inline">getDefinition()</code> (la <code class="inline">ConfigurationSection</code> cruda).</p>
         </div>
@@ -3332,7 +4015,8 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
       source: 'nshop:mi_item',
       appendShopLore: true,
       usesEnabled: false,
-      usesMax: 10
+      usesMax: 10,
+      actions: ''
     }, overrides || {});
   }
 
@@ -3341,7 +4025,8 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
       id: 'gear', rows: 4, economy: 'money',
       title: '&8&lTienda &7- &aMi Tienda',
       permReq: false, permission: 'nshop.shop.gear',
-      menuSlot: 14, menuMaterial: 'TOTEM_OF_UNDYING', menuName: '&d&lMi Tienda'
+      menuSlot: 14, menuMaterial: 'TOTEM_OF_UNDYING', menuName: '&d&lMi Tienda',
+      pages: 1
     },
     items: [
       newItem({ id: 'espada_basica', material: 'IRON_SWORD', displayname: '&fEspada de hierro', slot: 10, amount: 1, buyPrice: 200, sellPrice: 80 }),
@@ -3417,6 +4102,8 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
       '</div>' +
       '<div class="field-row single"><label class="field">Nombre a mostrar (solo menú)<input type="text" data-uid="' + it.uid + '" data-field="displayname" value="' + escAttr(it.displayname) + '" spellcheck="false"></label></div>' +
       '<div class="field-row single"><label class="field">Lore del menú (una línea por renglón)<textarea data-uid="' + it.uid + '" data-field="lore">' + escAttr(it.lore) + '</textarea></label></div>' +
+      '<div class="field-row single"><label class="field">Acciones al click (opcional, estilo DeluxeMenus — una acción por línea)<textarea data-uid="' + it.uid + '" data-field="actions" placeholder="[console] say hola %player_name%&#10;[close]">' + escAttr(it.actions || '') + '</textarea></label>' +
+      '<p class="builder-hint" style="margin-top:6px;">Formato <code class="inline">[tipo] argumento</code>: <code class="inline">[console]</code>, <code class="inline">[player]</code>, <code class="inline">[message]</code>, <code class="inline">[close]</code>, <code class="inline">[openguimenu]</code>, <code class="inline">[sound]</code>, <code class="inline">[givemoney]</code>, <code class="inline">[meta]</code>… Ver la lista completa en <a href="#acciones">Acciones</a>. Sin acciones el item es decorativo.</p></div>' +
       extra +
       '</div>';
   }
@@ -3451,6 +4138,19 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
     lines.push('  material: GRAY_STAINED_GLASS_PANE');
     lines.push("  displayname: ' '");
     lines.push('');
+    if (Number(s.pages) > 1) {
+      lines.push('# Tienda multipagina (ver Paginas de tienda en la guia)');
+      lines.push('pages: ' + Number(s.pages));
+      lines.push('next-page-button:');
+      lines.push('  slot: ' + Math.max(0, (s.rows || 4) * 9 - 2));
+      lines.push('  material: SPECTRAL_ARROW');
+      lines.push("  displayname: '&e&lSiguiente pagina &7(%page%/%pages%)'");
+      lines.push('prev-page-button:');
+      lines.push('  slot: ' + Math.max(0, (s.rows || 4) * 9 - 3));
+      lines.push('  material: ARROW');
+      lines.push("  displayname: '&e&l← Pagina anterior'");
+      lines.push('');
+    }
     lines.push('items:');
     lines.push('');
     state.items.forEach(function (it) {
@@ -3468,6 +4168,11 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
       if (lore.length) {
         lines.push('    lore:');
         lore.forEach(function (l) { lines.push("      - '" + escYaml(l) + "'"); });
+      }
+      var acts = String(it.actions || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+      if (acts.length) {
+        lines.push('    actions:');
+        acts.forEach(function (a) { lines.push("      - '" + escYaml(a) + "'"); });
       }
       if (it.type === 'command') {
         lines.push("    command: '" + escYaml(it.command) + "'");
@@ -3505,7 +4210,11 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
       '    material: ' + (s.menuMaterial || 'CHEST'),
       "    displayname: '" + escYaml(s.menuName) + "'",
       '    lore:',
-      "      - '&7Click para abrir'"
+      "      - '&7Click para abrir'",
+      "    # Acciones opcionales estilo DeluxeMenus (ver Acciones en la guia):",
+      "    # actions:",
+      "    #   - '[sound] UI_BUTTON_CLICK 1 1.2'",
+      "    #   - '[console] stats add %player_name% tienda_abierta'"
     ].join('\n') + '\n';
   }
 
@@ -3532,6 +4241,7 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
   }
   bindShopField('b-id', 'id');
   bindShopField('b-rows', 'rows');
+  bindShopField('b-pages', 'pages');
   bindShopField('b-economy', 'economy');
   bindShopField('b-title', 'title');
   bindShopField('b-permission', 'permission');
