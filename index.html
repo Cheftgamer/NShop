@@ -988,7 +988,7 @@
 <div class="topbar">
   <button class="menu-btn" id="menuBtn" aria-label="Abrir navegación">☰</button>
   <a href="#top" class="brand">NShop<span class="dot">.</span><span style="color:var(--text-secondary);font-weight:400;">docs</span></a>
-  <span class="ver">v1.4.3</span>
+  <span class="ver">v1.4.4</span>
   <nav>
     <a href="#empezar">Guía</a>
     <a href="#constructor">Constructor</a>
@@ -1085,9 +1085,10 @@
     <section class="hero" id="empezar">
       <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <canvas class="fx-canvas" id="heroFx" aria-hidden="true"></canvas>
-      <p class="eyebrow">Documentación de NShop 1.4.3</p>
+      <p class="eyebrow">Documentación de NShop 1.4.4</p>
       <h1>Una tienda GUI para tu servidor, configurable <span class="grad-text">hasta el último color.</span></h1>
-      <p class="lead">NShop es una tienda multi-economía para Paper/Spigot integrada con NBank. Esta guía explica cada
+      <p class="lead">NShop es una tienda multi-economía para Paper/Spigot, integrada con NBank y con soporte de Vault
+      como economía única (1.4.4). Esta guía explica cada
       archivo de configuración en detalle — qué hace cada clave, qué valores acepta y cómo se relacionan entre sí —
       incluye recetas listas para copiar (tótems, manzanas de Notch, vouchers…) y cierra con una sección dedicada a
       integrar NShop desde tu propio plugin.</p>
@@ -1103,11 +1104,13 @@
         <a href="#ejemplos" class="btn btn-ghost-dark">Recetas listas</a>
       </div>
       <div class="badges">
-        <span class="badge"><b>NBank</b> — dependencia obligatoria</span>
+        <span class="badge"><b>NBank</b> — economía principal</span>
+        <span class="badge"><b>Vault</b> — economía única sin NBank (1.4.4)</span>
         <span class="badge"><b>PlaceholderAPI</b> — opcional</span>
         <span class="badge"><b>Paper/Spigot</b> — 1.21.x</span>
         <span class="badge"><b>MimiVouchers</b> — vouchers</span>
         <span class="badge"><b>ItemsAdder / Nexo / Oraxen</b> — items de resource pack</span>
+        <span class="badge"><b>1.4.4</b> — Vault sin NBank y consola silenciosa</span>
         <span class="badge"><b>1.4.3</b> — acciones al click, botones, placeholders y páginas</span>
       </div>
     </section>
@@ -1160,10 +1163,27 @@
     <!-- ======================= NOVEDADES ======================= -->
     <section class="doc" id="novedades">
       <p class="kicker">Empezar</p>
-      <h2>Novedades de la 1.4.3 <span class="pill pill-ver">nuevo</span></h2>
+      <h2>Novedades de la 1.4.4 <span class="pill pill-ver">nuevo</span></h2>
+      <p class="intro">La 1.4.4 trae dos cambios grandes: NShop ya no <b>exige</b> NBank (sin NBank usa la economía de
+      Vault como única economía de todas las tiendas) y los comandos que ejecutan los items dejan de llenar el chat de
+      los operadores. Más abajo siguen las novedades de la 1.4.3 y las correcciones 1.4.2.</p>
+      <div class="grid-2">
+        <div class="card glow reveal-pop"><b>🏦 Vault como economía única</b> <span class="pill pill-ver">1.4.4</span>
+          <p class="muted" style="margin:8px 0 0;">¿No usás NBank ni querés multi-economía? Con solo <b>Vault</b> y su plugin de
+          economía (EssentialsX, CMI…) NShop funciona con normalidad: <b>todas</b> las tiendas y cualquier clave
+          <code class="inline">economy:</code> usan esa única economía, sin tocar tu config. Si NBank está instalado sigue
+          siendo la economía principal y todo queda igual que siempre. <a href="#config-yml" class="inline-link">Ver config →</a></p></div>
+        <div class="card glow reveal-pop"><b>🤫 Consola silenciosa (sin spam a ops)</b> <span class="pill pill-ver">1.4.4</span>
+          <p class="muted" style="margin:8px 0 0;">Los comandos que ejecutan los items (<code class="inline">[console]</code>,
+          <code class="inline">console_command</code>, items de comando al comprar) ya no difunden su feedback al chat de los
+          operadores: el “Dio Velocidad a X” de los items de efectos queda <b>solo en la consola</b>. Se controla con la
+          clave nueva <code class="inline">silent-command-output</code> (activada por defecto; la migración a config-version 5 la
+          agrega sola con backup). <a href="#config-yml" class="inline-link">Ver la clave →</a></p></div>
+      </div>
+
+      <h3 class="sub">Novedades de la 1.4.3</h3>
       <p class="intro">Lo que trae la 1.4.3 (acciones al click, botones personalizados, placeholders, tiendas multipagina y
-      cabezas de jugador) y las correcciones 1.4.2 de archivos e idiomas, con enlace a la sección que lo explica a fondo.
-      Más abajo siguen las novedades de versiones anteriores.</p>
+      cabezas de jugador), con enlace a la sección que lo explica a fondo.</p>
       <div class="grid-2">
         <div class="card glow reveal-pop"><b>🧭 Tiendas multipagina</b> <span class="pill pill-ver">1.4.3</span>
           <p class="muted" style="margin:8px 0 0;">Con <code class="inline">pages: N</code> la tienda tiene las páginas que quieras, cada item elige la suya con <code class="inline">page</code> y el botón de siguiente/anterior va donde vos decidas. <a href="#paginas" class="inline-link">Ver páginas →</a></p></div>
@@ -1250,16 +1270,20 @@
     <section class="doc" id="instalacion">
       <p class="kicker">Empezar</p>
       <h2>Instalación y requisitos</h2>
-      <p class="intro">NShop necesita un solo plugin externo para funcionar: NBank, que actúa como su "banco de
-      economías". PlaceholderAPI es opcional: si está instalado, NShop resuelve sus placeholders en títulos,
+      <p class="intro">NShop funciona con dos esquemas de economía (1.4.4): con <b>NBank</b> (multi-economía, el modo
+      clásico) o, si NBank no está instalado, con la economía de <b>Vault</b> como única economía de todas las tiendas.
+      PlaceholderAPI es opcional: si está instalado, NShop resuelve sus placeholders en títulos,
       nombres, lore y comandos <a href="#placeholders" class="inline-link">(ver placeholders)</a>.</p>
 
       <ol class="steps">
         <li>
-          <h4>Instalá NBank primero</h4>
-          <p>NShop no guarda saldos propios: cada compra y venta se cobra o se paga contra una economía definida en
-          <code class="inline">economies.yml</code> de NBank. Si NBank no está presente y habilitado, NShop
-          se autodesactiva al iniciar y lo indica en la consola.</p>
+          <h4>Elegí tu economía: NBank o Vault</h4>
+          <p><b>Modo NBank (recomendado para multi-economía):</b> NShop no guarda saldos propios: cada compra y venta se
+          cobra o se paga contra una economía definida en <code class="inline">economies.yml</code> de NBank.
+          <b>Modo Vault (nuevo en 1.4.4):</b> si NBank no está presente, NShop engancha la economía de
+          <b>Vault</b> (EssentialsX, CMI o cualquier proveedor registrado) y la usa como única economía en todas las
+          tiendas, sin tocar tu config. Solo si no hay NBank <i>ni</i> Vault el plugin se autodesactiva al iniciar y lo
+          indica en la consola.</p>
         </li>
         <li>
           <h4>Copiá NShop.jar a la carpeta plugins</h4>
@@ -1287,10 +1311,12 @@
       </ol>
 
       <div class="callout note">
-        <strong>Multi-economía, no Vault</strong>
-        NShop no usa Vault. Cada tienda y cada item eligen con qué economía de NBank operan mediante un campo
+        <strong>Multi-economía con NBank, o una sola economía con Vault</strong>
+        Con NBank instalado, cada tienda y cada item eligen con qué economía de NBank operan mediante un campo
         <code class="inline">economy</code>, que debe existir y estar <code class="inline">enabled: true</code> en
         NBank. Esto permite, por ejemplo, una tienda que cobra en "money" y otra que cobra en "tokens" al mismo tiempo.
+        Con el modo Vault de la 1.4.4, cualquier valor de <code class="inline">economy</code> se resuelve a la única
+        economía de Vault: tus tiendas siguen definiendo la clave, pero todas cobran y pagan en esa economía única.
       </div>
     </section>
 
@@ -1382,7 +1408,7 @@
 │       ├── menus/
 │       ├── lang/
 │       └── shops/                    <span class="c"># tus tiendas, tal cual estaban</span>
-├── <b>config.yml</b>                 <span class="c"># tus valores + claves nuevas (config-version: 4)</span>
+├── <b>config.yml</b>                 <span class="c"># tus valores + claves nuevas (config-version: 5)</span>
 ├── <b>lang/</b>                      <span class="c"># idiomas generados / migrados</span>
 └── shops/                        <span class="c"># tus tiendas, conservadas</span></div>
 
@@ -1856,10 +1882,18 @@ update-check: true</code></pre>
           siguen funcionando <code class="inline">/nshop &lt;tienda&gt;</code>, <code class="inline">/nshop reload</code>
           y <code class="inline">/sell</code>. Útil para repartir el acceso solo por carteles/NPCs.</td></tr>
         <tr><td><code class="field">default-economy</code></td><td class="type">string</td>
-          <td>ID de economía de NBank usada cuando un item no define su propio <code class="inline">economy</code>.</td></tr>
+          <td>ID de economía usada cuando un item no define su propio <code class="inline">economy</code>. Con NBank es una
+          economía de NBank (<code class="inline">money</code>, <code class="inline">tokens</code>…); con el modo Vault de la
+          <span class="pill pill-ver">1.4.4</span> cualquier ID se resuelve a la única economía de Vault.</td></tr>
         <tr><td><code class="field">use-short-price-format</code></td><td class="type">boolean</td>
           <td><code class="inline">false</code> = formato largo. <code class="inline">true</code> = formato corto/abreviado
-          (ej. <code class="inline">1.2K</code>), delegado a NBank.</td></tr>
+          (ej. <code class="inline">1.2K</code>), delegado a NBank o generado por NShop en modo Vault.</td></tr>
+        <tr><td><code class="field">silent-command-output</code><span class="pill pill-ver">1.4.4</span></td><td class="type">boolean</td>
+          <td><code class="inline">true</code> (por defecto) = la salida de los comandos que ejecutan los items
+          (<code class="inline">[console]</code>, <code class="inline">console_command</code>, items de comando) va <b>solo al log de la
+          consola</b>: los operadores dejan de ver en el chat mensajes como “Dio Velocidad a X” cada vez que alguien usa
+          un item de efectos de la tienda. <code class="inline">false</code> = comportamiento de la 1.4.3 (los ops ven el
+          feedback). La migración a config-version 5 agrega esta clave sola, con backup previo.</td></tr>
         <tr><td><code class="field">return-to-shop-on-close</code></td><td class="type">boolean</td>
           <td>Si al cerrar el menú de confirmar se vuelve a abrir automáticamente la tienda de origen.</td></tr>
         <tr><td><code class="field">confirm-cooldown-ticks</code></td><td class="type">int (ticks)</td>
@@ -1994,7 +2028,7 @@ update-check: true</code></pre>
       </ol>
       <div class="code-block">
         <div class="bar"><span>config.yml</span><button class="copy-btn" data-copy>Copiar</button></div>
-        <pre><code class="language-yaml">config-version: 4
+        <pre><code class="language-yaml">config-version: 5
 
 # Idioma del plugin. Los idiomas viven en lang/&lt;código&gt;/ (mensajes y menús).
 language: en_US</code></pre>
@@ -3697,7 +3731,7 @@ items:
         <pre><code class="language-xml">&lt;dependency&gt;
   &lt;groupId&gt;dev.cheft&lt;/groupId&gt;
   &lt;artifactId&gt;NShop&lt;/artifactId&gt;
-  &lt;version&gt;1.4.3&lt;/version&gt;
+  &lt;version&gt;1.4.4&lt;/version&gt;
   &lt;scope&gt;provided&lt;/scope&gt;
 &lt;/dependency&gt;</code></pre>
       </div>
@@ -3836,7 +3870,7 @@ stacks.forEach(s -&gt; player.getInventory().addItem(s));</code></pre>
 
 <footer class="wiki-footer">
   <span>NShop — tienda GUI multi-economía para Paper/Spigot.</span>
-  <span>Documentación generada para la versión 1.4.3.</span>
+  <span>Documentación generada para la versión 1.4.4.</span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
