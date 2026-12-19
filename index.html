@@ -1026,6 +1026,7 @@
         <li><a href="#messages-yml">messages.yml</a></li>
         <li><a href="#main-menu">menus/main-menu.yml</a></li>
         <li><a href="#confirm-menu">menus/confirm-menu.yml</a></li>
+        <li><a href="#disenos-gui">🎨 Diseños de GUIs</a></li>
       </ul>
     </div>
     <div class="sidebar-group">
@@ -1164,9 +1165,11 @@
     <section class="doc" id="novedades">
       <p class="kicker">Empezar</p>
       <h2>Novedades de la 1.4.4 <span class="pill pill-ver">nuevo</span></h2>
-      <p class="intro">La 1.4.4 trae dos cambios grandes: NShop ya no <b>exige</b> NBank (sin NBank usa la economía de
-      Vault como única economía de todas las tiendas) y los comandos que ejecutan los items dejan de llenar el chat de
-      los operadores. Más abajo siguen las novedades de la 1.4.3 y las correcciones 1.4.2.</p>
+      <p class="intro">La 1.4.4 trae cuatro cambios grandes: NShop ya no <b>exige</b> NBank (sin NBank usa la economía de
+      Vault como única economía de todas las tiendas), los comandos que ejecutan los items dejan de llenar el chat de
+      los operadores, los <b>niveles de efectos se escriben en lenguaje Minecraft</b> (escribís 1 y el juego da Nivel I)
+      y el <b>último uso siempre cumple su acción</b> antes de que el item desaparezca. Más abajo siguen las novedades
+      de la 1.4.3 y las correcciones 1.4.2.</p>
       <div class="grid-2">
         <div class="card glow reveal-pop"><b>🏦 Vault como economía única</b> <span class="pill pill-ver">1.4.4</span>
           <p class="muted" style="margin:8px 0 0;">¿No usás NBank ni querés multi-economía? Con solo <b>Vault</b> y su plugin de
@@ -1175,10 +1178,21 @@
           siendo la economía principal y todo queda igual que siempre. <a href="#config-yml" class="inline-link">Ver config →</a></p></div>
         <div class="card glow reveal-pop"><b>🤫 Consola silenciosa (sin spam a ops)</b> <span class="pill pill-ver">1.4.4</span>
           <p class="muted" style="margin:8px 0 0;">Los comandos que ejecutan los items (<code class="inline">[console]</code>,
-          <code class="inline">console_command</code>, items de comando al comprar) ya no difunden su feedback al chat de los
-          operadores: el “Dio Velocidad a X” de los items de efectos queda <b>solo en la consola</b>. Se controla con la
-          clave nueva <code class="inline">silent-command-output</code> (activada por defecto; la migración a config-version 5 la
-          agrega sola con backup). <a href="#config-yml" class="inline-link">Ver la clave →</a></p></div>
+          <code class="inline">console_command</code>, items de comando al comprar) y también los
+          <code class="inline">console-commands</code> de los botones de tiendas y del menú de confirmación ya no difunden su
+          feedback al chat de los operadores: el “Dio Velocidad a X” de los items de efectos queda <b>solo en la consola</b>.
+          Se controla con la clave nueva <code class="inline">silent-command-output</code> (activada por defecto; la migración a
+          config-version 5 la agrega sola con backup). <a href="#config-yml" class="inline-link">Ver la clave →</a></p></div>
+        <div class="card glow reveal-pop"><b>🔢 Niveles de efectos en lenguaje Minecraft</b> <span class="pill pill-ver">1.4.4</span>
+          <p class="muted" style="margin:8px 0 0;">Se acabó el “doy nivel 1 y el juego me da nivel 2”: en
+          <code class="inline">effects</code> el número que escribís es <b>exactamente</b> el nivel que muestra el juego —
+          <code class="inline">level: 1</code> = Velocidad I, <code class="inline">level: 2</code> = Velocidad II. La clave vieja
+          <code class="inline">amplifier</code> ahora se lee igual (1 = Nivel I). Y la acción nueva
+          <code class="inline">type: effect</code> da o quita efectos con ese mismo lenguaje, sin comandos. <a href="#acciones-efectos" class="inline-link">Ver niveles →</a></p></div>
+        <div class="card glow reveal-pop"><b>🎯 Último uso garantizado</b> <span class="pill pill-ver">1.4.4</span>
+          <p class="muted" style="margin:8px 0 0;">Con un solo uso restante la acción <b>se cumple siempre</b> — aunque sea la misma
+          acción que el item ya haría de manera vanilla — y al cumplirse el item <b>desaparece del inventario</b> como siempre.
+          El contador interno nunca miente: no quedan items “fantasma” que repitan la acción sin gastarse. <a href="#usos" class="inline-link">Ver usos →</a></p></div>
       </div>
 
       <h3 class="sub">Novedades de la 1.4.3</h3>
@@ -2264,6 +2278,208 @@ buttons:
       </div>
     </section>
 
+    <!-- ======================= DISEÑOS DE GUIS ======================= -->
+    <section class="doc" id="disenos-gui">
+      <p class="kicker">Diseños</p>
+      <h2>Diseños de GUIs <span class="pill pill-ver">nuevo</span></h2>
+      <p class="intro">Tres diseños completos, listos para copiar y adaptar. Todo usa claves que ya existen en
+      <code class="inline">menus/main-menu.yml</code>, <code class="inline">shops/*.yml</code> y
+      <code class="inline">menus/confirm-menu.yml</code> — nada nuevo que aprender: es composición de
+      <a href="#cabezas" class="inline-link">cabezas</a>, <a href="#acciones" class="inline-link">acciones</a>,
+      <a href="#paginas" class="inline-link">páginas</a> y relleno (filler).</p>
+
+      <h3 class="sub">Diseño 1 — Menú principal con borde y categorías de cabeza</h3>
+      <p>Marco completo con cristales, categorías al centro con cabeza del jugador como “perfil”, botón de vender lo
+      que tenés en la mano y botón de cerrar. 3 filas, 27 slots.</p>
+      <div class="code-block">
+        <div class="bar"><span>menus/main-menu.yml — diseño “servidor”</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">title: '&amp;8&l⚔ &amp;0&amp;lTIENDA &amp;8&#8226; &amp;7Menú Principal'
+rows: 3
+
+filler:
+  enabled: true
+  material: BLACK_STAINED_GLASS_PANE
+  displayname: ' '
+
+categories:
+  perfil:
+    slot: 4
+    head: self                  # cabeza de quien abre el menú
+    displayname: '&amp;e&amp;l%player_name%'
+    lore:
+      - '&amp;7Bienvenido a la tienda oficial.'
+      - '&amp;7Saldo: &amp;a%balance%'
+  blocks:
+    shop-id: blocks
+    slot: 10
+    material: GRASS_BLOCK
+    displayname: '&amp;a&amp;lBloques'
+    lore:
+      - '&amp;7Construcción básica y decoración.'
+      - ''
+      - '&amp;e▶ Click para abrir'
+  gear:
+    shop-id: gear
+    slot: 12
+    material: NETHERITE_SWORD
+    displayname: '&amp;c&amp;lCombate'
+    lore:
+      - '&amp;7Armas, armaduras y herramientas.'
+      - ''
+      - '&amp;e▶ Click para abrir'
+  vouchers:
+    shop-id: vouchers
+    slot: 14
+    material: PAPER
+    displayname: '&amp;d&amp;lLicencias'
+    lore:
+      - '&amp;7Rangos y permisos permanentes.'
+      - ''
+      - '&amp;e▶ Click para abrir'
+  vender:
+    action: sell-hand
+    slot: 16
+    material: HOPPER
+    displayname: '&amp;b&amp;lVender lo mio'
+    lore:
+      - '&amp;7Vende el item que tenés en la mano.'
+  cerrar:
+    action: close
+    slot: 22
+    material: BARRIER
+    displayname: '&amp;c&amp;lCerrar'</code></pre>
+      </div>
+
+      <h3 class="sub">Diseño 2 — Tienda multipágina con borde, cabeceras y botones</h3>
+      <p>6 filas (54 slots): borde de cristales azul, items solo del centro, botones fijos de
+      <a href="#acciones" class="inline-link">info y vender</a>, y navegación con cabezas
+      (<span class="pill pill-ver">1.4.3</span> <code class="inline">texture-value: '%player_name%'</code>).</p>
+      <div class="code-block">
+        <div class="bar"><span>shops/gear.yml — diseño “multi-página”</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">id: gear
+title: '&amp;8&amp;l⚔ &amp;0&amp;lCOMBATE &amp;8&#8226; &amp;7Tokens'
+rows: 6
+pages: 2
+economy: money
+
+filler:
+  enabled: true
+  material: BLUE_STAINED_GLASS_PANE
+  displayname: ' '
+
+back-button:
+  slot: 49
+  material: ARROW
+  displayname: '&amp;7← Volver'
+
+next-page-button:
+  slot: 53
+  head: self                    # o texture-value: '<VALUE de minecraft-heads>'
+  displayname: '&amp;a&amp;lPágina siguiente &amp;7(%page%/%pages%)'
+  lore: ['&amp;7Siguiente página']
+
+prev-page-button:
+  slot: 45
+  head: self
+  displayname: '&amp;e&amp;l← Página anterior &amp;7(%page%/%pages%)'
+  lore: ['&amp;7Página anterior']
+
+buttons:
+  info:
+    slot: 48
+    material: BOOK
+    displayname: '&amp;e&amp;l¿Cómo compro?'
+    lore:
+      - '&amp;7Click izquierdo: comprar 1.'
+      - '&amp;7Click derecho: comprar más.'
+    console-commands:            # 1.4.4: salida silenciosa, sin spam a ops
+      - 'stats add %player_name% tienda_abierta'
+  vender:
+    action: sell-hand
+    slot: 50
+    material: HOPPER
+    displayname: '&amp;b&amp;lVender lo mio'
+
+items:
+  espada_diamante:
+    material: DIAMOND_SWORD
+    slot: 20
+    page: 1
+    buy-price: 1500
+    sell-price: 300
+    displayname: '&amp;b&amp;lEspada de Diamante'
+  elytra:
+    material: ELYTRA
+    slot: 22
+    page: 1
+    buy-price: 25000
+    displayname: '&amp;5&amp;lElytra'
+  escudo:
+    material: SHIELD
+    slot: 20
+    page: 2
+    buy-price: 800
+    displayname: '&amp;6&amp;lEscudo'</code></pre>
+      </div>
+
+      <h3 class="sub">Diseño 3 — Confirmación con acentos y botones de cabeza</h3>
+      <p>El <a href="#confirm-menu" class="inline-link">confirm-menu</a> muestra el item real y pregunta dos veces:
+      confirmar en verde, cancelar en rojo, con acentos de cristal.</p>
+      <div class="code-block">
+        <div class="bar"><span>menus/confirm-menu.yml — diseño “dos caras”</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">title: '&amp;8&amp;l➜ &amp;0&amp;lCONFIRMAR &amp;8&#8226; &amp;f%item-name%'
+rows: 5
+
+filler:
+  enabled: true
+  material: LIME_STAINED_GLASS_PANE
+  displayname: ' '
+
+item-preview:
+  slot: 13
+  lore:
+    - ''
+    - '&amp;7Cantidad: &amp;f%amount%'
+    - '&amp;7Precio total: &amp;a%price% &amp;7(%economy%)'
+
+buttons:
+  confirm:
+    slot: 20
+    material: LIME_WOOL
+    glow: true
+    displayname: '&amp;a&amp;l✔ CONFIRMAR'
+    lore:
+      - '&amp;7Precio: &amp;a%price%'
+      - '&amp;7Saldo: &amp;f%balance%'
+      - ''
+      - '&amp;e▶ Click para completar la compra'
+  cancel:
+    slot: 24
+    material: RED_WOOL
+    displayname: '&amp;c&amp;l✘ CANCELAR'
+    lore:
+      - '&amp;7Vuelve a la tienda sin comprar.'
+  back:
+    slot: 27
+    material: ARROW
+    displayname: '&amp;e&amp;l← Volver'
+
+# 1.4.3: el item de la compra se ve TAL CUAL (cabezas Base64, custom items)
+# y al confirmar o vender el menú se cierra solo. Con %mode% en el título
+# se muestra Buy/Sell según la operación.</code></pre>
+      </div>
+
+      <div class="callout info">
+        <strong>Todo es opcional y editable</strong>
+        Los tres diseños solo combinan claves existentes. Si tu plantilla ya trae otras categorías o botones, podés
+        mezclar: <code class="inline">shop-id</code> + <code class="inline">console-commands</code> en la misma entrada,
+        cabezas en cualquier icono (<code class="inline">head: self</code>, <code class="inline">texture-value</code>),
+        <code class="inline">glow: true</code> y <code class="inline">pages</code> con <code class="inline">page</code> por item.
+        Si algo queda mal escrito, la <a href="#arranque" class="inline-link">validación YAML</a> te dice exactamente
+        qué línea corregir.
+      </div>
+    </section>
+
     <!-- ======================= TIENDAS FUNDAMENTOS ======================= -->
     <section class="doc" id="tiendas">
       <p class="kicker">Tiendas</p>
@@ -2930,8 +3146,15 @@ buttons:
     actions:
       curar:
         click: RIGHT_CLICK
-        type: player_command
-        value: 'effect give %player% regeneration 10 1 true'
+        # 1.4.4: accion effect — el nivel va en lenguaje Minecraft y no genera
+        # ningun mensaje en el chat. Equivale a dar Regeneracion I por 10s.
+        type: effect
+        effect: REGENERATION
+        seconds: 10
+        level: 1
+        # Alternativa con comando vanilla (1.4.4): el 4o numero de /effect
+        # give es 0-based (0 = Nivel I). type: player_command
+        # value: 'effect give %player% regeneration 10 0 true'
       sonido:
         click: RIGHT_CLICK
         type: sound
@@ -2941,7 +3164,9 @@ buttons:
         type: LUCK
         slot: HAND
         duration: 40
-        amplifier: 0
+        # 1.4.4: nivel en lenguaje Minecraft (1 = Nivel I). La clave vieja
+        # amplifier: 0 sigue valiendo y da el mismo nivel.
+        level: 1
     actions-enabled: true
     effects-enabled: true
     requirements:
@@ -3065,10 +3290,20 @@ buttons:
         con el valor de un item nuevo (usos completos, o <code class="inline">∞</code> si <code class="inline">max: -1</code>).
       </div>
 
+      <div class="callout info">
+        <strong>Último uso garantizado <span class="pill pill-ver">1.4.4</span></strong>
+        Con <b>un solo uso restante</b> la acción del item <b>se cumple siempre</b> — aunque sea la misma acción que el
+        item ya haría de manera vanilla en Minecraft (dar un efecto que el item ya da, curar, resucitar…) — y al
+        cumplirse el item <b>desaparece del inventario como siempre</b>. El orden es: primero se ejecuta la acción,
+        después el item se va. El contador interno se guarda también al llegar a 0, así que nunca quedan items
+        “fantasma” con usos mentirosos ni acciones que se repiten sin gastarse. Un item agotado (0 usos, p. ej. por
+        un comando) no ejecuta acciones y se elimina.
+      </div>
+
       <ul style="margin:20px 0; padding-left:20px;">
         <li>Al llegar a 9, 8, 7... el lore se actualiza en vivo.</li>
-        <li>En el último uso, el item desaparece del inventario.</li>
-        <li>Si <code class="inline">totem: true</code>, el mismo item puede resucitar al jugador varias veces: con 10 usos, permanece hasta gastar los 10.</li>
+        <li>En el último uso la acción se cumple y, al cumplirse, el item desaparece del inventario (<span class="pill pill-ver">1.4.4</span>).</li>
+        <li>Si <code class="inline">totem: true</code>, el mismo item puede resucitar al jugador varias veces: con 10 usos, permanece hasta gastar los 10 — y el último resucitado también ejecuta sus acciones antes de gastarse.</li>
         <li>El sistema funciona aunque el item no tenga ninguna acción configurada.</li>
         <li>Cada click físico resta como máximo un uso: NShop ignora cualquier segundo evento de interacción que la
         plataforma llegue a disparar para el mismo click.</li>
@@ -3087,25 +3322,65 @@ buttons:
       <code class="inline">SHIFT_RIGHT_CLICK</code>, <code class="inline">SHIFT_LEFT_CLICK</code>, o
       <code class="inline">ANY</code>/<code class="inline">ALL</code> para cualquiera).</p>
       <table class="kv-table">
-        <tr><th>type</th><th>value</th></tr>
-        <tr><td><code class="field">player_command</code></td><td>Comando ejecutado como el jugador. Admite <code class="inline">%player%</code>.</td></tr>
-        <tr><td><code class="field">console_command</code></td><td>Comando ejecutado por consola. Admite <code class="inline">%player%</code>.</td></tr>
+        <tr><th>type</th><th>Qué ejecuta</th></tr>
+        <tr><td><code class="field">player_command</code></td><td>Comando ejecutado como el jugador. Admite <code class="inline">%player%</code>. Cuidado: en comandos vanilla como <code class="inline">/effect give</code> el 4º número es el <b>amplificador 0-based</b> de Minecraft (0 = Nivel I) — es la regla del propio comando, NShop no la cambia. Para no depender de ella usá <code class="inline">type: effect</code>.</td></tr>
+        <tr><td><code class="field">console_command</code></td><td>Comando ejecutado por consola. Admite <code class="inline">%player%</code>. Sale <b>solo en el log de la consola</b> (<span class="pill pill-ver">1.4.4</span>), sin spam a ops.</td></tr>
+        <tr><td><code class="field">effect</code> <span class="pill pill-ver">1.4.4</span></td><td>Da o quita un efecto de poción <b>directamente por la API</b> (sin comandos: cero feedback, cero spam) con nivel en lenguaje Minecraft. No usa <code class="inline">value:</code>: usa <code class="inline">effect:</code>, <code class="inline">seconds:</code>, <code class="inline">level:</code>, <code class="inline">remove:</code> y <code class="inline">particles:</code>. Ejemplo abajo.</td></tr>
         <tr><td><code class="field">sound</code></td><td>Formato <code class="inline">SONIDO:volumen:pitch</code>, ej. <code class="inline">ENTITY_PLAYER_LEVELUP:1:1</code>.</td></tr>
         <tr><td><code class="field">message</code></td><td>Mensaje de chat directo al jugador (admite color).</td></tr>
       </table>
+      <div class="code-block">
+        <div class="bar"><span>Acción effect — niveles en lenguaje Minecraft (1.4.4)</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">    actions:
+      velocidad:
+        click: RIGHT_CLICK
+        type: effect
+        effect: SPEED          # también acepta effect-type: / potion:
+        seconds: 30            # duración en SEGUNDOS (como /effect give); 30 por defecto
+        level: 1               # 1 = Nivel I, 2 = Nivel II... (1 por defecto)
+      limpiar:
+        click: SHIFT_RIGHT_CLICK
+        type: effect
+        effect: SPEED
+        remove: true           # quita el efecto en vez de darlo
+      con_particulas:
+        click: LEFT_CLICK
+        type: effect
+        effect: REGENERATION
+        seconds: 10
+        level: 2
+        particles: true        # por defecto false: sin partículas, como los efectos pasivos</code></pre>
+      </div>
+      <div class="callout info">
+        <strong>¿Por qué la acción effect y no /effect give?</strong>
+        El comando <code class="inline">/effect give</code> de vanilla cuenta su amplificador desde 0 (0 = Nivel I,
+        1 = Nivel II) y su salida se difunde a los operadores. La acción <code class="inline">type: effect</code> aplica el
+        efecto directo por la API: <b>el número que escribís es el nivel que muestra el juego</b> y no genera ningún
+        mensaje en el chat de nadie — ni siquiera en la consola.
+      </div>
       <p><code class="inline">custom-item.cooldown</code> (en segundos) limita cada cuánto un jugador puede volver a
       disparar las acciones del mismo item. <code class="inline">actions-enabled</code>
       (<code class="inline">true</code> por defecto) permite desactivar la ejecución sin borrar la configuración.</p>
 
       <h3 class="sub">Efectos pasivos — <code class="inline">custom-item.effects</code></h3>
-      <p>Se reaplican cada segundo mientras el jugador tenga el item en el slot correspondiente.</p>
+      <p>Se reaplican cada segundo mientras el jugador tenga el item en el slot correspondiente. Desde la
+      <span class="pill pill-ver">1.4.4</span> los niveles se escriben en <b>lenguaje Minecraft</b>: el número que ponés
+      es el nivel que muestra el juego.</p>
       <table class="kv-table">
         <tr><th>Clave</th><th>Descripción</th></tr>
         <tr><td><code class="field">type</code></td><td>Nombre de <code class="inline">PotionEffectType</code> de Bukkit.</td></tr>
         <tr><td><code class="field">slot</code></td><td><code class="inline">HAND</code>, <code class="inline">OFF_HAND</code>, <code class="inline">HEAD</code>, <code class="inline">CHEST</code>, <code class="inline">LEGS</code>, <code class="inline">FEET</code> o <code class="inline">ANY</code> (default).</td></tr>
         <tr><td><code class="field">duration</code></td><td>Duración del efecto en ticks, reaplicada cada segundo.</td></tr>
-        <tr><td><code class="field">amplifier</code></td><td>Nivel del efecto (0 = nivel I).</td></tr>
+        <tr><td><code class="field">level</code> <span class="pill pill-ver">1.4.4</span></td><td>Nivel del efecto en lenguaje Minecraft: <code class="inline">1</code> = Nivel I, <code class="inline">2</code> = Nivel II, <code class="inline">3</code> = Nivel III… <b>Clave recomendada.</b></td></tr>
+        <tr><td><code class="field">amplifier</code></td><td>Clave vieja, ahora se lee igual que <code class="inline">level</code>: <code class="inline">1</code> = Nivel I (antes era 0-based y “amplifier: 1” daba Nivel II — ese era el bug de “doy nivel 1 y me da nivel 2”). Se acepta por compatibilidad; si están las dos, <code class="inline">level</code> manda.</td></tr>
       </table>
+      <div class="callout info">
+        <strong>La numeración cuadra con Minecraft</strong>
+        <code class="inline">level: 1</code> y <code class="inline">amplifier: 1</code> dan <b>ambos</b> Nivel I — el mismo que
+        ves al ejecutar <code class="inline">/effect give @s speed 30 0</code> en vanilla. Antes el
+        <code class="inline">amplifier</code> era el 0-based interno de Bukkit y chocaba con lo que uno escribe. La
+        validación YAML acepta <code class="inline">level</code> 1..256 y <code class="inline">amplifier</code> 0..256.
+      </div>
       <p><code class="inline">effects-enabled</code> (<code class="inline">true</code> por defecto) desactiva la
       aplicación de efectos sin borrar la configuración.</p>
 
@@ -3531,7 +3806,9 @@ items:
           type: HASTE
           slot: HAND
           duration: 40
-          amplifier: 1</code></pre>
+          # 1.4.4: level: 2 = Prisa II (lo que muestra el juego). Antes se
+          # escribia amplifier: 1 (0-based) y era la fuente del desfase.
+          level: 2</code></pre>
       </div>
 
       <h3 class="sub" id="ej-resourcepack">🧩 Item de ItemsAdder / Nexo / Oraxen</h3>
