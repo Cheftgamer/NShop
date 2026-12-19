@@ -988,7 +988,7 @@
 <div class="topbar">
   <button class="menu-btn" id="menuBtn" aria-label="Abrir navegación">☰</button>
   <a href="#top" class="brand">NShop<span class="dot">.</span><span style="color:var(--text-secondary);font-weight:400;">docs</span></a>
-  <span class="ver">v1.4.4</span>
+  <span class="ver">v1.4.6</span>
   <nav>
     <a href="#empezar">Guía</a>
     <a href="#constructor">Constructor</a>
@@ -1004,7 +1004,7 @@
       <ul>
         <li><a href="#empezar">Bienvenida</a></li>
         <li><a href="#demos">✨ NShop en acción</a></li>
-        <li><a href="#novedades">Novedades 1.4.3</a></li>
+        <li><a href="#novedades">Novedades</a></li>
         <li><a href="#instalacion">Instalación y requisitos</a></li>
         <li><a href="#estructura">Estructura de carpetas</a></li>
         <li><a href="#actualizacion">Actualizar y backup</a></li>
@@ -1086,7 +1086,7 @@
     <section class="hero" id="empezar">
       <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <canvas class="fx-canvas" id="heroFx" aria-hidden="true"></canvas>
-      <p class="eyebrow">Documentación de NShop 1.4.4</p>
+      <p class="eyebrow">Documentación de NShop 1.4.6</p>
       <h1>Una tienda GUI para tu servidor, configurable <span class="grad-text">hasta el último color.</span></h1>
       <p class="lead">NShop es una tienda multi-economía para Paper/Spigot, integrada con NBank y con soporte de Vault
       como economía única (1.4.4). Esta guía explica cada
@@ -1111,6 +1111,8 @@
         <span class="badge"><b>Paper/Spigot</b> — 1.21.x</span>
         <span class="badge"><b>MimiVouchers</b> — vouchers</span>
         <span class="badge"><b>ItemsAdder / Nexo / Oraxen</b> — items de resource pack</span>
+        <span class="badge"><b>1.4.5</b> — último uso universal, requerimientos con else, bossbar y /nshop de staff</span>
+        <span class="badge"><b>1.4.6</b> — actualización forzada de los YAML a la sintaxis nueva (conserva tu config y borra lo eliminado)</span>
         <span class="badge"><b>1.4.4</b> — Vault sin NBank y consola silenciosa</span>
         <span class="badge"><b>1.4.3</b> — acciones al click, botones, placeholders y páginas</span>
       </div>
@@ -1164,6 +1166,64 @@
     <!-- ======================= NOVEDADES ======================= -->
     <section class="doc" id="novedades">
       <p class="kicker">Empezar</p>
+      <h2>Novedades de la 1.4.6 <span class="pill pill-ver">nuevo</span></h2>
+      <p class="intro">La 1.4.6 hace que el plugin <b>actualice solo tus YAML</b>: cada <code class="inline">messages.yml</code> con
+      sintaxis vieja se pasa al formato compacto nuevo <b>automáticamente, conservando todo lo que configuraste y borrando por completo
+      las claves eliminadas</b>. Corre en la migración de versión y, además, en cada arranque y cada <code class="inline">/nshop reload</code>.
+      De paso cierra dos problemas internos de la 1.4.5: el validador rechazaba el formato nuevo de mensajes y el
+      <code class="inline">plugin.yml</code> traía el permiso <code class="inline">nshop.staff</code> mal declarado (el jar no cargaba).</p>
+      <div class="grid-2">
+        <div class="card glow reveal-pop"><b>🔁 Actualización forzada de los YAML</b> <span class="pill pill-ver">1.4.6</span>
+          <p class="muted" style="margin:8px 0 0;">Todos tus <code class="inline">messages.yml</code> (el activo de la raíz y los packs de
+          <code class="inline">lang/</code>, incluidos tus idiomas propios) se convierten a la sintaxis compacta: canales en una línea, sin
+          <code class="inline">enabled:</code>. Tus textos, sonidos, volúmenes, pitches y tiempos de title <b>se conservan exactos</b>; las claves
+          de la sintaxis vieja <b>se borran del todo</b>. Con backup previo y rollback si algo fallara.
+          <a href="#actualizacion" class="inline-link">Ver la migración →</a></p></div>
+        <div class="card glow reveal-pop"><b>🧯 Validador con las dos sintaxis</b> <span class="pill pill-ver">1.4.6</span>
+          <p class="muted" style="margin:8px 0 0;">El validador YAML acepta el formato compacto <b>y</b> el de secciones, valida el canal
+          <b>bossbar</b> (color, estilo, progreso, segundos) y ya no exige canales que no escribiste. Antes de este fix, la 1.4.5 marcaba
+          155 errores al migrar un messages.yml viejo y restauraba el backup sin actualizar nada.</p></div>
+        <div class="card glow reveal-pop"><b>📦 plugin.yml arreglado</b> <span class="pill pill-ver">1.4.6</span>
+          <p class="muted" style="margin:8px 0 0;">El permiso <code class="inline">nshop.staff</code> estaba anidado por error dentro de
+          <code class="inline">nshop.*</code> y el YAML del plugin era inválido: el jar 1.4.5 <b>no cargaba</b> (Invalid plugin.yml). En la
+          1.4.6 está declarado correcto, con su hijo dentro de <code class="inline">nshop.*</code> y su bloque propio.</p></div>
+        <div class="card glow reveal-pop"><b>🗑️ Claves eliminadas, borradas</b> <span class="pill pill-ver">1.4.6</span>
+          <p class="muted" style="margin:8px 0 0;">Lo que ya no es parte del esquema de mensajes sale del archivo: secciones de canal viejas,
+          <code class="inline">enabled:</code> de la forma larga y cualquier clave desconocida dentro de un mensaje. Queda un YAML limpio,
+          idéntico en sintaxis a las plantillas de fábrica, con tus valores.</p></div>
+      </div>
+
+      <h2>Novedades de la 1.4.5</h2>
+      <p class="intro">La 1.4.5 cierra dos bugs que se podían reproducir en el juego y añade tres cosas grandes: el
+      <b>último uso cumple su acción en TODOS los items de Minecraft</b> (probado con cohetes: el último ya no desaparece
+      sin hacer nada), un <b>sistema de requerimientos al estilo DeluxeMenus + zMenu con su "else"</b>, y el
+      <b>messages.yml nuevo en formato compacto</b> con <b>bossbar</b>. Además <code class="inline">/nshop</code> pasa a ser
+      un comando de STAFF con permiso propio, distinto de <code class="inline">/shop</code>.</p>
+      <div class="grid-2">
+        <div class="card glow reveal-pop"><b>🎯 Último uso en todos los materiales</b> <span class="pill pill-ver">1.4.5</span>
+          <p class="muted" style="margin:8px 0 0;">Rediseñado el flujo del uso: las acciones corren <b>PRIMERO</b> y el consumo llega
+          después. El último uso de un cohete, una manzana, una cabeza, un bloque o <b>cualquier item que exista</b> ejecuta sus acciones
+          aunque todo lo demás fallara, y el item se elimina en dos capas: la mano al instante y un barrido por instancia (UUID única)
+          por todo el inventario al siguiente tick. Un item agotado (0 usos) no ejecuta nada y se limpia solo. <a href="#usos" class="inline-link">Ver contrato →</a></p></div>
+        <div class="card glow reveal-pop"><b>🧪 Requerimientos con else</b> <span class="pill pill-ver">1.4.5</span>
+          <p class="muted" style="margin:8px 0 0;">La combinación de DeluxeMenus y zMenu: requisitos de permiso, dinero, items, strings,
+          números, regex y placeholders con <code class="inline">input</code>/<code class="inline">operator</code>/<code class="inline">value</code>,
+          <code class="inline">negate</code>, <code class="inline">mode: ALL/ANY</code> y acciones <b>else</b> (mensaje rico, title, bossbar,
+          sonido y comandos) cuando NO se cumplen. En items, botones y categorías del menú principal. <a href="#requerimientos" class="inline-link">Ver requerimientos →</a></p></div>
+        <div class="card glow reveal-pop"><b>💬 messages.yml compacto + bossbar</b> <span class="pill pill-ver">1.4.5</span>
+          <p class="muted" style="margin:8px 0 0;">Cada mensaje lleva siempre su <code class="inline">message</code> y, si querés, líneas
+          opcionales <code class="inline">sound</code>, <code class="inline">title</code>, <code class="inline">subtitle</code>,
+          <code class="inline">actionbar</code> y <code class="inline">bossbar</code> — sin ningún <code class="inline">enabled:</code>.
+          Canal nuevo <b>bossbar</b> con color, estilo, progreso y duración. La forma vieja con secciones sigue valiendo.
+          <a href="#messages-yml" class="inline-link">Ver formato →</a></p></div>
+        <div class="card glow reveal-pop"><b>🛡️ /nshop de staff</b> <span class="pill pill-ver">1.4.5</span>
+          <p class="muted" style="margin:8px 0 0;">La etiqueta <code class="inline">/nshop</code> exige un permiso propio configurable
+          (<code class="inline">command-permissions.staff-command</code>, por defecto <code class="inline">nshop.staff</code>): los usuarios
+          ya no pueden ejecutar <code class="inline">/nshop</code> ni <code class="inline">/nshop &lt;tienda&gt;</code>.
+          <code class="inline">/shop</code> y <code class="inline">/tienda</code> siguen siendo los comandos de los jugadores.
+          <a href="#comandos-permisos" class="inline-link">Ver permisos →</a></p></div>
+      </div>
+
       <h2>Novedades de la 1.4.4 <span class="pill pill-ver">nuevo</span></h2>
       <p class="intro">La 1.4.4 trae cuatro cambios grandes: NShop ya no <b>exige</b> NBank (sin NBank usa la economía de
       Vault como única economía de todas las tiendas), los comandos que ejecutan los items dejan de llenar el chat de
@@ -1397,19 +1457,20 @@
       <p class="kicker">Empezar</p>
       <h2>Actualizar y backup automático <span class="pill pill-ver">1.4.1</span></h2>
       <p class="intro">Al iniciar, NShop compara la clave <code class="inline">config-version</code> de tu <code class="inline">config.yml</code>
-      con la versión del esquema que espera el plugin (hoy <code class="inline">4</code>). Si no coincide, <b>copia</b> toda tu configuración a
+      con la versión del esquema que espera el plugin (hoy <code class="inline">7</code>). Si no coincide, <b>copia</b> toda tu configuración a
       <code class="inline">backups/</code> y actualiza archivo por archivo <b>sin perder lo que editaste</b>.</p>
 
       <table class="kv-table">
         <tr><th>Situación al arrancar</th><th>Qué hace NShop</th></tr>
         <tr><td><code class="field">config-version</code> distinta o ausente</td><td>Crea <code class="inline">backups/backup-&lt;fecha&gt;_&lt;hora&gt;/</code> con una <b>copia</b> (no mueve nada) y después revisa cada archivo.</td></tr>
         <tr><td>Archivo <b>sin editar</b></td><td>Se regenera desde cero con la versión nueva, así queda 100 % al día.</td></tr>
-        <tr><td>Archivo <b>con tus cambios</b></td><td>Se conserva intacto y solo se <b>agregan las claves nuevas</b> que falten. Nunca se pisa ni se borra nada tuyo.</td></tr>
+        <tr><td>Archivo <b>con tus cambios</b></td><td>Se conservan tus valores y se <b>agregan las claves nuevas</b> que falten. En <code class="inline">messages.yml</code>, además, la sintaxis vieja <b>se pasa a la nueva</b>: los canales con <code class="inline">enabled:</code>/<code class="inline">text:</code>/<code class="inline">name:</code> se convierten a una línea y las claves eliminadas <b>se borran del todo</b> (desde la 1.4.6). Nunca se pisa un valor tuyo.</td></tr>
         <tr><td><code class="field">shops/*.yml</code></td><td>Solo se regeneran si están idénticas a las de ejemplo; a las editadas no se les fusiona nada (si borraste un item de ejemplo, no vuelve). Desde la 1.4.2 las tiendas de fábrica <b>no se regeneran jamás</b>: borrálas y quedan borradas (<a href="#main-menu" class="inline-link">ver main-menu</a>).</td></tr>
         <tr><td><code class="field">lang/</code> (los 6 idiomas incluidos)</td><td>En cada arranque se actualizan con la versión del JAR: si no los editaste se regeneran completos; si los editaste, solo se agregan las claves nuevas que falten — tus traducciones nunca se borran ni se pisan.</td></tr>
         <tr><td>Idiomas personalizados (<code class="field">lang/xx_XX/</code>)</td><td>También reciben las claves nuevas automáticamente, tomadas desde <code class="inline">lang/en_US</code>.</td></tr>
         <tr><td>Venís de antes de los idiomas</td><td><b>Nada se mueve ni se borra</b> (desde la 1.4.2): tu <code class="inline">messages.yml</code> y tu <code class="inline">menus/</code> de la raíz se quedan en su sitio — son los archivos activos — y solo se les agregan las claves nuevas que falten. El backup se hace igualmente por seguridad.</td></tr>
         <tr><td>La validación YAML falla tras actualizar</td><td><b>Rollback</b>: restaura todo desde el backup y muestra los errores en consola.</td></tr>
+        <tr><td>Sintaxis vieja con <code class="field">config-version</code> al día</td><td><span class="pill pill-ver">1.4.6</span> También se actualiza: si pegaste a mano un <code class="inline">messages.yml</code> antiguo, al arrancar o recargar se compacta solo (sin esperar a que cambie la <code class="inline">config-version</code>).</td></tr>
         <tr><td><code class="field">config.yml</code> no existe</td><td>Instalación nueva: se genera todo en inglés (<code class="inline">en_US</code>).</td></tr>
         <tr><td><code class="field">/nshop reload</code></td><td>Nunca dispara el backup: solo corre en el arranque.</td></tr>
       </table>
@@ -2061,8 +2122,10 @@ language: en_US</code></pre>
       <p class="intro">Todo mensaje que un jugador puede recibir usando la tienda vive acá — los únicos textos que
       no pasan por este archivo son los logs internos de consola al arrancar/apagar el plugin.</p>
 
-      <h3 class="sub">Cinco canales independientes</h3>
-      <p>Cada entrada de mensaje puede activar, todos a la vez si querés, estos cinco canales:</p>
+      <h3 class="sub">Cinco canales independientes <span class="pill pill-ver">1.4.5</span></h3>
+      <p>Cada entrada de mensaje puede activar, todos a la vez si querés, estos cinco canales. En el formato nuevo cada canal
+      es <b>una línea opcional</b> y el <code class="inline">message</code> va siempre; la forma antigua con secciones
+      (<code class="inline">enabled:</code>/<code class="inline">text:</code>) sigue funcionando sin cambios.</p>
       <div class="grid-3">
         <div class="card">
           <b>message</b>
@@ -2082,7 +2145,7 @@ language: en_US</code></pre>
         </div>
         <div class="card">
           <b>bossbar</b>
-          <p class="muted" style="margin:6px 0 0;">Solo en algunos mensajes: barra de jefe con color, estilo y progreso.</p>
+          <p class="muted" style="margin:6px 0 0;"><span class="pill pill-ver">1.4.5</span> Canal general en cualquier mensaje: barra de jefe con color, estilo, progreso y duración en segundos.</p>
         </div>
       </div>
       <p>Si un mensaje no activa ningún canal (ni siquiera <code class="inline">message</code>), simplemente no pasa
@@ -2090,25 +2153,88 @@ language: en_US</code></pre>
 
       <div class="code-block">
         <div class="bar"><span>messages.yml — anatomía de un mensaje</span><button class="copy-btn" data-copy>Copiar</button></div>
-        <pre><code class="language-yaml">item-bought:
+        <pre><code class="language-yaml"># 1.4.5: formato compacto — el mensaje SIEMPRE primero, y cada canal
+# opcional es UNA linea. Sin 'enabled:' de mas.
+item-bought:
   message: '%prefix%&aCompraste &f%amount%x %item% &apor &f%price% &a(%economy%).'
+  sound: 'ENTITY_PLAYER_LEVELUP;1.0;1.0'   # nombre;volumen;pitch (volumen/pitch opcionales)
+  title: '&a&amp;l¡Compra!'                    # tiempos por defecto (10/40/10)
+  subtitle: '&7Gracias por tu compra'
+  actionbar: '&a+%amount%x %item%'
+
+# Canal NUEVO bossbar: forma corta o completa
+sellall-no-items:
+  message: '%prefix%&cNo tenes nada vendible.'
+  bossbar: '&cInventario sin items vendibles;RED;PROGRESS;1.0;4'
+  # bossbar:                       # forma completa
+  #   text: '&cInventario sin items vendibles'
+  #   color: RED                   # PINK BLUE RED GREEN YELLOW PURPLE WHITE
+  #   style: PROGRESS              # PROGRESS o NOTCHED_6/10/12/20 (SOLID = PROGRESS)
+  #   progress: 1.0
+  #   seconds: 4
+
+# La forma antigua con secciones sigue funcionando igual:
+item-cannot-afford:
+  message: '%prefix%&cNo te alcanza.'
   sound:
     enabled: true
-    name: ENTITY_PLAYER_LEVELUP
+    name: ENTITY_VILLAGER_NO
     volume: 1.0
-    pitch: 1.0
-  title:
-    enabled: false
-    text: ''
-    fade-in: 10
-    stay: 30
-    fade-out: 10
-  subtitle:
-    enabled: false
-    text: ''
-  actionbar:
-    enabled: false
-    text: ''</code></pre>
+    pitch: 1.0</code></pre>
+      </div>
+
+
+      <h3 class="sub">La actualización forzada de sintaxis <span class="pill pill-ver">1.4.6</span></h3>
+      <p>¿Venís de una versión vieja? <b>No tenés que tocar nada</b>: al arrancar (o al hacer <code class="inline">/nshop reload</code>)
+      NShop convierte solo cada <code class="inline">messages.yml</code> al formato compacto. Tus valores se conservan y las claves de la
+      sintaxis vieja se borran por completo. Este es un mensaje real de una config de la 1.4.4 y su resultado migrado:</p>
+      <div class="grid-2">
+        <div class="code-block">
+          <div class="bar"><span>ANTES — formato viejo (1.4.4)</span><button class="copy-btn" data-copy>Copiar</button></div>
+          <pre><code class="language-yaml">general:
+  language-changed:
+    message: '%prefix%&amp;aIdioma cambiado.'
+    sound:
+      enabled: true
+      name: ENTITY_PLAYER_LEVELUP
+      volume: 1.0
+      pitch: 1.0
+    title:
+      enabled: true
+      text: '&amp;6&amp;lIdioma'
+      fade-in: 20
+      stay: 60
+      fade-out: 20
+    subtitle:
+      enabled: true
+      text: '&amp;7Idioma: %language%'
+    actionbar:
+      enabled: true
+      text: '&amp;eCambiado!'
+    nota-vieja: 'clave eliminada'</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="bar"><span>DESPUÉS — lo que queda tras arrancar (1.4.6)</span><button class="copy-btn" data-copy>Copiar</button></div>
+          <pre><code class="language-yaml">general:
+  language-changed:
+    message: '%prefix%&amp;aIdioma cambiado.'
+    sound: 'ENTITY_PLAYER_LEVELUP'
+    title:
+      text: '&amp;6&amp;lIdioma'
+      fade-in: 20
+      stay: 60
+      fade-out: 20
+    subtitle: '&amp;7Idioma: %language%'
+    actionbar: '&amp;eCambiado!'</code></pre>
+        </div>
+      </div>
+      <div class="callout info">
+        <strong>Cómo decide cada canal</strong>
+        Los tiempos de title de fábrica (10/30/10 y 10/40/10) se compactan a una sola línea de texto; si pusiste tiempos propios (como el
+        <code class="inline">stay: 60</code> de arriba) se guardan en la forma completa nueva, sin <code class="inline">enabled:</code>.
+        Un canal con <code class="inline">enabled: false</code> o texto vacío <b>se elimina</b> (en la sintaxis nueva, escribir el canal ya es
+        activarlo). Las claves que el plugin ya no usa (<code class="inline">nota-vieja</code>) se borran. La migración es idempotente:
+        un archivo ya compacto no se reescribe ni se toca.
       </div>
 
       <h3 class="sub">Placeholders comunes</h3>
@@ -2927,6 +3053,98 @@ items:
     </section>
 
     <!-- ======================= PLACEHOLDERS (1.4.3) ======================= -->
+    <section class="doc" id="requerimientos">
+      <p class="kicker">Configuración</p>
+      <h2>Requerimientos (DeluxeMenus + zMenu) <span class="pill pill-ver">1.4.5</span></h2>
+      <p class="intro">Sistema de <b>requerimientos</b> en items de tienda, botones y categorías del menú principal:
+      la combinación de lo que se puede configurar en DeluxeMenus y en zMenu, con su <b>"else"</b> cuando NO se cumplen.
+      Si un requisito falla, el click no hace nada y corren tus acciones else (mensaje rico, título, bossbar, sonido y
+      comandos). Los tipos desconocidos <b>fallan cerrados</b> y avisan en consola: una config mal escrita nunca
+      habilita algo por accidente.</p>
+
+      <h3 class="sub">Dónde se ponen</h3>
+      <table class="kv-table">
+        <tr><th>Ubicación</th><th>Se efectúa al…</th></tr>
+        <tr><td><code class="field">items.&lt;id&gt;.requirements</code></td><td>Click en el item de una tienda (antes de comandos, acciones, compra o venta).</td></tr>
+        <tr><td><code class="field">buttons.&lt;id&gt;.requirements</code></td><td>Click en un botón personalizado de la tienda.</td></tr>
+        <tr><td><code class="field">categories.&lt;id&gt;.requirements</code></td><td>Click en una categoría de <code class="inline">menus/main-menu.yml</code>.</td></tr>
+      </table>
+
+      <div class="code-block">
+        <div class="bar"><span>Ejemplo completo — requirements de un item</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">requirements:
+  mode: ALL                    # ALL = todos (AND, por defecto) | ANY = alguno (OR)
+  vip:
+    type: has-permission
+    permission: nshop.vip
+    negate: false              # true invierte el resultado (DeluxeMenus)
+  nivel:
+    type: number-greater-equal
+    input: '%player_level%'    # placeholder interno o de PlaceholderAPI
+    value: 10
+  saldo:
+    type: has-money
+    amount: 5000               # economy: tokens (opcional; si falta, la economia por defecto)
+  item:
+    type: has-item
+    material: DIAMOND
+    amount: 5
+  nombre:
+    type: regex-matches
+    input: '%player_name%'
+    value: '^[A-Za-z0-9_]{3,16}$'
+  comparacion:
+    type: placeholder          # estilo zMenu: input + operator + value
+    input: '%player_health%'
+    operator: '>='             # == != > >= < <= contains starts-with ends-with
+    value: '10'
+  else:                        # no se cumplen: mensaje RICO + comandos
+    message: '&cNecesitas el rango VIP, nivel 10 y 5000.'
+    title: '&8Acceso denegado'
+    subtitle: '&7Requisitos insuficientes'
+    actionbar: '&cRequisito no cumplido'
+    bossbar:
+      text: '&cZona VIP'
+      color: RED
+      seconds: 4
+    sound: 'ENTITY_VILLAGER_NO;1.0;1.0'
+    commands: ['tell %player_name% requisito %requirement% incumplido']
+    player-commands: ['gamemode adventure %player_name%']
+  success-message: '&aRequisitos cumplidos!'   # formas cortas success-* tambien valen
+  success-sound: 'ENTITY_PLAYER_LEVELUP'</code></pre>
+      </div>
+
+      <h3 class="sub">Tipos de requisito</h3>
+      <table class="kv-table">
+        <tr><th>type</th><th>Claves</th><th>Cumple si…</th></tr>
+        <tr><td><code class="field">has-permission</code></td><td><code class="inline">permission:</code></td><td>El jugador tiene el permiso (resuelve placeholders).</td></tr>
+        <tr><td><code class="field">has-money</code></td><td><code class="inline">amount:</code>, <code class="inline">economy:</code> (opcional)</td><td>Tiene suficiente dinero en esa economía.</td></tr>
+        <tr><td><code class="field">has-item</code></td><td><code class="inline">material:</code>, <code class="inline">amount:</code>, <code class="inline">name-contains:</code> (opcional)</td><td>Lleva la cantidad de ese item en el inventario.</td></tr>
+        <tr><td><code class="field">string-equals</code></td><td><code class="inline">input:</code> + <code class="inline">value:</code></td><td>Igualdad de texto (ignora mayúsculas).</td></tr>
+        <tr><td><code class="field">string-contains</code></td><td><code class="inline">input:</code> + <code class="inline">value:</code></td><td>El input contiene el value.</td></tr>
+        <tr><td><code class="field">string-starts-with</code> / <code class="field">string-ends-with</code></td><td><code class="inline">input:</code> + <code class="inline">value:</code></td><td>Empieza / termina con el value.</td></tr>
+        <tr><td><code class="field">string-in-list</code></td><td><code class="inline">input:</code> + <code class="inline">value:</code> (lista o texto)</td><td>El input está en la lista de valores.</td></tr>
+        <tr><td><code class="field">number-equals</code>, <code class="field">number-greater</code>, <code class="field">number-greater-equal</code>, <code class="field">number-less</code>, <code class="field">number-less-equal</code></td><td><code class="inline">input:</code> + <code class="inline">value:</code></td><td>Comparación numérica del input con el value.</td></tr>
+        <tr><td><code class="field">number-range</code></td><td><code class="inline">input:</code>, <code class="inline">min:</code>/<code class="inline">max:</code></td><td>El input está dentro del rango (inclusive).</td></tr>
+        <tr><td><code class="field">regex-matches</code></td><td><code class="inline">input:</code> + <code class="inline">value:</code> (regex)</td><td>El input coincide con la expresión regular.</td></tr>
+        <tr><td><code class="field">placeholder</code></td><td><code class="inline">input:</code>, <code class="inline">operator:</code>, <code class="inline">value:</code></td><td>Comparación genérica estilo zMenu: <code class="inline">==</code> <code class="inline">!=</code> <code class="inline">&gt;</code> <code class="inline">&gt;=</code> <code class="inline">&lt;</code> <code class="inline">&lt;=</code> <code class="inline">contains</code> <code class="inline">starts-with</code> <code class="inline">ends-with</code> (si los dos lados son números, compara numérico).</td></tr>
+      </table>
+      <p>Cada requisito acepta <code class="inline">negate: true</code> para invertir su resultado. El grupo acepta
+      <code class="inline">mode: ALL|ANY</code>. Formas cortas equivalentes a la sección <code class="inline">else:</code>:
+      <code class="inline">deny-message</code>, <code class="inline">deny-commands</code>,
+      <code class="inline">deny-player-commands</code> y <code class="inline">deny-sound</code>; y sus hermanas
+      <code class="inline">success-*</code>. Si un requisito falla y nadie define acciones, se envía el mensaje genérico
+      <code class="inline">shop.requirement-denied</code> de messages.yml con <code class="inline">%requirement%</code>.</p>
+
+      <div class="callout note">
+        <strong>Placeholders disponibles en las acciones else/success</strong>
+        Además de los internos (<code class="inline">%player_name%</code>, economía…) y PlaceholderAPI,
+        los mensajes de deny reciben <code class="inline">%requirement%</code> (el ID del requisito fallado) y
+        <code class="inline">%context%</code> (item/botón/categoría). Todos los comandos de consola se ejecutan por la
+        <b>consola silenciosa</b> (sin spam a ops).
+      </div>
+    </section>
+
     <section class="doc" id="placeholders">
       <p class="kicker">Tiendas</p>
       <h2>Placeholders <span class="pill pill-ver">1.4.3</span></h2>
@@ -3241,9 +3459,20 @@ buttons:
     <!-- ======================= USOS ======================= -->
     <section class="doc" id="usos">
       <p class="kicker">Tiendas</p>
-      <h2>Usos por instancia</h2>
+      <h2>Usos por instancia <span class="pill pill-ver">1.4.5</span></h2>
       <p class="intro">Los items con usos se entregan como instancias individuales, cada una con un identificador
       propio guardado en su NBT. Esto evita que 10 items compartan un mismo contador al apilarse en el inventario.</p>
+
+      <div class="callout info">
+        <strong>1.4.5 — el último uso cumple SIEMPRE, en todos los materiales</strong>
+        El orden de la interacción quedó blindado: <b>(1)</b> se lee el estado del item sin tocarlo, <b>(2)</b> si está
+        agotado (0 usos) no ejecuta nada y se elimina, <b>(3)</b> las <b>acciones corren PRIMERO</b> — cohete, manzana,
+        cabeza, bloque, cualquier item de Minecraft — y <b>(4)</b> recién después se gasta el uso y, si era el último,
+        el item se elimina en dos capas: la mano al instante y un <b>barrido por instancia</b> (UUID única) por todo el
+        inventario al siguiente tick. Así el último uso de un cohete ya no desaparece sin cumplir su acción, aunque el
+        material "se resista". Además, si dos items de tienda comparten el mismo <code class="inline">source</code>, la
+        consola lo avisa al cargar: solo el primero recibe usos y acciones (renombrá el source de la segunda copia).
+      </div>
 
       <div class="code-block">
         <div class="bar"><span>custom-item.uses</span><button class="copy-btn" data-copy>Copiar</button></div>
@@ -3691,39 +3920,47 @@ items:
           deny-message: '&amp;cSolo los VIP pueden usar este tótem.'</code></pre>
       </div>
 
-      <h3 class="sub" id="ej-notch">🍎 Manzana de Notch (consumible con efectos)</h3>
-      <p>Una manzana encantada que, al hacer click derecho, da los efectos de la clásica manzana de Notch y se gasta.
-      Como la acción cancela el comer vanilla, <b>los efectos los controlás vos</b>.</p>
+      <h3 class="sub" id="ej-notch">🍎 Manzana encantada VIP (usos + requisitos con else)</h3>
+      <p>La receta más pedida: una manzana de 1.000.000 que da sus efectos por consola <b>silenciosa</b>, con 10 usos que se
+      actualizan en el lore y un <b>requirement de VIP con su "else"</b> — si no cumples, title + subtitle + bossbar roja y sonido
+      de villano, y el uso no se gasta. La manzana nunca entra al inventario si no cumples: el bloqueo es en la compra.</p>
       <div class="code-block">
-        <div class="bar"><span>shops/gear.yml — manzana_notch</span><button class="copy-btn" data-copy>Copiar</button></div>
-        <pre><code class="language-yaml">  manzana_notch:
-    material: ENCHANTED_GOLDEN_APPLE
-    slot: 22
-    amount: 1
-    buy-price: 2500
+        <div class="bar"><span>shops/gear.yml — manzana_encantada</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">  manzana_encantada:
+    material: PLAYER_HEAD
+    slot: 32
+    name: '&amp;d&amp;lManzana Encantada'
+    buy-price: 1000000
     economy: money
     lore:
-      - '&amp;7Precio: &amp;a%buy-price%'
+      - '&amp;7Efectos al usarla: Regeneración II,'
+      - '&amp;7Resistencia, Fire Resistance y Absorción IV.'
+      - '&amp;7Usos: &amp;e%uses%&amp;7/&amp;e%max_uses%'
+    requirements:
+      mode: ALL
+      vip:
+        type: has-permission
+        permission: nshop.vip
+      else:
+        message: '%prefix%&amp;cNecesitás el rango &amp;dVIP&amp;c para comprar esta manzana.'
+        title: '&amp;8Compra bloqueada'
+        subtitle: '&amp;7Falta el rango &amp;dVIP'
+        bossbar: '&amp;cAcceso VIP;RED;PROGRESS;1.0;4'
+        sound: 'ENTITY_VILLAGER_NO;1.0;0.8'
     custom-item:
-      source: 'nshop:manzana_notch'
+      source: 'manzana_encantada'
       material: ENCHANTED_GOLDEN_APPLE
-      displayname: '&amp;d&amp;lManzana de Notch'
-      lore:
-        - '&amp;7Click derecho para activarla:'
-        - '&amp;7Regeneración, resistencia, absorción'
-        - '&amp;7y resistencia al fuego.'
-        - '&amp;7Usos: &amp;e%uses%&amp;7/&amp;e%max_uses%'   # esta linea se actualiza sola
+      append-shop-lore: false        # el lore del item lo controlas vos
       uses:
         enabled: true
-        max: 1                      # se gasta al usarla
-        consume-on-interact: true
-        consume-click: RIGHT_CLICK
-        totem: false
+        max: 10                      # 10 usos por instancia
+      consume-on-interact: true
+      consume-click: RIGHT_CLICK
       actions-enabled: true
       actions:
         regeneracion:
           click: RIGHT_CLICK
-          type: console_command
+          type: console_command      # consola SILENCIOSA (no spamea a los ops)
           value: 'effect give %player% regeneration 20 1 true'
         resistencia:
           click: RIGHT_CLICK
@@ -3737,10 +3974,18 @@ items:
           click: RIGHT_CLICK
           type: console_command
           value: 'effect give %player% absorption 120 3 true'
-        sonido:
-          click: RIGHT_CLICK
-          type: sound
-          value: 'ENTITY_PLAYER_BURP:1:1'</code></pre>
+        velocidad:
+          click: ANY                 # accion "effect": level 2 = Nivel II real
+          type: effect
+          effect: SPEED
+          seconds: 15
+          level: 2</code></pre>
+      </div>
+      <div class="callout info">
+        <strong>¿Por qué consola silenciosa y acción <code class="inline">effect</code>?</strong>
+        Los <code class="inline">console_command</code> no llenan el chat de los operadores (desde la 1.4.4 la salida queda solo en el log).
+        Para el nivel, la acción <code class="inline">effect</code> escribe en lenguaje Minecraft (<code class="inline">level: 2</code> = Nivel II),
+        sin depender del amplificador 0-based del comando vanilla.
       </div>
 
       <h3 class="sub" id="ej-rayo">⚡ Bastón de rayos (usos + cooldown)</h3>
@@ -3868,26 +4113,44 @@ items:
         <a href="#cabezas" class="inline-link">Cabezas de jugador</a>.
       </div>
 
-      <h3 class="sub" id="ej-kit">🎒 Kit por comando</h3>
+      <h3 class="sub" id="ej-kit">🎟️ Pase de evento (botón/comando item con requisitos ANY y /give nuevo)</h3>
+      <p>Un item de comando que actúa de <b>pase</b>: exige <b>UNO de dos</b> requisitos (<code class="inline">mode: ANY</code> —
+      rango VIP <b>o</b> 5000 de saldo) y solo entonces ejecuta el <code class="inline">/give</code> con componentes de 1.21.
+      Si nadie cumple, el else manda el aviso por actionbar y sonido sin abrir nada.</p>
       <div class="code-block">
-        <div class="bar"><span>shops/gear.yml — kit</span><button class="copy-btn" data-copy>Copiar</button></div>
-        <pre><code class="language-yaml">  kit_caida_de_pluma:
-    material: FEATHER
-    displayname: '&amp;bKit: Caída de Pluma'
+        <div class="bar"><span>shops/gear.yml — pase_evento</span><button class="copy-btn" data-copy>Copiar</button></div>
+        <pre><code class="language-yaml">  pase_evento:
+    material: PAPER
+    displayname: '&amp;6&amp;lPase de Evento'
     slot: 26
     amount: 1
-    buy-price: 500
-    command: 'give %player% diamond_boots[enchantments={levels:{"minecraft:feather_falling":4}}] %amount%'
+    buy-price: -1                    # no se compra: es un boton de comando
+    command: 'give %player% netherite_boots[enchantments={levels:{"minecraft:feather_falling":4}}] %amount%'
     lore:
-      - '&amp;7Botas de diamante con Caída de Pluma IV.'
-      - '&amp;7Precio: &amp;a%buy-price%'
-      - '&amp;8No se puede vender.'</code></pre>
+      - '&amp;7Botas Netherite con Caída de Pluma IV'
+      - '&amp;7para el evento de parkour.'
+      - '&amp;7Requiere VIP o 5000 de saldo.'
+    requirements:
+      mode: ANY
+      vip:
+        type: has-permission
+        permission: nshop.vip
+      saldo:
+        type: has-money
+        amount: 5000
+        economy: money
+      else:
+        message: '%prefix%&amp;cNecesitás ser &amp;dVIP&amp;c o tener &amp;a5000&amp;c para recibir el pase.'
+        actionbar: '&amp;ePase bloqueado: requisito &amp;f%requirement%'
+        sound: 'ENTITY_VILLAGER_NO;1.0;1.0'
+      success-message: '&amp;aPase entregado. ¡Suerte en el evento!'</code></pre>
       </div>
 
       <div class="callout warn">
         <strong>Sintaxis de <code class="inline">/give</code> según tu versión</strong>
         En 1.21 los encantamientos van como componentes (<code class="inline">[enchantments={...}]</code>), no como NBT <code class="inline">{Enchantments:[...]}</code>. Probá el comando a mano antes de ponerlo en la tienda.
       </div>
+
     </section>
 
     <!-- ======================= PANEL ADMIN ======================= -->
@@ -3959,8 +4222,8 @@ items:
       <h3 class="sub">Comandos</h3>
       <table class="kv-table">
         <tr><th>Comando</th><th>Descripción</th></tr>
-        <tr><td><code class="field">/nshop</code></td><td>Abre el menú principal. Alias: <code class="inline">/tienda</code>, <code class="inline">/shop</code>.</td></tr>
-        <tr><td><code class="field">/nshop &lt;tienda&gt;</code></td><td>Abre una tienda específica directamente por su ID.</td></tr>
+        <tr><td><code class="field">/nshop</code><span class="pill pill-ver">1.4.5</span></td><td><b>Vía del STAFF</b>: exige el permiso <code class="inline">command-permissions.staff-command</code> (por defecto <code class="inline">nshop.staff</code>). Los usuarios usan <code class="inline">/shop</code> o <code class="inline">/tienda</code>.</td></tr>
+        <tr><td><code class="field">/nshop &lt;tienda&gt;</code><span class="pill pill-ver">1.4.5</span></td><td>Abre una tienda por su ID — <b>solo staff</b> (mismo permiso de <code class="inline">/nshop</code>). Para jugadores: <code class="inline">/shop &lt;tienda&gt;</code>.</td></tr>
         <tr><td><code class="field">/nshop reload</code></td><td>Recarga toda la configuración sin reiniciar el servidor.</td></tr>
         <tr><td><code class="field">/nshop help</code></td><td>Muestra la ayuda de comandos.</td></tr>
         <tr><td><code class="field">/nshop language [código]</code><span class="pill pill-ver">1.4.1</span></td><td>Muestra o cambia el idioma (<code class="inline">es</code>, <code class="inline">pt-br</code>…). Alias: <code class="inline">lang</code>, <code class="inline">idioma</code>.</td></tr>
@@ -3973,7 +4236,8 @@ items:
       <table class="kv-table">
         <tr><th>Nodo</th><th>Default</th><th>Descripción</th></tr>
         <tr><td><code class="field">nshop.*</code></td><td class="type">op</td><td>Todos los permisos de NShop.</td></tr>
-        <tr><td><code class="field">nshop.use</code></td><td class="type">true</td><td>Abrir el menú principal.</td></tr>
+        <tr><td><code class="field">nshop.use</code></td><td class="type">true</td><td>Abrir el menú principal con <code class="inline">/shop</code> (etiqueta de jugadores).</td></tr>
+        <tr><td><code class="field">nshop.staff</code><span class="pill pill-ver">1.4.5</span></td><td class="type">op</td><td>Usar la etiqueta <code class="inline">/nshop</code> y abrir cualquier tienda por <code class="inline">/nshop &lt;tienda&gt;</code>. Cambiable en <code class="inline">command-permissions.staff-command</code>.</td></tr>
         <tr><td><code class="field">nshop.sell</code></td><td class="type">true</td><td>Usar <code class="inline">/sell</code>.</td></tr>
         <tr><td><code class="field">nshop.sell.hand</code> / <code class="field">nshop.sell.all</code></td><td class="type">true</td><td>Sub-permisos de <code class="inline">/sell</code>.</td></tr>
         <tr><td><code class="field">nshop.admin</code></td><td class="type">op</td><td>Administración general.</td></tr>
